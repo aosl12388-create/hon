@@ -617,6 +617,49 @@ body { --logo-h: 16px; --logo-h-sm: 16px; }
 .stat-help { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 2px 0 0; }
 .stat-card.is-hero .stat-help { color: rgba(255,255,255,.85); }
 @media (max-width: 1024px) { .guide { grid-template-columns: 1fr; } }
+.arc-side { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
+.arc-list { overflow: auto; display: grid; gap: 6px; padding-right: 2px; }
+.arc-list .grp { font-size: 11px; font-weight: 800; letter-spacing: .04em; color: var(--muted); margin: 8px 2px 2px; }
+.arc-list button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 3px; padding: 10px 12px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--white); }
+.arc-list button:hover { border-color: var(--accent); }
+.arc-list button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.arc-list button.on { border: 2px solid var(--accent); background: var(--accent-10); padding: 9px 11px; }
+.arc-list .pn { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+.arc-list .pm2 { font-size: 12px; color: var(--soft-ink); }
+.arc-list .pc { font-size: 11px; color: var(--muted); }
+.arc-main { display: grid; gap: var(--s-4); align-content: start; }
+.arc-main > .db-card { margin: 0; }
+.arc-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+.arc-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--soft-ink); }
+.arc-form label span { font-weight: 400; color: var(--muted); font-size: 12px; }
+.arc-form .span2 { grid-column: 1 / -1; }
+.arc-form textarea.ctl { height: auto; line-height: 1.6; }
+.arc-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; flex-wrap: wrap; }
+.arc-head h2 { margin: 0 0 4px; font-size: 20px; font-weight: 800; color: var(--ink); }
+.arc-head .meta { font-size: 13px; color: var(--soft-ink); line-height: 1.6; }
+.arc-memo { white-space: pre-wrap; font-size: 13px; line-height: 1.6; color: var(--soft-ink); background: var(--ivory-50); border-radius: var(--r-md); padding: 10px 12px; margin-top: 10px; }
+.arc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
+.arc-chips button { all: unset; cursor: pointer; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: var(--gray-1); color: var(--soft-ink); }
+.arc-chips button.on { background: var(--ink); color: var(--paper); }
+.arc-chips button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.arc-items { display: grid; gap: 10px; }
+.arc-item { border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; background: var(--white); display: grid; gap: 6px; }
+.arc-item .ih { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.arc-item .ih .en { font-size: 12px; color: var(--muted); }
+.arc-item .it { font-size: 15px; font-weight: 700; color: var(--ink); flex: 1; min-width: 160px; }
+.arc-item .ib { white-space: pre-wrap; font-size: 13px; line-height: 1.65; color: var(--soft-ink); max-height: 6.6em; overflow: hidden; position: relative; }
+.arc-item .ib.open { max-height: none; }
+.arc-item .ib:not(.open).long::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2em; background: linear-gradient(transparent, var(--white)); }
+.arc-item .ia { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.arc-item .ia .btn { min-height: 30px; padding: 2px 10px; font-size: 12px; }
+.arc-item a.lnk { font-size: 12px; font-weight: 700; color: var(--accent); text-decoration: none; border: 1px solid var(--accent-20); border-radius: 999px; padding: 4px 10px; }
+.arc-item a.lnk:hover { background: var(--accent-10); }
+.dt { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--accent-10); color: var(--accent); white-space: nowrap; }
+.dt.t1 { background: #E3F4EA; color: #1B6B3A; } .dt.t2 { background: #E6EEF9; color: #2B4E86; } .dt.t3 { background: #FFF1D6; color: #8A5A00; }
+.dt.t4 { background: #F2E8F7; color: #6B3A86; } .dt.t5 { background: var(--red-10); color: #A1262B; } .dt.t6 { background: var(--gray-1); color: var(--soft-ink); }
+mark { background: #FFE58A; color: inherit; border-radius: 2px; padding: 0 1px; }
+@media (max-width: 1024px) { .arc-side { position: static; max-height: none; } .arc-list { max-height: 320px; } }
+@media (max-width: 640px) { .arc-form { grid-template-columns: 1fr; } }
 .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
 .kpi-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .kgroup { margin-bottom: var(--s-5); }
@@ -785,6 +828,8 @@ select.off { background: var(--red-10); }
       <a href="#weekly" data-v="weekly">위클리 보고</a>
       <a href="#kpi" data-v="kpi">월간 KPI 달력</a>
       <a href="#import" data-v="import">슬랙 붙여넣기</a>
+      <p class="db-menu-label">ARCHIVE</p>
+      <a href="#archive" data-v="archive">프로젝트 아카이브</a>
       <p class="db-menu-label">PIPELINE</p>
       <a href="#overview" data-v="overview">영업 계획 현황</a>
       <a href="#plan" data-v="plan">Cell 영업 계획</a>
@@ -985,6 +1030,50 @@ select.off { background: var(--red-10); }
     </section>
 
     <!-- OVERVIEW (pipeline) -->
+    <section class="view" id="view-archive">
+      <div class="guide"><div class="db-tint"><h3><b>1</b>프로젝트를 먼저 만들어요</h3><p>'+ 새 프로젝트'로 사업 하나를 만들어요. 영업 계획 행을 고르면 이름·고객사·담당 PM이 채워져요. '관련 기관 키워드'를 적으면 그 기관과의 영업 활동 기록이 자동으로 모여요.</p></div><div class="db-tint"><h3><b>2</b>자료를 붙여 넣어 쌓아요</h3><p>티로(Tiro) 회의록, 메일 본문, 제안서·기획안을 프로젝트에 붙여 넣어요. 파일은 구글 드라이브·티로 공유 링크를 함께 넣으면 눌러서 바로 열려요.</p></div><div class="db-tint"><h3><b>3</b>찾을 때는 검색 한 번</h3><p>위 검색창에 기관명·키워드를 넣으면 모든 프로젝트의 제목과 본문에서 찾아줘요. 유형 칩을 누르면 미팅록·메일·제안서만 골라 봐요.</p></div></div>
+      <div class="toolbar">
+        <label style="flex:1;min-width:220px">검색<input type="search" class="ctl" id="a-q" placeholder="기관명, 키워드, 메일 내용…"></label>
+        <label>담당 PM<select class="ctl" id="a-pm"></select></label>
+        <label>상태<select class="ctl" id="a-st"></select></label>
+        <div class="btn-row"><button class="btn primary" id="a-newp">+ 새 프로젝트</button></div>
+      </div>
+      <div class="db-section db-grid">
+        <article class="db-card col-4 arc-side">
+          <header class="card-head"><div><h2 class="card-title">프로젝트</h2><p class="card-sub" id="a-list-sub"></p></div></header>
+          <div class="arc-list" id="a-list"></div>
+        </article>
+        <div class="col-8 arc-main">
+          <article class="db-card arc-pform" id="a-pcard" hidden>
+            <header class="card-head"><div><h2 class="card-title" id="a-ptitle">새 프로젝트</h2><p class="card-sub">이름만 적어도 저장돼요</p></div></header>
+            <form class="arc-form" id="a-pform" autocomplete="off">
+              <label class="span2">영업 계획에서 가져오기 <span>(선택)</span><select class="ctl" name="planNo" id="a-plansel"></select></label>
+              <label class="span2">프로젝트명<input class="ctl" name="name" required maxlength="200" placeholder="예: 하나 소셜벤처 유니버시티 기창업가트랙 2027"></label>
+              <label>고객사·기관<input class="ctl" name="client" maxlength="200" placeholder="예: 하나금융그룹"></label>
+              <label>담당 PM<select class="ctl" name="pm"></select></label>
+              <label>상태<select class="ctl" name="status"></select></label>
+              <label>관련 기관 키워드 <span>(쉼표로 구분)</span><input class="ctl" name="keywords" maxlength="300" placeholder="예: 하나금융, 함께일하는재단"></label>
+              <label class="span2">메모<textarea class="ctl" name="memo" rows="3" placeholder="사업 개요, 핵심 담당자, 일정 등"></textarea></label>
+              <div class="btn-row span2"><button class="btn primary" type="submit">프로젝트 저장</button><button class="btn" type="button" id="a-pcancel">취소</button></div>
+            </form>
+          </article>
+          <div id="a-detail"></div>
+          <article class="db-card arc-dform" id="a-dcard" hidden>
+            <header class="card-head"><div><h2 class="card-title" id="a-dtitle">자료 추가</h2><p class="card-sub" id="a-dhint"></p></div></header>
+            <form class="arc-form" id="a-dform" autocomplete="off">
+              <label>자료 유형<select class="ctl" name="type" id="a-dtype"></select></label>
+              <label>날짜<input class="ctl en" type="date" name="date" required></label>
+              <label>작성자<select class="ctl" name="pm"></select></label>
+              <label>링크 <span>(티로·드라이브·메일 주소)</span><input class="ctl" name="link" type="url" maxlength="1000" placeholder="https://"></label>
+              <label class="span2">제목<input class="ctl" name="title" maxlength="300" placeholder="비워 두면 본문 첫 줄로 채워요"></label>
+              <label class="span2">내용<textarea class="ctl" name="body" id="a-dbody" rows="12" placeholder="회의록·메일 본문을 그대로 붙여 넣으세요"></textarea></label>
+              <div class="btn-row span2"><button class="btn primary" type="submit">자료 저장</button><button class="btn" type="button" id="a-dcancel">취소</button><span class="card-sub" id="a-dstate"></span></div>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="view" id="view-overview">
       <div class="guide"><div class="db-tint"><h3><b>1</b>27년 매출 계획 요약</h3><p>구글 시트 '2. Cell 영업 계획' 탭을 그대로 집계해요. 시트 숫자가 바뀌면 이 화면도 바뀌어요.</p></div><div class="db-tint"><h3><b>2</b>예정액 계산법</h3><p>매출(실비) 인식 예정액 = 사업총액(실비) × 27년 진행율 × 수주 확률. 실비율 = 사업실비 예정액 ÷ 매출 인식 예정액이에요.</p></div><div class="db-tint"><h3><b>3</b>표와 막대 읽는 법</h3><p>PM별·분야별 표는 건수와 금액, 막대는 억 원 단위 예정액이에요. 빨간 줄은 목록 관리에 없는 이름이라 확인이 필요한 행이에요.</p></div></div>
       <div class="db-section"><div class="stat-grid" id="o-stats" style="--stat-cols:5"></div></div>
@@ -1057,7 +1146,8 @@ const C1 = '#1F687C', C2 = '#00A8BF';
 let LISTS = clone(DEFAULT_LISTS);
 let PLAN = { plan: clone(SNAPSHOT.plan), leadPlan: clone(SNAPSHOT.leadPlan), leadTrack: clone(SNAPSHOT.leadTrack) };
 let ACTS = [];
-let REPORTS = [];          // [{id, ...}]
+let REPORTS = [];
+let PROJECTS = [], DOCS = [];          // [{id, ...}]
 let UID = null, MODE = 'connecting', CAN_WRITE = true;
 const LKEY = 'udi-cell-local-v2';
 function mergeLists(l) { const out = clone(DEFAULT_LISTS); if (l) for (const k in out) if (Array.isArray(l[k])) out[k] = l[k].filter(x => typeof x === 'string'); return out; }
@@ -1105,7 +1195,7 @@ async function load(quiet) {
   if (!KEY) { showGate(); return; }
   try {
     const j = await api('GET');
-    LISTS = mergeLists(j.lists); PLAN = j.plan; ACTS = j.acts || []; REPORTS = j.reports || []; SHEET_URL = j.sheetUrl || '';
+    LISTS = mergeLists(j.lists); PLAN = j.plan; ACTS = j.acts || []; REPORTS = j.reports || []; PROJECTS = j.projects || []; DOCS = j.docs || []; SHEET_URL = j.sheetUrl || '';
     MODE = 'shared'; lastLoad = Date.now(); hideGate(); setSync(); renderAll();
     const sl = document.getElementById('sheet-link'); if (sl && SHEET_URL.startsWith('https://')) sl.href = SHEET_URL;
   } catch (e) { if (e && e.code === 'key') return; MODE = 'local'; setSync(); if (!quiet) toast('구글 시트에서 데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'); }
@@ -1126,11 +1216,11 @@ async function deleteAct(id) {
 function showGate(msg) { const g = document.getElementById('gate'); g.classList.add('on'); document.getElementById('gate-msg').textContent = msg || '팀에서 받은 키를 한 번만 입력하면 이 브라우저에 기억돼요.'; setTimeout(() => document.getElementById('gate-key').focus(), 50); }
 function hideGate() { document.getElementById('gate').classList.remove('on'); }
 document.getElementById('gate-form').addEventListener('submit', e => { e.preventDefault(); KEY = document.getElementById('gate-key').value.trim(); try { localStorage.setItem('udi-cell-key', KEY); } catch (x) {} load(); });
-setInterval(() => { if (document.visibilityState === 'visible' && KEY && Date.now() - lastLoad > 55000 && !document.querySelector('#act-form.editing')) load(true); }, 15000);
+setInterval(() => { if (document.visibilityState === 'visible' && KEY && Date.now() - lastLoad > 55000 && !document.querySelector('#act-form.editing') && !document.querySelector('.arc-dirty')) load(true); }, 15000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && KEY && Date.now() - lastLoad > 20000) load(true); });
 
 // ---------- routing ----------
-const VIEWS = { daily: ['DAILY REPORT', '데일리 영업 보고'], weekly: ['WEEKLY REPORT', '위클리 영업 보고'], kpi: ['MONTHLY KPI', '월간 KPI 달력'], import: ['SLACK IMPORT', '슬랙 내용 가져오기'], overview: ['PIPELINE OVERVIEW', '27\' 영업 계획 현황'], plan: ['PIPELINE DATA', 'Cell 영업 계획'], lists: ['SETTINGS', '목록 관리'] };
+const VIEWS = { daily: ['DAILY REPORT', '데일리 영업 보고'], weekly: ['WEEKLY REPORT', '위클리 영업 보고'], kpi: ['MONTHLY KPI', '월간 KPI 달력'], archive: ['PROJECT ARCHIVE', '프로젝트 아카이브'], import: ['SLACK IMPORT', '슬랙 내용 가져오기'], overview: ['PIPELINE OVERVIEW', '27\' 영업 계획 현황'], plan: ['PIPELINE DATA', 'Cell 영업 계획'], lists: ['SETTINGS', '목록 관리'] };
 function view() { const v = location.hash.slice(1); return VIEWS[v] ? v : 'daily'; }
 function route() {
   const v = view();
@@ -1145,6 +1235,7 @@ function renderHeader() {
   if (v === 'daily') { meta.textContent = md(dState.date) + ' · ' + (dState.pm || '전체 PM'); chip.textContent = '기록 ' + ACTS.filter(a => a.date === dState.date).length + '건'; }
   else if (v === 'weekly') { const m = monday(wState.date); meta.textContent = `${md(m)} ~ ${md(addDays(m, 6))} · ` + (wState.pm || '전체 PM'); chip.textContent = '주간 집계'; }
   else if (v === 'kpi') { meta.textContent = kState.month.replace('-', '년 ') + '월 · ' + (kState.pm || '팀 전체'); chip.textContent = '월간 KPI'; }
+  else if (v === 'archive') { meta.textContent = '사업별 미팅록·메일·제안서·기획안을 한곳에 모아요'; chip.textContent = `프로젝트 ${PROJECTS.length}개 · 자료 ${DOCS.length}건`; }
   else if (v === 'import') { meta.textContent = '슬랙에 올린 보고를 붙여 넣으면 활동 기록·보고로 나눠 저장해요'; chip.textContent = '자동 분류'; }
   else { meta.textContent = '예정액 = 사업총액 × 진행율 × 수주 확률'; chip.textContent = '27\' 매출 계획'; }
 }
@@ -1692,6 +1783,148 @@ document.getElementById('k-next').onclick = () => { kState.month = addMonth(kSta
 document.getElementById('k-this').onclick = () => { kState.month = today().slice(0, 7); renderKpi(); renderHeader(); };
 document.getElementById('k-pm').onchange = e => { kState.pm = e.target.value; kState.gpm = e.target.value; renderKpi(); renderHeader(); };
 
+// ---------- PROJECT ARCHIVE ----------
+const DOC_TYPES = ['미팅록', '메일', '제안서', '기획안', '계약·견적', '기타'];
+const DOC_HINT = { '미팅록': '티로(Tiro) 회의록의 요약이나 전문을 복사해 붙여 넣고, 티로 공유 링크를 넣어요', '메일': '메일 본문을 통째로 붙여 넣으면 제목·날짜를 알아서 채워요. 지메일 스레드 주소를 링크에 넣어 두면 원문으로 바로 가요', '제안서': '파일은 구글 드라이브 링크로, 내용에는 핵심 요약이나 버전별 변경점을 적어요', '기획안': '파일은 구글 드라이브 링크로, 내용에는 목표·일정·예산 요약을 적어요', '계약·견적': '견적 금액, 조건, 계약 일정을 적고 파일 링크를 넣어요', '기타': '참고 자료나 기사, 메모를 남겨요' };
+const PRJ_ST = ['제안·검토', '진행 중', '보류', '종료'];
+const AR = { pid: '', type: '', q: '', pm: '', st: '', editP: null, editD: null, open: new Set(), confirm: null };
+try { AR.pid = localStorage.getItem('udi-arc-pid') || ''; } catch (e) {}
+const dtCls = t => 't' + (DOC_TYPES.indexOf(t) + 1 || 6);
+const safeUrl = u => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
+const linkLabel = u => /tiro/i.test(u) ? '티로에서 열기' : /mail\.google/i.test(u) ? '메일에서 열기' : /docs\.google|drive\.google/i.test(u) ? '드라이브에서 열기' : /notion/i.test(u) ? '노션에서 열기' : '링크 열기';
+const kws = p => (p.keywords || '').split(/[,，、\n]/).map(x => x.trim()).filter(x => x.length > 1);
+const prjActs = p => { const k = kws(p); return k.length ? ACTS.filter(a => k.some(w => (a.org || '').includes(w) || (a.content || '').includes(w))) : []; };
+const docsOf = id => DOCS.filter(d => d.projectId === id);
+const qhit = (txt, q) => !q || String(txt || '').toLowerCase().includes(q.toLowerCase());
+const hl = (txt, q) => { const e = esc(txt); if (!q) return e; const qq = esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return e.replace(new RegExp(qq, 'gi'), m => `<mark>${m}</mark>`); };
+const planLabel = p => `No.${p.no} ${p.client ? p.client.replace(/\s*\(.*$/, '') + ' · ' : ''}${p.project}`;
+function prjMatch(p) {
+  if (AR.pm && p.pm !== AR.pm) return false; if (AR.st && (p.status || '진행 중') !== AR.st) return false;
+  const q = AR.q; if (!q) return true;
+  return [p.name, p.client, p.keywords, p.memo].some(x => qhit(x, q)) || docsOf(p.id).some(d => qhit(d.title, q) || qhit(d.body, q));
+}
+function renderArchive() {
+  if (!document.getElementById('a-list')) return;
+  const pmSel = document.getElementById('a-pm'); pmSel.innerHTML = opts(LISTS.pm, AR.pm, '전체 PM');
+  document.getElementById('a-st').innerHTML = opts(PRJ_ST, AR.st, '전체 상태');
+  const list = PROJECTS.filter(prjMatch);
+  if (AR.pid && !PROJECTS.some(p => p.id === AR.pid)) AR.pid = '';
+  if (!AR.pid && list.length && AR.editP == null) AR.pid = list[0].id;
+  document.getElementById('a-list-sub').textContent = AR.q ? `'${AR.q}' 검색 결과 ${list.length}개` : `${PROJECTS.length}개 · 자료 ${DOCS.length}건`;
+  let h = '';
+  [...PRJ_ST, ''].forEach(st => { const xs = list.filter(p => st ? (p.status || '진행 중') === st : !PRJ_ST.includes(p.status || '진행 중')); if (!xs.length) return;
+    h += `<p class="grp">${esc(st || '기타')} · ${xs.length}</p>`;
+    xs.sort((a, b) => (lastDoc(b.id) || b.updatedAt || '').localeCompare(lastDoc(a.id) || a.updatedAt || '')).forEach(p => { const n = docsOf(p.id).length, ld = lastDoc(p.id);
+      h += `<button data-pid="${esc(p.id)}" class="${p.id === AR.pid ? 'on' : ''}"><span class="pn">${hl(p.name, AR.q)}</span><span class="pm2">${esc([p.client, p.pm].filter(Boolean).join(' · ') || '-')}</span><span class="pc">자료 ${n}건${ld ? ' · 최근 ' + esc(md(ld)) : ''}</span></button>`; }); });
+  document.getElementById('a-list').innerHTML = h || `<div class="empty">${PROJECTS.length ? '조건에 맞는 프로젝트가 없어요' : "아직 프로젝트가 없어요.<br>'+ 새 프로젝트'로 시작해요."}</div>`;
+  renderArcDetail();
+}
+const lastDoc = id => docsOf(id).map(d => d.date).filter(Boolean).sort().pop() || '';
+function renderArcDetail() {
+  const box = document.getElementById('a-detail'), p = PROJECTS.find(x => x.id === AR.pid);
+  if (!p) { box.innerHTML = AR.editP == null ? `<article class="db-card"><div class="empty">${PROJECTS.length ? '왼쪽에서 프로젝트를 골라 주세요' : '첫 프로젝트를 만들면 여기에서 미팅록·메일·제안서를 모아 볼 수 있어요'}</div></article>` : ''; document.getElementById('a-dcard').hidden = true; return; }
+  const all = docsOf(p.id), q = AR.q, plan = (PLAN.plan || []).find(x => String(x.no) === String(p.planNo));
+  const shown = all.filter(d => (!AR.type || d.type === AR.type) && (qhit(d.title, q) || qhit(d.body, q) || !q)).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+  const cnt = t => all.filter(d => d.type === t).length;
+  const chips = `<button data-type="" class="${AR.type ? '' : 'on'}">전체 ${all.length}</button>` + DOC_TYPES.filter(t => cnt(t)).map(t => `<button data-type="${esc(t)}" class="${AR.type === t ? 'on' : ''}">${esc(t)} ${cnt(t)}</button>`).join('');
+  const items = shown.map(d => { const u = safeUrl(d.link), long = (d.body || '').split('\n').length > 4 || (d.body || '').length > 260, open = AR.open.has(d.id) || (q && qhit(d.body, q));
+    return `<div class="arc-item" data-did="${esc(d.id)}"><div class="ih"><span class="dt ${dtCls(d.type)}">${esc(d.type || '기타')}</span><span class="en">${d.date ? esc(md(d.date)) : ''}</span><span class="it">${hl(d.title || '(제목 없음)', q)}</span>${d.pm ? `<span class="pc" style="font-size:12px;color:var(--muted)">${esc(d.pm)}</span>` : ''}</div>
+      ${d.body ? `<div class="ib${long ? ' long' : ''}${open ? ' open' : ''}">${hl(d.body, q)}</div>` : ''}
+      <div class="ia">${u ? `<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${linkLabel(u)} ↗</a>` : ''}${long ? `<button class="btn ghost" data-dact="toggle">${open ? '접기' : '펼치기'}</button>` : ''}${d.body ? '<button class="btn ghost" data-dact="copy">본문 복사</button>' : ''}<button class="btn ghost" data-dact="edit">수정</button><button class="btn ghost" data-dact="del">삭제</button></div>
+      ${AR.confirm === 'd:' + d.id ? `<div class="confirm">이 자료를 삭제할까요? 되돌릴 수 없어요. <span class="btn-row" style="display:inline-flex;margin-left:8px"><button class="btn danger" data-dact="del-ok">삭제</button><button class="btn" data-dact="del-no">취소</button></span></div>` : ''}</div>`; }).join('');
+  const acts = prjActs(p).sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 30);
+  box.innerHTML = `<article class="db-card"><div class="arc-head"><div><h2>${esc(p.name)}</h2><div class="meta">${esc([p.client, p.pm && '담당 ' + p.pm, p.status || '진행 중'].filter(Boolean).join(' · '))}${plan ? `<br>영업 계획 ${esc(planLabel(plan))} · 매출 예정액 ${eok(sales(plan))}` : ''}${kws(p).length ? `<br>관련 기관 키워드: ${esc(kws(p).join(', '))}` : ''}</div></div>
+      <div class="btn-row"><button class="btn primary" data-pact="add">+ 자료 추가</button><button class="btn ghost" data-pact="edit">프로젝트 수정</button><button class="btn ghost" data-pact="del">삭제</button></div></div>
+      ${AR.confirm === 'p:' + p.id ? `<div class="confirm">'${esc(p.name)}' 프로젝트와 안에 든 자료 ${all.length}건을 모두 삭제할까요? 되돌릴 수 없어요. <span class="btn-row" style="display:inline-flex;margin-left:8px"><button class="btn danger" data-pact="del-ok">삭제</button><button class="btn" data-pact="del-no">취소</button></span></div>` : ''}
+      ${p.memo ? `<div class="arc-memo">${esc(p.memo)}</div>` : ''}
+      <div class="arc-chips">${chips}</div>
+      <div class="arc-items">${items || `<div class="empty">${all.length ? '조건에 맞는 자료가 없어요' : "아직 쌓인 자료가 없어요. '+ 자료 추가'로 티로 회의록이나 메일을 붙여 넣어 보세요"}</div>`}</div></article>
+    <article class="db-card"><header class="card-head"><div><h2 class="card-title">관련 영업 활동</h2><p class="card-sub">${kws(p).length ? `데일리 보고 기록 중 기관·내용에 키워드가 들어간 활동 · ${acts.length}건` : "'프로젝트 수정'에서 관련 기관 키워드를 적으면 영업 활동 기록이 여기에 모여요"}</p></div></header>
+      ${acts.length ? `<div class="scroll"><table class="db-table"><thead><tr><th>날짜</th><th>PM</th><th>유형</th><th>기관·고객사</th><th>내용</th><th>단계</th></tr></thead><tbody>${acts.map(a => `<tr><td data-label="날짜" class="en">${esc(md(a.date))}</td><td data-label="PM">${esc(a.pm)}</td><td data-label="유형"><span class="chip-type">${esc(a.type)}</span></td><td data-label="기관·고객사">${esc(a.org)}</td><td data-label="내용" class="wrap">${esc(a.content)}</td><td data-label="단계">${a.stage ? `<span class="chip-stage">${esc(a.stage)}</span>` : '-'}</td></tr>`).join('')}</tbody></table></div>` : (kws(p).length ? '<div class="empty">키워드에 맞는 활동 기록이 아직 없어요</div>' : '')}</article>`;
+}
+// project form
+function openPForm(p) {
+  AR.editP = p ? p.id : ''; const f = document.getElementById('a-pform'), card = document.getElementById('a-pcard');
+  document.getElementById('a-ptitle').textContent = p ? '프로젝트 수정' : '새 프로젝트';
+  document.getElementById('a-plansel').innerHTML = '<option value="">연결 안 함</option>' + (PLAN.plan || []).map(x => `<option value="${esc(x.no)}">${esc(planLabel(x))}</option>`).join('');
+  f.pm.innerHTML = opts(LISTS.pm, p ? p.pm : (localStorage.getItem('udi-last-pm') || ''), '선택'); f.status.innerHTML = opts(PRJ_ST, p ? (p.status || '진행 중') : '진행 중');
+  ['name', 'client', 'keywords', 'memo', 'planNo'].forEach(k => f[k].value = p ? (p[k] || '') : '');
+  card.hidden = false; card.classList.add('arc-dirty'); document.getElementById('a-dcard').hidden = true; card.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => f.name.focus(), 200);
+}
+function closePForm() { AR.editP = null; const c = document.getElementById('a-pcard'); c.hidden = true; c.classList.remove('arc-dirty'); renderArchive(); }
+document.getElementById('a-plansel').addEventListener('change', e => { const x = (PLAN.plan || []).find(p => String(p.no) === e.target.value), f = e.target.form; if (!x) return;
+  if (!f.name.value) f.name.value = x.project; if (!f.client.value) f.client.value = (x.client || '').replace(/\s*\(.*$/, ''); if (x.pm && LISTS.pm.includes(x.pm)) f.pm.value = x.pm;
+  if (!f.keywords.value && x.client) f.keywords.value = x.client.replace(/\s*\(.*$/, '').split(/[\/·,]/).map(s => s.trim()).filter(Boolean).join(', '); });
+document.getElementById('a-pform').addEventListener('submit', async e => {
+  e.preventDefault(); if (!CAN_WRITE) return; const f = e.target, id = AR.editP || ('tmp' + Date.now());
+  const body = { id: AR.editP || '', name: f.name.value.trim(), client: f.client.value.trim(), pm: f.pm.value, status: f.status.value, keywords: f.keywords.value.trim(), planNo: f.planNo.value, memo: f.memo.value.trim() };
+  if (!body.name) return; const old = PROJECTS.find(p => p.id === id);
+  if (old) Object.assign(old, body, { id }); else PROJECTS.push({ ...body, id, createdAt: new Date().toISOString() });
+  AR.pid = id; try { localStorage.setItem('udi-arc-pid', id); } catch (x) {} closePForm(); renderHeader();
+  try { const j = await api('POST', { action: 'saveProject', project: body }); if (!body.id) { const p = PROJECTS.find(x => x.id === id); if (p) p.id = j.id; DOCS.forEach(d => { if (d.projectId === id) d.projectId = j.id; }); if (AR.pid === id) AR.pid = j.id; try { localStorage.setItem('udi-arc-pid', AR.pid); } catch (x) {} renderArchive(); } toast('프로젝트를 저장했어요'); }
+  catch (err) { handleWriteError(err); load(true); }
+});
+document.getElementById('a-pcancel').onclick = closePForm;
+document.getElementById('a-newp').onclick = () => openPForm(null);
+// doc form
+function setDHint() { document.getElementById('a-dhint').textContent = DOC_HINT[document.getElementById('a-dtype').value] || ''; }
+function openDForm(d, type) {
+  const p = PROJECTS.find(x => x.id === AR.pid); if (!p) return; AR.editD = d ? d.id : '';
+  const f = document.getElementById('a-dform'), card = document.getElementById('a-dcard');
+  document.getElementById('a-dtitle').textContent = (d ? '자료 수정 · ' : '자료 추가 · ') + p.name;
+  f.type.innerHTML = opts(DOC_TYPES, d ? d.type : (type || AR.type || '미팅록')); f.pm.innerHTML = opts(LISTS.pm, d ? d.pm : (localStorage.getItem('udi-last-pm') || p.pm || ''), '선택');
+  f.date.value = d ? (d.date || today()) : today(); ['title', 'link', 'body'].forEach(k => f[k].value = d ? (d[k] || '') : '');
+  document.getElementById('a-dstate').textContent = ''; setDHint();
+  card.hidden = false; card.classList.add('arc-dirty'); document.getElementById('a-pcard').hidden = true; card.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => f.body.focus(), 250);
+}
+function closeDForm() { AR.editD = null; const c = document.getElementById('a-dcard'); c.hidden = true; c.classList.remove('arc-dirty'); }
+document.getElementById('a-dtype').addEventListener('change', setDHint);
+function parseMailHead(t) { // pull subject/date out of a pasted email
+  const line = re => { const m = t.match(re); return m ? m[1].trim() : ''; };
+  const subj = line(/^(?:제목|Subject)\s*[:：]\s*(.+)$/mi), dt = line(/^(?:날짜|보낸 날짜|Date|Sent)\s*[:：]\s*(.+)$/mi);
+  let date = ''; const m = dt.match(/(20\d\d)\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})/); if (m) date = `${m[1]}-${pad(+m[2])}-${pad(+m[3])}`;
+  else { const e = Date.parse(dt.replace(/\(.*?\)/g, '').replace(/\bat\b/i, '')); if (!isNaN(e)) date = ymd(new Date(e)); }
+  const isMail = !!(subj || /^(?:보낸\s?사람|From|받는\s?사람|To)\s*[:：]/mi.test(t)); return { subj, date, isMail };
+}
+document.getElementById('a-dbody').addEventListener('input', e => { const f = e.target.form, t = e.target.value; if (f.title.value || !t.trim()) return;
+  const mh = parseMailHead(t); if (mh.isMail && f.type.value === '미팅록' && !AR.editD) { f.type.value = '메일'; setDHint(); } if (mh.date && !AR.editD) f.date.value = mh.date;
+  const first = mh.subj || t.split('\n').map(x => x.replace(/^[#\s*\-•■▶]+/, '').trim()).find(Boolean) || '';
+  document.getElementById('a-dstate').textContent = first ? `제목 자동 채움: ${first.slice(0, 40)}` : ''; f.title.dataset.auto = first.slice(0, 120); });
+document.getElementById('a-dform').addEventListener('submit', async e => {
+  e.preventDefault(); if (!CAN_WRITE) return; const f = e.target, id = AR.editD || ('tmp' + Date.now());
+  const link = f.link.value.trim(); if (link && !safeUrl(link)) { toast('링크는 https:// 로 시작해야 해요'); return; }
+  const body = { id: AR.editD || '', projectId: AR.pid, type: f.type.value, date: f.date.value, title: f.title.value.trim() || f.title.dataset.auto || '', pm: f.pm.value, link, body: f.body.value.replace(/\s+$/, '') };
+  if (!body.title && !body.body && !body.link) { toast('제목·내용·링크 중 하나는 적어 주세요'); return; }
+  if (body.body.length > 45000) { toast('내용이 너무 길어요. 4만 5천 자 이내로 줄여 주세요'); return; }
+  try { if (f.pm.value) localStorage.setItem('udi-last-pm', f.pm.value); } catch (x) {}
+  const old = DOCS.find(d => d.id === id); if (old) Object.assign(old, body, { id }); else DOCS.push({ ...body, id, updatedAt: new Date().toISOString() });
+  f.title.dataset.auto = ''; closeDForm(); renderArchive(); renderHeader();
+  try { const j = await api('POST', { action: 'saveDoc', doc: body }); if (!body.id) { const d = DOCS.find(x => x.id === id); if (d) d.id = j.id; renderArchive(); } toast('자료를 저장했어요'); }
+  catch (err) { handleWriteError(err); load(true); }
+});
+document.getElementById('a-dcancel').onclick = closeDForm;
+// list & detail clicks
+document.getElementById('a-list').addEventListener('click', e => { const b = e.target.closest('button[data-pid]'); if (!b) return; AR.pid = b.dataset.pid; AR.type = ''; AR.confirm = null; try { localStorage.setItem('udi-arc-pid', AR.pid); } catch (x) {} closeDForm(); renderArchive();
+  if (innerWidth <= 1024) document.getElementById('a-detail').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+document.getElementById('a-detail').addEventListener('click', async e => {
+  const t = e.target.closest('[data-type]'); if (t) { AR.type = t.dataset.type; renderArcDetail(); return; }
+  const pb = e.target.closest('[data-pact]'); const p = PROJECTS.find(x => x.id === AR.pid);
+  if (pb && p) { const a = pb.dataset.pact;
+    if (a === 'add') openDForm(null); if (a === 'edit') openPForm(p); if (a === 'del') { AR.confirm = 'p:' + p.id; renderArcDetail(); } if (a === 'del-no') { AR.confirm = null; renderArcDetail(); }
+    if (a === 'del-ok') { AR.confirm = null; PROJECTS = PROJECTS.filter(x => x.id !== p.id); DOCS = DOCS.filter(d => d.projectId !== p.id); AR.pid = ''; closeDForm(); renderArchive(); renderHeader();
+      try { await api('POST', { action: 'deleteProject', id: p.id }); toast('프로젝트를 삭제했어요'); } catch (err) { handleWriteError(err); load(true); } }
+    return; }
+  const db = e.target.closest('[data-dact]'); if (!db) return; const did = db.closest('.arc-item').dataset.did, d = DOCS.find(x => x.id === did), a = db.dataset.dact; if (!d) return;
+  if (a === 'toggle') { AR.open.has(did) ? AR.open.delete(did) : AR.open.add(did); renderArcDetail(); }
+  if (a === 'copy') { try { await navigator.clipboard.writeText(d.body); toast('본문을 복사했어요'); } catch (x) { toast('복사하지 못했어요'); } }
+  if (a === 'edit') openDForm(d);
+  if (a === 'del') { AR.confirm = 'd:' + did; renderArcDetail(); } if (a === 'del-no') { AR.confirm = null; renderArcDetail(); }
+  if (a === 'del-ok') { AR.confirm = null; DOCS = DOCS.filter(x => x.id !== did); renderArchive(); renderHeader(); try { await api('POST', { action: 'deleteDoc', id: did }); toast('자료를 삭제했어요'); } catch (err) { handleWriteError(err); load(true); } }
+});
+let aqT; document.getElementById('a-q').addEventListener('input', e => { clearTimeout(aqT); aqT = setTimeout(() => { AR.q = e.target.value.trim(); AR.pid = ''; renderArchive(); }, 200); });
+document.getElementById('a-pm').onchange = e => { AR.pm = e.target.value; AR.pid = ''; renderArchive(); };
+document.getElementById('a-st').onchange = e => { AR.st = e.target.value; AR.pid = ''; renderArchive(); };
+
 // ---------- OVERVIEW ----------
 const cost = p => Math.round((p.total || 0) * (p.rate || 0));
 const sales = p => (p.total || 0) * (p.progress || 0) * (p.prob || 0);
@@ -1814,7 +2047,7 @@ async function commitEdit(key, i) { const v = listsBox.querySelector('.li-edit')
 function doDelete(key, i) { const v = LISTS[key][i]; LISTS[key].splice(i, 1); pending = null; saveLists(); renderAll(); toast(`'${v}' 삭제했어요`); }
 
 // ---------- boot ----------
-function renderAll() { renderDaily(); renderWeekly(); renderKpi(); renderImport(); renderOverview(); renderPlan(); renderLists(); renderHeader(); }
+function renderAll() { renderDaily(); renderWeekly(); renderKpi(); renderArchive(); renderImport(); renderOverview(); renderPlan(); renderLists(); renderHeader(); }
 setSync(); route(); renderAll(); load();
 </script>
 </body>
