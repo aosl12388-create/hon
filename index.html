@@ -776,6 +776,11 @@ mark { background: #FFE58A; color: inherit; border-radius: 2px; padding: 0 1px; 
 .kgoal .btn-row { grid-column: 1 / -1; }
 @media (max-width: 1024px) { .kpi-grid, .kpi-grid.two, .kgoal { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cal button.day { min-height: 70px; padding: 5px; } .cal .day .sub { display: none; } }
 @media (max-width: 640px) { .cal .day .rpt { display: none; } .cal .day .rp { padding: 0 3px; } .kpi-grid, .kpi-grid.two, .kgoal { grid-template-columns: 1fr; } .cal { gap: 3px; } .cal .day .cnt { font-size: 15px; } }
+.dpaste { border: 1px dashed var(--accent-20); border-radius: var(--r-md); padding: 12px 14px; margin-bottom: var(--s-4); background: var(--accent-10); }
+.dpaste[open] { background: var(--white); }
+.dpaste summary { cursor: pointer; font-size: 14px; font-weight: 800; color: var(--accent); }
+.dpaste summary span { font-weight: 400; font-size: 12px; color: var(--muted); margin-left: 6px; }
+.dpaste textarea { width: 100%; margin: 10px 0; line-height: 1.6; font-size: 13px; box-sizing: border-box; }
 .wform { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
 .wform label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--soft-ink); }
 .wform textarea.ctl { min-height: 120px; height: auto; line-height: 1.6; }
@@ -952,13 +957,17 @@ select.off { background: var(--red-10); }
       </div>
       <div class="db-section">
         <article class="db-card">
-          <header class="card-head"><div><h2 class="card-title">직접 쓰는 데일리 보고</h2><p class="card-sub">PM마다 오늘 한 일·내일 할 일·이슈를 직접 적어요 · 저장하면 구글 시트 '보고 작성' 탭에 남아요</p></div>
+          <header class="card-head"><div><h2 class="card-title">직접 쓰는 데일리 보고</h2><p class="card-sub">PM마다 완료·진행 중·내일을 직접 적어요 · 저장하면 구글 시트 '보고 작성' 탭에 남아요</p></div>
             <label class="inline-pm">작성자<select class="ctl" id="d-wpm"></select></label></header>
+          <details class="dpaste" id="d-paste"><summary>슬랙에 올린 데일리 보고 붙여넣기 <span>'11/30(월) 데일리 보고 · 1. 완료 · 2. 진행 중/지연 · 3. 내일' 형식을 그대로 붙이면 아래 세 칸에 나눠 넣어요</span></summary>
+            <textarea class="ctl" id="d-ptext" rows="10" placeholder="11/30(월) 데일리 보고&#10;영업 스프린트 &amp; 주요 진행사항&#10;1. 완료&#10;* 1-1. K-뉴딜 아카데미 파트너기업 모집&#10;   * 범용제안서 작성 완료&#10;2. 진행 중/지연&#10;…&#10;3. 내일&#10;…"></textarea>
+            <div class="btn-row"><button class="btn primary" type="button" id="d-pgo">세 칸에 나눠 넣기</button><button class="btn" type="button" id="d-pclear">지우기</button><span class="card-sub" id="d-pstate"></span></div>
+          </details>
           <form class="wform" id="d-wform" autocomplete="off">
-            <label>오늘 한 일<textarea class="ctl" name="a" rows="5" placeholder="- GS리테일 미팅 (2027 수요 확인)&#10;- 한양대 제안서 송부"></textarea></label>
-            <label>내일 할 일<textarea class="ctl" name="b" rows="5" placeholder="- 두나무 후속 미팅 준비"></textarea></label>
-            <label>이슈·요청 사항<textarea class="ctl" name="c" rows="5" placeholder="- 견적 기준 확인 필요"></textarea></label>
-            <div class="btn-row span3"><button class="btn primary" type="submit">보고 저장</button><button class="btn" type="button" data-fill="d">활동 기록으로 '오늘 한 일' 채우기</button><span class="card-sub" id="d-wstate"></span></div>
+            <label>1. 완료<textarea class="ctl" name="a" rows="7" placeholder="1-1. K-뉴딜 아카데미 파트너기업 모집&#10;  - 범용제안서 작성 완료"></textarea></label>
+            <label>2. 진행 중·지연<textarea class="ctl" name="b" rows="7" placeholder="2-1. 무신사 맞춤형 기획안 제작&#10;  - 12/2 발송 예정"></textarea></label>
+            <label>3. 내일<textarea class="ctl" name="c" rows="7" placeholder="3-1. GS리테일·두나무 기획안 발송&#10;  - 리멤버 담당자 미팅"></textarea></label>
+            <div class="btn-row span3"><button class="btn primary" type="submit">보고 저장</button><button class="btn" type="button" data-fill="d">활동 기록으로 '완료' 채우기</button><span class="card-sub" id="d-wstate"></span></div>
           </form>
           <div class="wlist" id="d-wlist"></div>
         </article>
@@ -1414,14 +1423,25 @@ function renderDaily() {
   document.getElementById('d-report').textContent = dailyText(dState.date, dState.pm);
   f.querySelectorAll('input,select,textarea,button').forEach(x => x.disabled = !CAN_WRITE);
 }
+// stored text (1-1. item / "  - sub" / "    · subsub") → Slack bullets in the team format
+function slackBullets(v) {
+  return String(v || '').split('\n').filter(l => l.trim()).map(l => { const ind = l.match(/^ */)[0].length, t = l.trim().replace(/^[-·•*◦▪]\s*/, '');
+    return '   '.repeat(Math.floor(ind / 2)) + '* ' + t; }).join('\n');
+}
+function teamFmt(r) {
+  const H = ['1. 완료', '2. 진행 중/지연', '3. 내일'];
+  return [r.a, r.b, r.c].map((v, i) => `${H[i]}\n\n${v ? slackBullets(v) : '* 없음'}\n`).join('\n');
+}
 function dailyText(date, pm) {
   const day = ACTS.filter(a => a.date === date && (!pm || a.pm === pm));
   const wr = REPORTS.filter(r => r.kind === 'daily' && r.date === date && (!pm || r.pm === pm));
   if (wr.length) {
-    let s = `[데일리 영업 보고] ${date} (${DOW[parse(date).getDay()]})\n활동 기록 ${day.length}건 · 보고 작성 ${wr.length}명\n`;
+    const solo = wr.length === 1 && day.every(a => a.pm === wr[0].pm);
+    let s = `${md(date)} 데일리 보고\n영업 스프린트 & 주요 진행사항\n`;
+    if (solo) return (s + '\n' + teamFmt(wr[0])).trim();
     const order = [...LISTS.pm, ...new Set([...day.map(a => a.pm), ...wr.map(r => r.pm)].filter(p => !LISTS.pm.includes(p)))];
-    order.forEach(p => { const w = writtenBlock('daily', date, p), xs = day.filter(a => a.pm === p); if (!w && !xs.length) return;
-      s += `\n■ ${p}\n` + (w || xs.map(a => `- [${a.type}] ${a.org}: ${a.content}\n`).join('')); });
+    order.forEach(p => { const r = findRep('daily', date, p), xs = day.filter(a => a.pm === p); if (!r && !xs.length) return;
+      s += `\n■ ${p}\n` + (r ? teamFmt(r) : xs.map(a => `* [${a.type}] ${a.org}: ${a.content}\n`).join('')); });
     return s.trim();
   }
   if (!day.length) return `[데일리 영업 보고] ${date} (${DOW[parse(date).getDay()]})\n기록된 활동이 없어요.`;
@@ -1466,7 +1486,7 @@ document.getElementById('d-table').addEventListener('click', e => {
 });
 
 // ---------- WRITTEN REPORTS ----------
-const W_LABELS = { daily: ['오늘 한 일', '내일 할 일', '이슈·요청 사항'], weekly: ['이번 주 성과', '다음 주 계획', '이슈·요청 사항'] };
+const W_LABELS = { daily: ['완료', '진행 중·지연', '내일'], weekly: ['이번 주 성과', '다음 주 계획', '이슈·요청 사항'] };
 const wDirty = { d: false, w: false };
 function repKey(pre) { return pre === 'd' ? { kind: 'daily', date: dState.date } : { kind: 'weekly', date: monday(wState.date) }; }
 function findRep(kind, date, pm) { return REPORTS.find(r => r.kind === kind && r.date === date && r.pm === pm); }
@@ -1509,7 +1529,7 @@ function renderWrite(pre) {
     if (pre === 'd') {
       const xs = ACTS.filter(a => a.date === dState.date && a.pm === pm);
       f.a.value = xs.map(a => `- [${a.type}] ${a.org}: ${a.content}`).join('\n');
-      const nx = xs.filter(a => a.next).map(a => `- ${a.org}: ${a.next}${a.nextDate ? ` (${md(a.nextDate)})` : ''}`); if (nx.length && !f.b.value.trim()) f.b.value = nx.join('\n');
+      const nx = xs.filter(a => a.next).map(a => `- ${a.org}: ${a.next}${a.nextDate ? ` (${md(a.nextDate)})` : ''}`); if (nx.length && !f.c.value.trim()) f.c.value = nx.join('\n');
     } else {
       const mon = monday(wState.date), xs = weekActs(mon, pm);
       f.a.value = `- 활동 ${xs.length}건 (미팅 ${xs.filter(a => isType(a, '미팅')).length} · 제안·견적 ${xs.filter(a => isType(a, '제안')).length})\n` + xs.map(a => `- ${md(a.date)} [${a.type}] ${a.org}: ${a.content}`).join('\n');
@@ -1521,8 +1541,44 @@ function renderWrite(pre) {
 });
 function writtenBlock(kind, date, pm) {
   const L = W_LABELS[kind], r = findRep(kind, date, pm); if (!r) return '';
+  if (kind === 'daily') return [r.a, r.b, r.c].map((v, i) => v ? `${i + 1}. ${L[i]}\n${v}\n` : '').join('');
   return [r.a, r.b, r.c].map((v, i) => v ? `[${L[i]}]\n${v}\n` : '').join('');
 }
+
+// ---------- DAILY REPORT PASTE (team Slack format) ----------
+function parseDailyPaste(text) {
+  const BUL = /^[*\-•◦▪▫●○·∙‣⁃\uFE0E\uFE0F]+[\s\uFE0E\uFE0F]*/;
+  const lines = text.replace(/\r/g, '').replace(/[\uFE0E\uFE0F\u200B]/g, '').split('\n').map(raw => { const m = raw.match(/^[\t ]*/)[0], ind = m.replace(/\t/g, '    ').length; let t = raw.trim(); const g = (t.match(BUL) || [''])[0].trim(); t = t.replace(BUL, '').trim(); return { ind, g, t }; }).filter(x => x.t);
+  let date = '', sec = -1; const out = [[], [], []], head = [];
+  const secOf = t => { const m = t.replace(/[*_]/g, '').match(/^(?:\d\s*[.)]\s*)?(완료|진행\s*중|진행|지연|내일|예정)(.*)$/); if (!m || m[2].length > 12) return -1; return /완료/.test(m[1]) ? 0 : /내일|예정/.test(m[1]) ? 2 : 1; };
+  lines.forEach((x, i) => {
+    if (!date) { const m = x.t.match(/(\d{1,2})\s*[\/.]\s*(\d{1,2})\s*(?:\(.\))?.*(?:데일리|보고)/); if (m) { const now = new Date(); let y = now.getFullYear(); if (+m[1] > now.getMonth() + 2) y--; date = `${y}-${pad(+m[1])}-${pad(+m[2])}`; return; } }
+    const s2 = secOf(x.t); if (s2 >= 0) { sec = s2; return; }
+    if (sec < 0) { head.push(x.t); return; }
+    out[sec].push(x);
+  });
+  // indentation → levels (per section); glyphs ◦ ▪ also mark depth when indent is lost
+  const fmt = xs => { const inds = [...new Set(xs.filter(x => !/^\d+-\d+\.?\s/.test(x.t)).map(x => x.ind))].sort((a, b) => a - b);
+    const gl = { '•': 0, '◦': 1, '▪': 2, '▫': 2, '‣': 2 };
+    return xs.map(x => { if (/^\d+-\d+\.?\s/.test(x.t)) return x.t.replace(/^(\d+-\d+)\.?\s*/, '$1. ');
+      let lv = inds.length > 1 ? inds.indexOf(x.ind) : (x.g && gl[x.g[0]] != null ? gl[x.g[0]] : 0);
+      const hasItem = xs.some(y => /^\d+-\d+\.?\s/.test(y.t)); if (hasItem && inds.length > 1 && inds[0] <= Math.min(...xs.filter(y => /^\d+-\d+\.?\s/.test(y.t)).map(y => y.ind))) lv = Math.max(0, lv - 1);
+      return '  '.repeat(lv + (hasItem ? 1 : 0)) + (lv >= 1 ? '· ' : '- ') + x.t; }).join('\n'); };
+  const items = out.map(xs => xs.filter(x => /^\d+-\d+\.?\s/.test(x.t)).length || (xs.length ? 1 : 0));
+  return { date, a: fmt(out[0]), b: fmt(out[1]), c: fmt(out[2]), items, found: out.some(x => x.length) };
+}
+document.getElementById('d-pgo').addEventListener('click', () => {
+  const txt = document.getElementById('d-ptext').value, st = document.getElementById('d-pstate');
+  if (!txt.trim()) { st.textContent = '붙여 넣은 내용이 없어요'; return; }
+  const r = parseDailyPaste(txt);
+  if (!r.found) { st.textContent = "'1. 완료 / 2. 진행 중 / 3. 내일' 제목을 찾지 못했어요. 제목 줄이 들어 있는지 확인해 주세요"; return; }
+  const sel = document.getElementById('d-wpm'); if (!sel.value) { st.textContent = '오른쪽 위에서 작성자를 먼저 골라 주세요'; sel.focus(); return; }
+  if (r.date && r.date !== dState.date) { dState.date = r.date; const di = document.getElementById('d-date'); if (di) di.value = r.date; wDirty.d = false; renderDaily(); }
+  const f = document.getElementById('d-wform'); f.a.value = r.a; f.b.value = r.b; f.c.value = r.c; wDirty.d = true;
+  st.textContent = `${r.date ? md(r.date) + ' 보고로 ' : ''}완료 ${r.items[0]}건 · 진행 중 ${r.items[1]}건 · 내일 ${r.items[2]}건으로 나눴어요. 확인하고 '보고 저장'을 눌러 주세요`;
+  f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+document.getElementById('d-pclear').addEventListener('click', () => { document.getElementById('d-ptext').value = ''; document.getElementById('d-pstate').textContent = ''; });
 
 // ---------- SLACK IMPORT ----------
 const TYPE_RULES = [
