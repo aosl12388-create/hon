@@ -1793,9 +1793,32 @@ document.getElementById('w-prev').onclick = () => { wState.date = addDays(monday
 document.getElementById('w-next').onclick = () => { wState.date = addDays(monday(wState.date), 7); renderWeekly(); renderHeader(); };
 document.getElementById('w-this').onclick = () => { wState.date = today(); renderWeekly(); renderHeader(); };
 document.getElementById('w-pm').onchange = e => { wState.pm = e.target.value; renderWeekly(); renderHeader(); };
+// plain report text → HTML with real nested lists, so Slack keeps the 상위·하위 bullets on paste
+function slackHtml(text) {
+  const lines = String(text).replace(/\r/g, '').split('\n'), ind = l => l.match(/^ */)[0].length;
+  const bl = lines.filter(l => /^ *[*•\-◦·▪→] /.test(l) && ind(l) > 0).map(ind), unit = bl.length ? Math.min(...bl) : 3;
+  let h = '', depth = -1; const open = [];
+  const close = to => { while (depth > to) { h += '</li></ul>'; depth--; } };
+  lines.forEach(l => {
+    if (!l.trim()) return;
+    const m = l.match(/^( *)[*•\-◦·▪] (.*)$/) || (ind(l) > 0 && l.match(/^( *)(→ .*)$/));
+    if (m) { const d = Math.floor(m[1].length / unit), t = esc(m[2]), item = d === 0 && /^\d+-\d+/.test(m[2]) ? `<b>${t}</b>` : t;
+      if (d > depth) { while (depth < d) { h += depth < d - 1 ? '<ul><li>' : '<ul><li>'; depth++; if (depth < d) {} } h += item; }
+      else { close(d); h += `</li><li>${item}`; }
+      return; }
+    close(-1); const t = esc(l.trim());
+    h += /^(\d+\. |■ |\[|\d{1,2}\/\d{1,2})/.test(l.trim()) ? `<p><b>${t}</b></p>` : `<p>${t}</p>`;
+  });
+  close(-1); return h;
+}
+async function copyRich(text) {
+  if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+    await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([`<meta charset="utf-8">${slackHtml(text)}`], { type: 'text/html' }), 'text/plain': new Blob([text], { type: 'text/plain' }) })]);
+  } else await navigator.clipboard.writeText(text);
+}
 document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
   const text = document.getElementById(b.dataset.copy).textContent;
-  try { await navigator.clipboard.writeText(text); toast('복사했어요. 슬랙에 붙여 넣으세요'); }
+  try { await copyRich(text); toast('복사했어요. 슬랙에 붙여 넣으면 글머리표 단계가 그대로 나와요'); }
   catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('텍스트를 선택해 두었어요. Ctrl+C로 복사하세요'); }
 }));
 
