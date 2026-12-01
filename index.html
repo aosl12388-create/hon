@@ -1902,6 +1902,7 @@ function prjInfo(p) {
   let health = ['go', '순항'];
   if (status === '종료') health = ['done', '종료']; else if (status === '보류') health = ['mute', '보류'];
   else if (next && next.date && next.date < t) health = ['late', '일정 지남'];
+  else if (live && !last && p.createdAt && daysBetween(p.createdAt.slice(0, 10), t) <= STALE_DAYS) health = ['mute', '새 프로젝트'];
   else if (live && idle > STALE_DAYS) health = ['stale', last ? '정체' : '기록 없음'];
   const wk0 = monday(t), spark = Array.from({ length: 8 }, (_, i) => { const a = addDays(wk0, -7 * (7 - i)), b = addDays(a, 6); return past.filter(e => e.date >= a && e.date <= b).length; });
   return { ev, past, last, stage, auto, next, status, idle, health, spark, docs: docsOf(p.id).length, acts: ev.filter(e => e.act).length };
@@ -1989,7 +1990,7 @@ function renderArcDetail() {
         <div class="th"><span class="chip-type">${esc(a.type || '활동')}</span><span class="tt">${hl(a.org || '', q)}</span>${a.stage ? `<span class="chip-stage">${esc(a.stage)}</span>` : ''}<span class="who">${esc(a.pm || '')}</span></div>
         ${a.content ? `<div class="nx2">${hl(a.content, q)}</div>` : ''}${a.next ? `<div class="nx2">→ ${esc(a.next)}${a.nextDate ? ` (${esc(md(a.nextDate))})` : ''}</div>` : ''}</div></div>`; } });
   const facts = [
-    ['진행 단계', I.stage || '미정', I.auto ? '최근 영업 활동 기준 자동 표시' : '직접 지정'],
+    ['진행 단계', I.stage || '미정', !I.stage ? "'프로젝트 수정'에서 정하거나 영업 활동에 단계를 적어요" : I.auto ? '최근 영업 활동 기준 자동 표시' : '직접 지정'],
     ['최근 움직임', I.last ? ago(I.last.date) : '기록 없음', I.last ? `${md(I.last.date)} · ${I.last.kind}` : '자료나 활동을 추가해 주세요'],
     ['다음 일정', I.next && I.next.date ? dday(I.next.date) : (I.next ? '날짜 미정' : '없음'), I.next ? `${I.next.date ? md(I.next.date) + ' · ' : ''}${I.next.what}` : "'프로젝트 수정'에서 정해요"],
     plan ? ['매출 예정액', eok(sales(plan)), `영업 계획 No.${plan.no} · 수주 ${plan.when || '-'}`] : ['쌓인 기록', `${I.docs + I.acts}건`, `자료 ${I.docs} · 영업 활동 ${I.acts}`]
