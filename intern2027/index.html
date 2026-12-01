@@ -51,6 +51,23 @@ h2{font-size:clamp(30px,3.4vw,42px);font-weight:700}
 section>.wrap{position:relative;z-index:1}
 
 
+
+/* v21 지원금 설명 */
+.calc-out .formula{margin:2px 0 14px;font-size:14px;color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.m-card{border-radius:20px;background:var(--glass);border:1px solid var(--edge);padding:26px 26px 24px;display:flex;flex-direction:column;gap:8px}
+.m-card h3{font-size:19px;font-weight:750;margin:0}
+.m-card p{margin:0;font-size:14px;color:var(--sub);line-height:1.65}
+.m-card .m-calc{font-size:14px;color:#cdd6ff;padding:10px 12px;border-radius:12px;background:rgba(79,125,255,.12);border:1px solid rgba(79,125,255,.25);font-variant-numeric:tabular-nums}
+.m-card .m-calc b{color:#fff;font-size:16px}
+.m-to{align-self:flex-start;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(79,125,255,.18);color:#a9bcff}
+.m-to.ok{background:rgba(63,208,255,.16);color:#8fe4ff}
+.m-foot{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.m-foot>div{display:grid;gap:4px;padding:18px 22px;border-radius:16px;border:1px dashed rgba(255,255,255,.16)}
+.m-foot b{font-size:15px}
+.m-foot span{font-size:14px;color:var(--sub);line-height:1.6}
+@media(max-width:960px){.money{grid-template-columns:minmax(0,1fr)}.m-foot{grid-template-columns:minmax(0,1fr)}}
+
 /* v20 배경 연출 추가 */
 .fx .aurora{position:absolute;left:50%;top:-30%;width:160vmax;height:160vmax;transform:translateX(-50%);border-radius:50%;
  background:conic-gradient(from 0deg,transparent 0 10%,rgba(79,125,255,.35) 18%,transparent 28%,rgba(123,92,255,.32) 40%,transparent 52%,rgba(63,208,255,.25) 64%,transparent 74%,rgba(192,77,255,.25) 86%,transparent 96%);
@@ -599,13 +616,38 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
         <div class="ctrl"><label for="nMentor">멘토 인원 <output id="oMentor">1명</output></label><input type="range" id="nMentor" min="1" max="2" value="1"><small>멘토 수당: 멘토 1명당 30만원 (8주)</small></div>
       </div>
       <div class="calc-out" aria-live="polite">
-        <span class="lab">회사가 받는 금액</span>
+        <span class="lab">회사와 멘토 직원이 받는 금액</span>
         <div class="total"><span id="total">110</span><em>만원</em></div>
+        <p class="formula" id="formula">인턴 2명 × 40만원 + 멘토 1명 × 30만원</p>
         <div class="kv"><span>기업 지원금</span><b id="sCo">80만원</b></div>
         <div class="kv"><span>멘토 수당</span><b id="sMe">30만원</b></div>
         <div class="kv"><span>인턴 수당 회사 부담</span><b>0원</b></div>
         <small>2026년 사업 기준 금액입니다.</small>
       </div>
+    </div>
+    <div class="money">
+      <article class="m-card">
+        <span class="m-to">회사가 받음</span>
+        <h3>기업 지원금</h3>
+        <p class="m-calc">인턴 1명 × 주 5만원 × 8주 = <b>40만원</b></p>
+        <p>인턴을 받아 8주 동안 함께 일하는 회사에 지급합니다. 인턴이 늘어나면 그만큼 늘어납니다.</p>
+      </article>
+      <article class="m-card">
+        <span class="m-to">멘토 직원이 받음</span>
+        <h3>멘토 수당</h3>
+        <p class="m-calc">멘토 1명 × 8주 = <b>30만원</b></p>
+        <p>인턴에게 업무를 알려 주고 피드백을 주는 회사 직원에게 지급합니다. 멘토는 인턴 수보다 많을 수 없습니다.</p>
+      </article>
+      <article class="m-card">
+        <span class="m-to ok">회사 부담 없음</span>
+        <h3>인턴 수당</h3>
+        <p class="m-calc">회사 부담 <b>0원</b></p>
+        <p>인턴에게 주는 수당은 정부 사업 예산에서 운영기관을 통해 지급합니다. 회사가 따로 급여를 주지 않아도 됩니다.</p>
+      </article>
+    </div>
+    <div class="m-foot">
+      <div><b>언제 받나요?</b><span>8주 인턴십이 끝나고 수료와 정산 단계에서 지급합니다. 정산 서류는 유디임팩트가 함께 챙깁니다.</span></div>
+      <div><b>금액이 달라질 수 있나요?</b><span>실제 근무 기간과 출결에 따라 달라질 수 있고, 2027년 공고에서 기준이 바뀔 수 있습니다. 확정 금액은 공고 후 다시 안내드립니다.</span></div>
     </div>
   </div>
 </section>
@@ -717,6 +759,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     const co = i * 40, me = m * 30, tot = (co + me).toLocaleString('ko-KR');
     nI.style.setProperty('--p', pct(nI)); nM.style.setProperty('--p', pct(nM));
     $('oIntern').textContent = i + '명'; $('oMentor').textContent = m + '명';
+    $('formula').textContent = `인턴 ${i}명 × 40만원 + 멘토 ${m}명 × 30만원`;
     $('sCo').textContent = $('hCo').textContent = co + '만원';
     $('sMe').textContent = $('hMe').textContent = me + '만원';
     $('total').textContent = $('hTotal').textContent = tot;
