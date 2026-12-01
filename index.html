@@ -781,6 +781,11 @@ mark { background: #FFE58A; color: inherit; border-radius: 2px; padding: 0 1px; 
 .dpaste summary { cursor: pointer; font-size: 14px; font-weight: 800; color: var(--accent); }
 .dpaste summary span { font-weight: 400; font-size: 12px; color: var(--muted); margin-left: 6px; }
 .dpaste textarea { width: 100%; margin: 10px 0; line-height: 1.6; font-size: 13px; box-sizing: border-box; }
+.dacts { margin-top: var(--s-4); border: 1px solid var(--accent-20); border-radius: var(--r-md); padding: 14px; background: var(--white); }
+.dacts-h { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: start; margin-bottom: 10px; }
+.dacts-h h3 { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: var(--ink); }
+.dacts-h p { margin: 0; font-size: 12px; color: var(--muted); }
+.dacts td .src { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
 .wform { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
 .wform label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--soft-ink); }
 .wform textarea.ctl { min-height: 120px; height: auto; line-height: 1.6; }
@@ -969,6 +974,11 @@ select.off { background: var(--red-10); }
             <label>3. 내일<textarea class="ctl" name="c" rows="7" placeholder="3-1. GS리테일·두나무 기획안 발송&#10;  - 리멤버 담당자 미팅"></textarea></label>
             <div class="btn-row span3"><button class="btn primary" type="submit">보고 저장</button><button class="btn" type="button" data-fill="d">활동 기록으로 '완료' 채우기</button><span class="card-sub" id="d-wstate"></span></div>
           </form>
+          <div class="dacts" id="d-acts" hidden>
+            <div class="dacts-h"><div><h3>이 보고에서 뽑은 영업 활동 후보</h3><p id="d-asum">체크한 활동은 '보고 저장'을 누를 때 영업 활동 기록에도 함께 저장돼요. 기관·내용은 표에서 바로 고칠 수 있어요.</p></div>
+              <div class="btn-row"><button class="btn" type="button" id="d-aredo">세 칸 내용으로 다시 뽑기</button><button class="btn ghost" type="button" id="d-aoff">후보 닫기</button></div></div>
+            <div class="scroll edit"><table class="db-table" id="d-atable"></table></div>
+          </div>
           <div class="wlist" id="d-wlist"></div>
         </article>
       </div>
@@ -1522,7 +1532,7 @@ function renderWrite(pre) {
     const { kind, date } = repKey(pre), body = { kind, date, pm, a: f.a.value.trim(), b: f.b.value.trim(), c: f.c.value.trim(), updatedAt: new Date().toISOString() };
     REPORTS = REPORTS.filter(r => !(r.kind === kind && r.date === date && r.pm === pm)); if (body.a || body.b || body.c) REPORTS.push(body);
     wDirty[pre] = false; renderAll(); toast('보고를 저장하는 중…');
-    try { await api('POST', { action: 'saveReport', report: body }); toast('보고를 저장했어요'); } catch (x) { handleWriteError(x); load(true); }
+    try { await api('POST', { action: 'saveReport', report: body }); const n = pre === 'd' ? await saveDActs() : 0; toast(n ? `보고와 영업 활동 ${n}건을 저장했어요` : '보고를 저장했어요'); } catch (x) { handleWriteError(x); load(true); }
   });
   f.querySelector('[data-fill]').addEventListener('click', () => {
     const pm = document.getElementById(pre + '-wpm').value; if (!pm) { toast('작성자를 골라 주세요'); return; }
@@ -1545,6 +1555,71 @@ function writtenBlock(kind, date, pm) {
   return [r.a, r.b, r.c].map((v, i) => v ? `[${L[i]}]\n${v}\n` : '').join('');
 }
 
+// activity candidates from the three report boxes (team format: "1-1. 제목" / "  - 하위" / "    · 더 하위")
+const DP = { acts: [] };
+const typeOf = t => /메일|회신/.test(t) && !/미팅/.test(t) ? (LISTS.actType.find(x => /메일/.test(x)) || guessType(t)) : /콜드콜|통화|전화|컨텍|컨택/.test(t) && !/미팅/.test(t) ? (LISTS.actType.find(x => /전화|연락/.test(x)) || guessType(t)) : /기획안/.test(t) && !/미팅/.test(t) ? (LISTS.actType.find(x => /제안/.test(x)) || guessType(t)) : guessType(t);
+const nextWorkday = d => { let x = addDays(d, 1); while ([0, 6].includes(parse(x).getDay())) x = addDays(x, 1); return x; };
+const DONE_END = /(완료|발송|미팅|작성|진행|컨텍|컨택|통화|확인|제출|참석|송부|회신|방문)\s*(완료)?\s*$/;
+const LEAD_KW = /담당자|미팅|메일|제안|기획안|컨텍|컨택|콜|협력|통화|방문|회신|견적|계약/;
+function orgFrom(t) {
+  t = String(t || '').replace(/^\(.*?\)\s*/, '');
+  const dm = t.match(/([가-힣A-Za-z0-9&]{2,15})\s*(?:ESG|HR|CSR|사회공헌)?\s*(?:담당자|담당|팀장|대표|과장|부장|매니저)/); if (dm && !ORG_STOP.test(dm[1]) && !/^(기존|신규|사전|위한|기업)$|형$|지원$/.test(dm[1])) return cleanOrg(dm[1]);
+  const k = knownOrgs().find(o => t.includes(o) && !ORG_STOP.test(o)); if (k) { const m = t.match(new RegExp('^((?:[가-힣A-Za-z0-9&]+\\s*,\\s*)*' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:\\s*,\\s*[가-힣A-Za-z0-9&]+)*)')); return m ? m[1] : k; }
+  const [o, , strong] = splitOrg(t); if (o && strong) return o;
+  const m = t.match(/^([가-힣A-Za-z0-9&]{2,15}(?:\s*,\s*[가-힣A-Za-z0-9&]{2,15})*)\s+(.*)$/);
+  if (m && !ORG_STOP.test(m[1]) && !/^(금주|금일|오늘|내일|기존|신규|총|사전|홈페이지|수요조사|콜드콜|기업|대기업|중견기업|B2B|B2C)/.test(m[1]) && LEAD_KW.test(m[2])) return cleanOrg(m[1]);
+  return '';
+}
+function itemsOf(txt) { // → [{title, subs:[{t, deep:[]}]}]
+  const out = []; let cur = null, sub = null;
+  String(txt || '').split('\n').filter(l => l.trim()).forEach(l => { const ind = l.match(/^ */)[0].length, t = l.trim().replace(/^[-·•*◦▪]\s*/, '');
+    if (/^\d+-\d+\.?\s/.test(t) || (!ind && !/^[-·•*]/.test(l.trim()))) { cur = { title: t.replace(/^\d+-\d+\.?\s*/, ''), subs: [] }; out.push(cur); sub = null; return; }
+    if (!cur) { cur = { title: '', subs: [] }; out.push(cur); }
+    if (ind <= 2 || !sub) { sub = { t, deep: [] }; cur.subs.push(sub); } else sub.deep.push(t); });
+  return out;
+}
+function dailyActs(a, b, c, date, pm) {
+  const rows = [], mk = (text, title, extra) => { const org = orgFrom(text) || orgFrom(title), full = (title && !text.includes(title) ? title + ' · ' : '') + text;
+    return { use: !!org && SALES_RE.test(text + ' ' + title), date, pm, type: typeOf(text), stage: guessStage(text), org, cat: LISTS.cat.find(x => full.includes(x)) || '', content: full + (extra ? ` (${extra})` : ''), next: '', nextDate: '' }; };
+  itemsOf(a).forEach(it => { let main = null;
+    if (it.title && (DONE_END.test(it.title) || !it.subs.length)) { main = mk(it.title, ''); rows.push(main); }
+    it.subs.forEach(sb => { const deep = sb.deep.join(', ');
+      if (/예정/.test(sb.t) && !/완료/.test(sb.t)) { const tgt = main || rows[rows.length - 1]; if (tgt) { tgt.next = sb.t; tgt.nextDate = findDate(sb.t, date) || ''; return; } }
+      const r = mk(sb.t, it.title, deep); rows.push(r); main = main || r; }); });
+  [[b, false], [c, true]].forEach(([txt, tmr]) => itemsOf(txt).forEach(it => { const lines = it.subs.length ? it.subs.map(x => x.t + (x.deep.length ? ` (${x.deep.join(', ')})` : '')) : [it.title];
+    lines.forEach(l => { const org = orgFrom(l) || (it.subs.length ? '' : orgFrom(it.title)); if (!org) return;
+      const nd = findDate(l, date) || (tmr ? nextWorkday(date) : ''), hit = rows.find(r => r.org && org.split(/\s*,\s*/).some(o => r.org.includes(o)));
+      if (hit) { if (!hit.next) { hit.next = l; hit.nextDate = nd; } return; }
+      rows.push({ use: false, date, pm, type: typeOf(l), stage: guessStage(l), org, cat: LISTS.cat.find(x => l.includes(x)) || '', content: (it.title ? it.title + ' · ' : '') + l, next: l, nextDate: nd, pending: true }); }); }));
+  return rows;
+}
+function renderDActs() {
+  const box = document.getElementById('d-acts'); box.hidden = !DP.acts.length; if (box.hidden) return;
+  const o = (list, v) => opts(list, v, '-');
+  document.getElementById('d-atable').innerHTML = '<thead><tr><th class="c">저장</th><th>유형</th><th>기관·고객사</th><th>내용</th><th>다음 액션</th><th>다음 일정</th><th>단계</th></tr></thead><tbody>' +
+    DP.acts.map((a, i) => `<tr><td class="c"><input type="checkbox" data-i="${i}" data-f="use" ${a.use ? 'checked' : ''} aria-label="저장"></td>
+      <td><select data-i="${i}" data-f="type">${o(LISTS.actType, a.type)}</select></td>
+      <td><input data-i="${i}" data-f="org" value="${esc(a.org)}" class="${a.org ? '' : 'off'}" placeholder="기관 입력" style="width:140px"></td>
+      <td class="wrap"><input data-i="${i}" data-f="content" value="${esc(a.content)}" style="width:300px;max-width:none">${a.pending ? '<span class="src">진행 중·내일 항목 · 아직 한 일이 아니라 기본으로 꺼 뒀어요</span>' : ''}</td>
+      <td><input data-i="${i}" data-f="next" value="${esc(a.next)}" style="width:200px;max-width:none"></td>
+      <td><input type="date" data-i="${i}" data-f="nextDate" value="${esc(a.nextDate)}"></td>
+      <td><select data-i="${i}" data-f="stage">${o(LISTS.stage, a.stage)}</select></td></tr>`).join('') + '</tbody>';
+  const n = DP.acts.filter(a => a.use).length;
+  document.getElementById('d-asum').textContent = `후보 ${DP.acts.length}건 중 ${n}건 체크 · 체크한 활동은 '보고 저장'을 누를 때 영업 활동 기록에도 함께 저장돼요 (${md(dState.date)} 날짜로)`;
+}
+function buildDActs() { const f = document.getElementById('d-wform'), pm = document.getElementById('d-wpm').value;
+  const have = new Set(ACTS.filter(a => a.date === dState.date && a.pm === pm).map(a => a.org + '|' + a.content));
+  DP.acts = dailyActs(f.a.value, f.b.value, f.c.value, dState.date, pm).filter(a => !have.has(a.org + '|' + a.content)); renderDActs(); }
+document.getElementById('d-atable').addEventListener('input', e => { const t = e.target, i = +t.dataset.i, f = t.dataset.f; if (!f) return; DP.acts[i][f] = t.type === 'checkbox' ? t.checked : t.value; if (f === 'org') t.classList.toggle('off', !t.value);
+  if (f === 'use') renderDActs(); });
+document.getElementById('d-aredo').onclick = () => { buildDActs(); toast(DP.acts.length ? `활동 후보 ${DP.acts.length}건을 다시 뽑았어요` : '영업 활동으로 보이는 항목이 없어요'); };
+document.getElementById('d-aoff').onclick = () => { DP.acts = []; renderDActs(); };
+async function saveDActs() {
+  const sel = DP.acts.filter(a => a.use); if (!sel.length) return 0;
+  const pm = document.getElementById('d-wpm').value, now = new Date().toISOString();
+  for (const a of sel) { const { use, pending, ...body } = a; body.pm = pm; body.date = dState.date; if (!body.org) body.org = '(기관 미기재)'; body.createdAt = now; body.updatedAt = now; await saveAct(null, body); }
+  DP.acts = DP.acts.filter(a => !a.use); renderDActs(); return sel.length;
+}
 // ---------- DAILY REPORT PASTE (team Slack format) ----------
 function parseDailyPaste(text) {
   const BUL = /^[*\-•◦▪▫●○·∙‣⁃\uFE0E\uFE0F]+[\s\uFE0E\uFE0F]*/;
@@ -1575,7 +1650,8 @@ document.getElementById('d-pgo').addEventListener('click', () => {
   const sel = document.getElementById('d-wpm'); if (!sel.value) { st.textContent = '오른쪽 위에서 작성자를 먼저 골라 주세요'; sel.focus(); return; }
   if (r.date && r.date !== dState.date) { dState.date = r.date; const di = document.getElementById('d-date'); if (di) di.value = r.date; wDirty.d = false; renderDaily(); }
   const f = document.getElementById('d-wform'); f.a.value = r.a; f.b.value = r.b; f.c.value = r.c; wDirty.d = true;
-  st.textContent = `${r.date ? md(r.date) + ' 보고로 ' : ''}완료 ${r.items[0]}건 · 진행 중 ${r.items[1]}건 · 내일 ${r.items[2]}건으로 나눴어요. 확인하고 '보고 저장'을 눌러 주세요`;
+  buildDActs(); const na = DP.acts.filter(a => a.use).length;
+  st.textContent = `${r.date ? md(r.date) + ' 보고로 ' : ''}완료 ${r.items[0]}건 · 진행 중 ${r.items[1]}건 · 내일 ${r.items[2]}건으로 나눴어요` + (DP.acts.length ? ` · 영업 활동 후보 ${DP.acts.length}건(체크 ${na}건)도 아래에 뽑았어요` : '') + ". 확인하고 '보고 저장'을 눌러 주세요";
   f.scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
 document.getElementById('d-pclear').addEventListener('click', () => { document.getElementById('d-ptext').value = ''; document.getElementById('d-pstate').textContent = ''; });
@@ -1596,7 +1672,7 @@ function findDate(t, base) {
   let m = t.match(/(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})/); if (m) return `${m[1]}-${pad(m[2])}-${pad(m[3])}`;
   m = t.match(/(\d{1,2})\s*[\/.]\s*(\d{1,2})(?!\d)/) || t.match(/(\d{1,2})월\s*(\d{1,2})일/);
   if (m) { const mm = +m[1], dd = +m[2]; if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) { let yy = y; if (mm < parse(base).getMonth() + 1 - 6) yy++; return `${yy}-${pad(mm)}-${pad(dd)}`; } }
-  if (/내일/.test(t)) return addDays(base, 1); if (/모레/.test(t)) return addDays(base, 2);
+  if (/(^|[^래])내일/.test(t)) return addDays(base, 1); if (/(^|[^가-힣])모레/.test(t)) return addDays(base, 2);
   return '';
 }
 function findPm(line) { return LISTS.pm.find(p => line.includes(p)) || ''; }
