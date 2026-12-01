@@ -617,49 +617,116 @@ body { --logo-h: 16px; --logo-h-sm: 16px; }
 .stat-help { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 2px 0 0; }
 .stat-card.is-hero .stat-help { color: rgba(255,255,255,.85); }
 @media (max-width: 1024px) { .guide { grid-template-columns: 1fr; } }
-.arc-side { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
-.arc-list { overflow: auto; display: grid; gap: 6px; padding-right: 2px; }
-.arc-list .grp { font-size: 11px; font-weight: 800; letter-spacing: .04em; color: var(--muted); margin: 8px 2px 2px; }
-.arc-list button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 3px; padding: 10px 12px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--white); }
-.arc-list button:hover { border-color: var(--accent); }
-.arc-list button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.arc-list button.on { border: 2px solid var(--accent); background: var(--accent-10); padding: 9px 11px; }
-.arc-list .pn { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.4; }
-.arc-list .pm2 { font-size: 12px; color: var(--soft-ink); }
-.arc-list .pc { font-size: 11px; color: var(--muted); }
-.arc-main { display: grid; gap: var(--s-4); align-content: start; }
+.sec-h { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; }
+.sec-h h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--ink); }
+.sec-h p { margin: 0; font-size: 12px; color: var(--muted); }
+.stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+.stat { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 18px; display: grid; gap: 2px; }
+.stat .sl { font-size: 12px; font-weight: 700; color: var(--soft-ink); }
+.stat .sv { font-size: 30px; font-weight: 700; color: var(--ink); line-height: 1.15; }
+.stat .sv small { font-size: 14px; color: var(--muted); font-weight: 600; margin-left: 3px; }
+.stat .ss { font-size: 12px; color: var(--muted); }
+.stat.alert .sv { color: #A1262B; }
+.pboard { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+.pcard { all: unset; box-sizing: border-box; cursor: pointer; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; position: relative; }
+.pcard:hover { border-color: var(--accent); box-shadow: 0 4px 14px rgba(31, 104, 124, .08); }
+.pcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pcard.on { border: 2px solid var(--accent); padding: 15px 17px; }
+.pcard .ph { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+.pcard .pt { font-size: 16px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+.pcard .pm2 { font-size: 12px; color: var(--soft-ink); margin-top: 2px; }
+.pcard .rows { display: grid; gap: 6px; font-size: 12px; }
+.pcard .rows div { display: grid; grid-template-columns: 64px 1fr; gap: 6px; align-items: baseline; }
+.pcard .rows dt, .pcard .rows .k { color: var(--muted); font-weight: 700; }
+.pcard .rows .v { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pcard .pf { display: flex; justify-content: space-between; align-items: end; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); }
+.pcard .cnts { font-size: 12px; color: var(--muted); }
+.spark { display: flex; align-items: end; gap: 2px; height: 22px; }
+.spark i { width: 7px; border-radius: 2px 2px 0 0; background: var(--accent); min-height: 2px; }
+.spark i.z { background: var(--gray-1); }
+.pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.pill.go { background: var(--accent-10); color: var(--accent); } .pill.stale { background: var(--red-10); color: #A1262B; }
+.pill.late { background: #FFF1D6; color: #8A5A00; } .pill.done { background: #E3F4EA; color: #1B6B3A; } .pill.mute { background: var(--gray-1); color: var(--soft-ink); }
+.dd { font-weight: 800; } .dd.soon { color: #8A5A00; } .dd.over { color: #A1262B; }
+.stepper { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; }
+.stepper i { height: 6px; border-radius: 999px; background: var(--gray-1); }
+.stepper i.on { background: var(--accent); } .stepper i.cur { background: var(--accent); box-shadow: 0 0 0 2px var(--white), 0 0 0 3px var(--accent); }
+.stepper.hold i.on, .stepper.hold i.cur { background: #B7B2A8; box-shadow: none; }
+.steplab { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 5px; }
+.steplab b { color: var(--accent); font-weight: 800; }
+.bigstep { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin: 16px 0 6px; }
+.bigstep span { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); padding: 8px 4px; border-radius: var(--r-sm); background: var(--gray-1); position: relative; }
+.bigstep span.on { background: var(--accent-10); color: var(--accent); }
+.bigstep span.cur { background: var(--accent); color: var(--paper); }
+.lanes { display: grid; min-width: 760px; font-size: 12px; }
+.lanes .lh { font-size: 11px; color: var(--muted); font-weight: 700; text-align: center; padding: 0 0 6px; border-bottom: 1px solid var(--line); }
+.lanes .lh.mo { color: var(--ink); }
+.lanes .ln { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.lanes .ln:hover { color: var(--accent); }
+.lanes .ln, .lanes .lh.c0 { position: sticky; left: 0; background: var(--white); z-index: 1; }
+.lanes .ln.on { color: var(--accent); }
+.lanes .lc { border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 2px; padding: 6px 2px; min-height: 36px; }
+.lanes .lc.now { background: var(--accent-10); }
+.lanes .lc.fut { background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(0,0,0,.025) 6px 8px); }
+.ev { width: 9px; height: 9px; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 1.5px var(--white); }
+.ev.nx { background: transparent !important; box-shadow: inset 0 0 0 2px var(--ink); width: 11px; height: 11px; }
+.lanes .more { font-size: 10px; color: var(--muted); font-weight: 700; }
+.lane-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--soft-ink); }
+.lane-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.k0 { background: #1F687C; } .k1 { background: #2E9E5B; } .k2 { background: #3D6FB8; } .k3 { background: #D39A1F; } .k4 { background: #8A5BB0; } .k5 { background: #C8453F; } .k6 { background: #9A958B; }
+.arc-main { display: grid; gap: var(--s-4); }
 .arc-main > .db-card { margin: 0; }
-.arc-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+.arc-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
 .arc-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--soft-ink); }
 .arc-form label span { font-weight: 400; color: var(--muted); font-size: 12px; }
 .arc-form .span2 { grid-column: 1 / -1; }
 .arc-form textarea.ctl { height: auto; line-height: 1.6; }
 .arc-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; flex-wrap: wrap; }
-.arc-head h2 { margin: 0 0 4px; font-size: 20px; font-weight: 800; color: var(--ink); }
+.arc-head .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--accent); margin-bottom: 4px; }
+.arc-head h2 { margin: 0 0 4px; font-size: 22px; font-weight: 800; color: var(--ink); }
 .arc-head .meta { font-size: 13px; color: var(--soft-ink); line-height: 1.6; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.facts div { background: var(--ivory-50); border-radius: var(--r-md); padding: 10px 12px; display: grid; gap: 2px; }
+.facts .k { font-size: 11px; font-weight: 700; color: var(--muted); }
+.facts .v { font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+.facts .s { font-size: 12px; color: var(--soft-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .arc-memo { white-space: pre-wrap; font-size: 13px; line-height: 1.6; color: var(--soft-ink); background: var(--ivory-50); border-radius: var(--r-md); padding: 10px 12px; margin-top: 10px; }
-.arc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
-.arc-chips button { all: unset; cursor: pointer; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: var(--gray-1); color: var(--soft-ink); }
+.arc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.arc-chips button { all: unset; cursor: pointer; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: var(--gray-1); color: var(--soft-ink); display: inline-flex; align-items: center; gap: 5px; }
+.arc-chips button .ev { box-shadow: none; width: 7px; height: 7px; }
 .arc-chips button.on { background: var(--ink); color: var(--paper); }
 .arc-chips button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.arc-items { display: grid; gap: 10px; }
-.arc-item { border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; background: var(--white); display: grid; gap: 6px; }
-.arc-item .ih { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.arc-item .ih .en { font-size: 12px; color: var(--muted); }
-.arc-item .it { font-size: 15px; font-weight: 700; color: var(--ink); flex: 1; min-width: 160px; }
-.arc-item .ib { white-space: pre-wrap; font-size: 13px; line-height: 1.65; color: var(--soft-ink); max-height: 6.6em; overflow: hidden; position: relative; }
-.arc-item .ib.open { max-height: none; }
-.arc-item .ib:not(.open).long::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2em; background: linear-gradient(transparent, var(--white)); }
-.arc-item .ia { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.arc-item .ia .btn { min-height: 30px; padding: 2px 10px; font-size: 12px; }
-.arc-item a.lnk { font-size: 12px; font-weight: 700; color: var(--accent); text-decoration: none; border: 1px solid var(--accent-20); border-radius: 999px; padding: 4px 10px; }
-.arc-item a.lnk:hover { background: var(--accent-10); }
-.dt { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--accent-10); color: var(--accent); white-space: nowrap; }
+.tl { position: relative; display: grid; gap: 0; }
+.tl-m { font-size: 13px; font-weight: 800; color: var(--ink); margin: 14px 0 8px; display: flex; align-items: center; gap: 8px; }
+.tl-m:first-child { margin-top: 0; }
+.tl-m::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.tl-m.up { color: #8A5A00; }
+.tl-i { display: grid; grid-template-columns: 66px 18px 1fr; gap: 0 10px; }
+.tl-i .td { font-size: 12px; color: var(--soft-ink); text-align: right; padding-top: 12px; font-weight: 700; }
+.tl-i .rail { position: relative; display: flex; justify-content: center; }
+.tl-i .rail::before { content: ''; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--line); }
+.tl-i .rail .ev { position: relative; margin-top: 14px; width: 12px; height: 12px; box-shadow: 0 0 0 3px var(--white); }
+.tl-i .rail .ev.nx { width: 12px; height: 12px; background: var(--white) !important; box-shadow: inset 0 0 0 2px #8A5A00, 0 0 0 3px var(--white); }
+.tl-i .tb { padding: 8px 0 14px; display: grid; gap: 5px; min-width: 0; }
+.tl-i .th { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tl-i .tt { font-size: 14px; font-weight: 700; color: var(--ink); }
+.tl-i .who { font-size: 12px; color: var(--muted); }
+.tl-i .ib { white-space: pre-wrap; font-size: 13px; line-height: 1.65; color: var(--soft-ink); max-height: calc(6.6em + 16px); overflow: hidden; position: relative; background: var(--ivory-50); border-radius: var(--r-md); padding: 8px 12px; }
+.tl-i .ib.open { max-height: none; }
+.tl-i .ib:not(.open).long::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2em; background: linear-gradient(transparent, var(--ivory-50)); }
+.tl-i .nx2 { font-size: 12px; color: var(--soft-ink); }
+.tl-i .ia { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.tl-i .ia .btn { min-height: 28px; padding: 2px 8px; font-size: 12px; }
+a.lnk { font-size: 12px; font-weight: 700; color: var(--accent); text-decoration: none; border: 1px solid var(--accent-20); border-radius: 999px; padding: 3px 10px; }
+a.lnk:hover { background: var(--accent-10); }
+.dt { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--accent-10); color: var(--accent); white-space: nowrap; }
 .dt.t1 { background: #E3F4EA; color: #1B6B3A; } .dt.t2 { background: #E6EEF9; color: #2B4E86; } .dt.t3 { background: #FFF1D6; color: #8A5A00; }
 .dt.t4 { background: #F2E8F7; color: #6B3A86; } .dt.t5 { background: var(--red-10); color: #A1262B; } .dt.t6 { background: var(--gray-1); color: var(--soft-ink); }
+.help-fold summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--soft-ink); }
 mark { background: #FFE58A; color: inherit; border-radius: 2px; padding: 0 1px; }
-@media (max-width: 1024px) { .arc-side { position: static; max-height: none; } .arc-list { max-height: 320px; } }
-@media (max-width: 640px) { .arc-form { grid-template-columns: 1fr; } }
+@media (max-width: 1200px) { .pboard { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1024px) { .stat-row, .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .arc-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .pboard, .arc-form { grid-template-columns: 1fr; } .stat .sv { font-size: 24px; } .bigstep span { font-size: 10px; padding: 6px 1px; } .tl-i { grid-template-columns: 52px 14px 1fr; gap: 0 6px; } }
 .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
 .kpi-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .kgroup { margin-bottom: var(--s-5); }
@@ -828,8 +895,8 @@ select.off { background: var(--red-10); }
       <a href="#weekly" data-v="weekly">위클리 보고</a>
       <a href="#kpi" data-v="kpi">월간 KPI 달력</a>
       <a href="#import" data-v="import">슬랙 붙여넣기</a>
-      <p class="db-menu-label">ARCHIVE</p>
-      <a href="#archive" data-v="archive">프로젝트 아카이브</a>
+      <p class="db-menu-label">PROJECTS</p>
+      <a href="#archive" data-v="archive">프로젝트 현황·아카이브</a>
       <p class="db-menu-label">PIPELINE</p>
       <a href="#overview" data-v="overview">영업 계획 현황</a>
       <a href="#plan" data-v="plan">Cell 영업 계획</a>
@@ -1031,47 +1098,58 @@ select.off { background: var(--red-10); }
 
     <!-- OVERVIEW (pipeline) -->
     <section class="view" id="view-archive">
-      <div class="guide"><div class="db-tint"><h3><b>1</b>프로젝트를 먼저 만들어요</h3><p>'+ 새 프로젝트'로 사업 하나를 만들어요. 영업 계획 행을 고르면 이름·고객사·담당 PM이 채워져요. '관련 기관 키워드'를 적으면 그 기관과의 영업 활동 기록이 자동으로 모여요.</p></div><div class="db-tint"><h3><b>2</b>자료를 붙여 넣어 쌓아요</h3><p>티로(Tiro) 회의록, 메일 본문, 제안서·기획안을 프로젝트에 붙여 넣어요. 파일은 구글 드라이브·티로 공유 링크를 함께 넣으면 눌러서 바로 열려요.</p></div><div class="db-tint"><h3><b>3</b>찾을 때는 검색 한 번</h3><p>위 검색창에 기관명·키워드를 넣으면 모든 프로젝트의 제목과 본문에서 찾아줘요. 유형 칩을 누르면 미팅록·메일·제안서만 골라 봐요.</p></div></div>
       <div class="toolbar">
-        <label style="flex:1;min-width:220px">검색<input type="search" class="ctl" id="a-q" placeholder="기관명, 키워드, 메일 내용…"></label>
+        <label style="flex:1;min-width:220px">검색<input type="search" class="ctl" id="a-q" placeholder="프로젝트, 기관명, 메일·회의록 내용…"></label>
         <label>담당 PM<select class="ctl" id="a-pm"></select></label>
         <label>상태<select class="ctl" id="a-st"></select></label>
         <div class="btn-row"><button class="btn primary" id="a-newp">+ 새 프로젝트</button></div>
       </div>
-      <div class="db-section db-grid">
-        <article class="db-card col-4 arc-side">
-          <header class="card-head"><div><h2 class="card-title">프로젝트</h2><p class="card-sub" id="a-list-sub"></p></div></header>
-          <div class="arc-list" id="a-list"></div>
-        </article>
-        <div class="col-8 arc-main">
-          <article class="db-card arc-pform" id="a-pcard" hidden>
-            <header class="card-head"><div><h2 class="card-title" id="a-ptitle">새 프로젝트</h2><p class="card-sub">이름만 적어도 저장돼요</p></div></header>
-            <form class="arc-form" id="a-pform" autocomplete="off">
-              <label class="span2">영업 계획에서 가져오기 <span>(선택)</span><select class="ctl" name="planNo" id="a-plansel"></select></label>
-              <label class="span2">프로젝트명<input class="ctl" name="name" required maxlength="200" placeholder="예: 하나 소셜벤처 유니버시티 기창업가트랙 2027"></label>
-              <label>고객사·기관<input class="ctl" name="client" maxlength="200" placeholder="예: 하나금융그룹"></label>
-              <label>담당 PM<select class="ctl" name="pm"></select></label>
-              <label>상태<select class="ctl" name="status"></select></label>
-              <label>관련 기관 키워드 <span>(쉼표로 구분)</span><input class="ctl" name="keywords" maxlength="300" placeholder="예: 하나금융, 함께일하는재단"></label>
-              <label class="span2">메모<textarea class="ctl" name="memo" rows="3" placeholder="사업 개요, 핵심 담당자, 일정 등"></textarea></label>
-              <div class="btn-row span2"><button class="btn primary" type="submit">프로젝트 저장</button><button class="btn" type="button" id="a-pcancel">취소</button></div>
-            </form>
-          </article>
-          <div id="a-detail"></div>
-          <article class="db-card arc-dform" id="a-dcard" hidden>
-            <header class="card-head"><div><h2 class="card-title" id="a-dtitle">자료 추가</h2><p class="card-sub" id="a-dhint"></p></div></header>
-            <form class="arc-form" id="a-dform" autocomplete="off">
-              <label>자료 유형<select class="ctl" name="type" id="a-dtype"></select></label>
-              <label>날짜<input class="ctl en" type="date" name="date" required></label>
-              <label>작성자<select class="ctl" name="pm"></select></label>
-              <label>링크 <span>(티로·드라이브·메일 주소)</span><input class="ctl" name="link" type="url" maxlength="1000" placeholder="https://"></label>
-              <label class="span2">제목<input class="ctl" name="title" maxlength="300" placeholder="비워 두면 본문 첫 줄로 채워요"></label>
-              <label class="span2">내용<textarea class="ctl" name="body" id="a-dbody" rows="12" placeholder="회의록·메일 본문을 그대로 붙여 넣으세요"></textarea></label>
-              <div class="btn-row span2"><button class="btn primary" type="submit">자료 저장</button><button class="btn" type="button" id="a-dcancel">취소</button><span class="card-sub" id="a-dstate"></span></div>
-            </form>
-          </article>
-        </div>
+      <div class="db-section"><div class="stat-row" id="a-stats"></div></div>
+      <div class="db-section">
+        <div class="sec-h"><h2>프로젝트 진행 현황</h2><p>카드를 누르면 아래에 그 프로젝트의 타임라인이 열려요 · 막대는 최근 8주 동안 주별로 움직인 횟수예요</p></div>
+        <div class="pboard" id="a-board"></div>
       </div>
+      <div class="db-section">
+        <article class="db-card">
+          <header class="card-head"><div><h2 class="card-title">전체 타임라인</h2><p class="card-sub">최근 8주와 앞으로 4주 · 점 하나가 자료나 영업 활동 한 건, 빈 동그라미는 잡혀 있는 다음 일정이에요</p></div>
+            <div class="lane-legend" id="a-legend" aria-label="범례"></div></header>
+          <div class="scroll"><div class="lanes" id="a-lanes"></div></div>
+        </article>
+      </div>
+      <div class="db-section arc-main" id="a-main">
+        <article class="db-card arc-pform" id="a-pcard" hidden>
+          <header class="card-head"><div><h2 class="card-title" id="a-ptitle">새 프로젝트</h2><p class="card-sub">이름만 적어도 저장돼요 · 진행 단계를 비워 두면 최근 영업 활동의 단계로 자동 표시해요</p></div></header>
+          <form class="arc-form" id="a-pform" autocomplete="off">
+            <label class="span2">영업 계획에서 가져오기 <span>(선택)</span><select class="ctl" name="planNo" id="a-plansel"></select></label>
+            <label class="span2">프로젝트명<input class="ctl" name="name" required maxlength="200" placeholder="예: 하나 소셜벤처 유니버시티 기창업가트랙 2027"></label>
+            <label>고객사·기관<input class="ctl" name="client" maxlength="200" placeholder="예: 하나금융그룹"></label>
+            <label>담당 PM<select class="ctl" name="pm"></select></label>
+            <label>상태<select class="ctl" name="status"></select></label>
+            <label>진행 단계<select class="ctl" name="stage"></select></label>
+            <label>다음 액션<input class="ctl" name="nextAction" maxlength="300" placeholder="예: 운영안 초안 회신"></label>
+            <label>다음 일정<input class="ctl en" type="date" name="nextDate"></label>
+            <label class="span2">관련 기관 키워드 <span>(쉼표로 구분 · 이 기관과의 영업 활동이 타임라인에 자동으로 모여요)</span><input class="ctl" name="keywords" maxlength="300" placeholder="예: 하나금융, 함께일하는재단"></label>
+            <label class="span2">메모<textarea class="ctl" name="memo" rows="3" placeholder="사업 개요, 핵심 담당자, 일정 등"></textarea></label>
+            <div class="btn-row span2"><button class="btn primary" type="submit">프로젝트 저장</button><button class="btn" type="button" id="a-pcancel">취소</button></div>
+          </form>
+        </article>
+        <div id="a-detail"></div>
+        <article class="db-card arc-dform" id="a-dcard" hidden>
+          <header class="card-head"><div><h2 class="card-title" id="a-dtitle">자료 추가</h2><p class="card-sub" id="a-dhint"></p></div></header>
+          <form class="arc-form" id="a-dform" autocomplete="off">
+            <label>자료 유형<select class="ctl" name="type" id="a-dtype"></select></label>
+            <label>날짜<input class="ctl en" type="date" name="date" required></label>
+            <label>작성자<select class="ctl" name="pm"></select></label>
+            <label>링크 <span>(티로·드라이브·메일 주소)</span><input class="ctl" name="link" type="url" maxlength="1000" placeholder="https://"></label>
+            <label class="span2">제목<input class="ctl" name="title" maxlength="300" placeholder="비워 두면 본문 첫 줄로 채워요"></label>
+            <label class="span2">내용<textarea class="ctl" name="body" id="a-dbody" rows="12" placeholder="회의록·메일 본문을 그대로 붙여 넣으세요"></textarea></label>
+            <div class="btn-row span2"><button class="btn primary" type="submit">자료 저장</button><button class="btn" type="button" id="a-dcancel">취소</button><span class="card-sub" id="a-dstate"></span></div>
+          </form>
+        </article>
+      </div>
+      <details class="db-section help-fold"><summary>이 화면 사용법</summary>
+        <div class="guide" style="margin-top:12px"><div class="db-tint"><h3><b>1</b>프로젝트 만들기</h3><p>'+ 새 프로젝트'에서 영업 계획 행을 고르면 이름·고객사·담당 PM이 채워져요. '관련 기관 키워드'를 적으면 데일리 보고의 영업 활동이 자동으로 이어져요.</p></div><div class="db-tint"><h3><b>2</b>자료 쌓기</h3><p>프로젝트 카드를 누르고 '+ 자료 추가'로 티로 회의록, 메일, 제안서·기획안을 붙여 넣어요. 파일은 드라이브·티로 링크로 연결해요.</p></div><div class="db-tint"><h3><b>3</b>진행 보기</h3><p>카드의 단계 막대와 '최근 움직임·다음 일정'으로 한눈에 보고, 2주 넘게 움직임이 없으면 '정체'로 표시돼요.</p></div></div>
+      </details>
     </section>
 
     <section class="view" id="view-overview">
@@ -1220,7 +1298,7 @@ setInterval(() => { if (document.visibilityState === 'visible' && KEY && Date.no
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && KEY && Date.now() - lastLoad > 20000) load(true); });
 
 // ---------- routing ----------
-const VIEWS = { daily: ['DAILY REPORT', '데일리 영업 보고'], weekly: ['WEEKLY REPORT', '위클리 영업 보고'], kpi: ['MONTHLY KPI', '월간 KPI 달력'], archive: ['PROJECT ARCHIVE', '프로젝트 아카이브'], import: ['SLACK IMPORT', '슬랙 내용 가져오기'], overview: ['PIPELINE OVERVIEW', '27\' 영업 계획 현황'], plan: ['PIPELINE DATA', 'Cell 영업 계획'], lists: ['SETTINGS', '목록 관리'] };
+const VIEWS = { daily: ['DAILY REPORT', '데일리 영업 보고'], weekly: ['WEEKLY REPORT', '위클리 영업 보고'], kpi: ['MONTHLY KPI', '월간 KPI 달력'], archive: ['PROJECTS', '프로젝트 현황·아카이브'], import: ['SLACK IMPORT', '슬랙 내용 가져오기'], overview: ['PIPELINE OVERVIEW', '27\' 영업 계획 현황'], plan: ['PIPELINE DATA', 'Cell 영업 계획'], lists: ['SETTINGS', '목록 관리'] };
 function view() { const v = location.hash.slice(1); return VIEWS[v] ? v : 'daily'; }
 function route() {
   const v = view();
@@ -1235,7 +1313,7 @@ function renderHeader() {
   if (v === 'daily') { meta.textContent = md(dState.date) + ' · ' + (dState.pm || '전체 PM'); chip.textContent = '기록 ' + ACTS.filter(a => a.date === dState.date).length + '건'; }
   else if (v === 'weekly') { const m = monday(wState.date); meta.textContent = `${md(m)} ~ ${md(addDays(m, 6))} · ` + (wState.pm || '전체 PM'); chip.textContent = '주간 집계'; }
   else if (v === 'kpi') { meta.textContent = kState.month.replace('-', '년 ') + '월 · ' + (kState.pm || '팀 전체'); chip.textContent = '월간 KPI'; }
-  else if (v === 'archive') { meta.textContent = '사업별 미팅록·메일·제안서·기획안을 한곳에 모아요'; chip.textContent = `프로젝트 ${PROJECTS.length}개 · 자료 ${DOCS.length}건`; }
+  else if (v === 'archive') { meta.textContent = '사업별 진행 단계·타임라인과 미팅록·메일·제안서를 한곳에서 봐요'; chip.textContent = `프로젝트 ${PROJECTS.length}개 · 자료 ${DOCS.length}건`; }
   else if (v === 'import') { meta.textContent = '슬랙에 올린 보고를 붙여 넣으면 활동 기록·보고로 나눠 저장해요'; chip.textContent = '자동 분류'; }
   else { meta.textContent = '예정액 = 사업총액 × 진행율 × 수주 확률'; chip.textContent = '27\' 매출 계획'; }
 }
@@ -1785,11 +1863,14 @@ document.getElementById('k-pm').onchange = e => { kState.pm = e.target.value; kS
 
 // ---------- PROJECT ARCHIVE ----------
 const DOC_TYPES = ['미팅록', '메일', '제안서', '기획안', '계약·견적', '기타'];
+const EV_KINDS = ['영업 활동', ...DOC_TYPES];               // k0..k6 colors
 const DOC_HINT = { '미팅록': '티로(Tiro) 회의록의 요약이나 전문을 복사해 붙여 넣고, 티로 공유 링크를 넣어요', '메일': '메일 본문을 통째로 붙여 넣으면 제목·날짜를 알아서 채워요. 지메일 스레드 주소를 링크에 넣어 두면 원문으로 바로 가요', '제안서': '파일은 구글 드라이브 링크로, 내용에는 핵심 요약이나 버전별 변경점을 적어요', '기획안': '파일은 구글 드라이브 링크로, 내용에는 목표·일정·예산 요약을 적어요', '계약·견적': '견적 금액, 조건, 계약 일정을 적고 파일 링크를 넣어요', '기타': '참고 자료나 기사, 메모를 남겨요' };
 const PRJ_ST = ['제안·검토', '진행 중', '보류', '종료'];
+const STALE_DAYS = 14;
 const AR = { pid: '', type: '', q: '', pm: '', st: '', editP: null, editD: null, open: new Set(), confirm: null };
 try { AR.pid = localStorage.getItem('udi-arc-pid') || ''; } catch (e) {}
 const dtCls = t => 't' + (DOC_TYPES.indexOf(t) + 1 || 6);
+const evCls = k => 'k' + Math.max(0, EV_KINDS.indexOf(k) < 0 ? 6 : EV_KINDS.indexOf(k));
 const safeUrl = u => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
 const linkLabel = u => /tiro/i.test(u) ? '티로에서 열기' : /mail\.google/i.test(u) ? '메일에서 열기' : /docs\.google|drive\.google/i.test(u) ? '드라이브에서 열기' : /notion/i.test(u) ? '노션에서 열기' : '링크 열기';
 const kws = p => (p.keywords || '').split(/[,，、\n]/).map(x => x.trim()).filter(x => x.length > 1);
@@ -1798,49 +1879,130 @@ const docsOf = id => DOCS.filter(d => d.projectId === id);
 const qhit = (txt, q) => !q || String(txt || '').toLowerCase().includes(q.toLowerCase());
 const hl = (txt, q) => { const e = esc(txt); if (!q) return e; const qq = esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return e.replace(new RegExp(qq, 'gi'), m => `<mark>${m}</mark>`); };
 const planLabel = p => `No.${p.no} ${p.client ? p.client.replace(/\s*\(.*$/, '') + ' · ' : ''}${p.project}`;
+const daysBetween = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+const ago = d => { const n = daysBetween(d, today()); return n <= 0 ? '오늘' : n === 1 ? '어제' : n < 7 ? `${n}일 전` : n < 35 ? `${Math.floor(n / 7)}주 전` : `${Math.floor(n / 30)}개월 전`; };
+const dday = d => { const n = daysBetween(today(), d); return n === 0 ? 'D-DAY' : n > 0 ? `D-${n}` : `D+${-n}`; };
+const steps = () => LISTS.stage.filter(x => x !== '보류');
+// everything that happened on a project, newest first
+function prjEvents(p) {
+  const ev = docsOf(p.id).map(d => ({ kind: d.type || '기타', date: d.date || (d.updatedAt || '').slice(0, 10), title: d.title || '(제목 없음)', who: d.pm, doc: d }));
+  prjActs(p).forEach(a => ev.push({ kind: '영업 활동', date: a.date, title: `${a.type || '활동'} · ${a.org || ''}`.replace(/ · $/, ''), who: a.pm, act: a }));
+  return ev.filter(e => e.date).sort((a, b) => b.date.localeCompare(a.date));
+}
+// derived status for a project
+function prjInfo(p) {
+  const ev = prjEvents(p), t = today(), past = ev.filter(e => e.date <= t), last = past[0];
+  const acts = ev.filter(e => e.act && e.act.stage).sort((a, b) => b.date.localeCompare(a.date));
+  const stage = p.stage || (acts[0] && acts[0].act.stage) || '', auto = !p.stage && !!stage;
+  let next = null;
+  if (p.nextDate || p.nextAction) next = { date: p.nextDate || '', what: p.nextAction || '다음 일정' };
+  else { const up = ev.filter(e => e.act && e.act.nextDate && e.act.nextDate >= t).sort((a, b) => a.act.nextDate.localeCompare(b.act.nextDate))[0]; if (up) next = { date: up.act.nextDate, what: up.act.next || up.act.content || '후속 일정' }; }
+  const status = p.status || '진행 중', live = status === '진행 중' || status === '제안·검토';
+  const idle = last ? daysBetween(last.date, t) : Infinity;
+  let health = ['go', '순항'];
+  if (status === '종료') health = ['done', '종료']; else if (status === '보류') health = ['mute', '보류'];
+  else if (next && next.date && next.date < t) health = ['late', '일정 지남'];
+  else if (live && idle > STALE_DAYS) health = ['stale', last ? '정체' : '기록 없음'];
+  const wk0 = monday(t), spark = Array.from({ length: 8 }, (_, i) => { const a = addDays(wk0, -7 * (7 - i)), b = addDays(a, 6); return past.filter(e => e.date >= a && e.date <= b).length; });
+  return { ev, past, last, stage, auto, next, status, idle, health, spark, docs: docsOf(p.id).length, acts: ev.filter(e => e.act).length };
+}
+function stepBar(stage, small) {
+  const st = steps(), hold = stage === '보류', i = st.indexOf(stage);
+  if (small) return `<div><div class="stepper${hold ? ' hold' : ''}" role="img" aria-label="진행 단계 ${esc(stage || '미정')}">${st.map((x, k) => `<i class="${k < i ? 'on' : k === i ? 'cur' : ''}"></i>`).join('')}</div><div class="steplab"><span>${esc(st[0] || '')}</span><span>${stage ? `<b>${esc(stage)}</b>${i >= 0 ? ` · ${i + 1}/${st.length}단계` : ''}` : '단계 미정'}</span><span>${esc(st[st.length - 1] || '')}</span></div></div>`;
+  return `<div class="bigstep" role="img" aria-label="진행 단계 ${esc(stage || '미정')}">${st.map((x, k) => `<span class="${k < i ? 'on' : k === i ? 'cur' : ''}">${esc(x)}</span>`).join('')}</div>`;
+}
 function prjMatch(p) {
   if (AR.pm && p.pm !== AR.pm) return false; if (AR.st && (p.status || '진행 중') !== AR.st) return false;
   const q = AR.q; if (!q) return true;
-  return [p.name, p.client, p.keywords, p.memo].some(x => qhit(x, q)) || docsOf(p.id).some(d => qhit(d.title, q) || qhit(d.body, q));
+  return [p.name, p.client, p.keywords, p.memo, p.nextAction].some(x => qhit(x, q)) || docsOf(p.id).some(d => qhit(d.title, q) || qhit(d.body, q));
 }
+function nextLine(nx) { if (!nx) return '<span style="color:var(--muted)">잡힌 일정 없음</span>'; const n = nx.date ? daysBetween(today(), nx.date) : null;
+  return `${nx.date ? `<span class="dd ${n < 0 ? 'over' : n <= 3 ? 'soon' : ''}">${dday(nx.date)}</span> ${esc(md(nx.date))} · ` : ''}${esc(nx.what)}`; }
 function renderArchive() {
-  if (!document.getElementById('a-list')) return;
-  const pmSel = document.getElementById('a-pm'); pmSel.innerHTML = opts(LISTS.pm, AR.pm, '전체 PM');
+  if (!document.getElementById('a-board')) return;
+  document.getElementById('a-pm').innerHTML = opts(LISTS.pm, AR.pm, '전체 PM');
   document.getElementById('a-st').innerHTML = opts(PRJ_ST, AR.st, '전체 상태');
-  const list = PROJECTS.filter(prjMatch);
+  const order = { '진행 중': 0, '제안·검토': 1, '보류': 2, '종료': 3 };
+  const list = PROJECTS.filter(prjMatch).map(p => ({ p, I: prjInfo(p) }))
+    .sort((a, b) => (order[a.I.status] ?? 9) - (order[b.I.status] ?? 9) || ((a.I.next && a.I.next.date) || '9').localeCompare((b.I.next && b.I.next.date) || '9') || ((b.I.last && b.I.last.date) || '').localeCompare((a.I.last && a.I.last.date) || ''));
   if (AR.pid && !PROJECTS.some(p => p.id === AR.pid)) AR.pid = '';
-  if (!AR.pid && list.length && AR.editP == null) AR.pid = list[0].id;
-  document.getElementById('a-list-sub').textContent = AR.q ? `'${AR.q}' 검색 결과 ${list.length}개` : `${PROJECTS.length}개 · 자료 ${DOCS.length}건`;
-  let h = '';
-  [...PRJ_ST, ''].forEach(st => { const xs = list.filter(p => st ? (p.status || '진행 중') === st : !PRJ_ST.includes(p.status || '진행 중')); if (!xs.length) return;
-    h += `<p class="grp">${esc(st || '기타')} · ${xs.length}</p>`;
-    xs.sort((a, b) => (lastDoc(b.id) || b.updatedAt || '').localeCompare(lastDoc(a.id) || a.updatedAt || '')).forEach(p => { const n = docsOf(p.id).length, ld = lastDoc(p.id);
-      h += `<button data-pid="${esc(p.id)}" class="${p.id === AR.pid ? 'on' : ''}"><span class="pn">${hl(p.name, AR.q)}</span><span class="pm2">${esc([p.client, p.pm].filter(Boolean).join(' · ') || '-')}</span><span class="pc">자료 ${n}건${ld ? ' · 최근 ' + esc(md(ld)) : ''}</span></button>`; }); });
-  document.getElementById('a-list').innerHTML = h || `<div class="empty">${PROJECTS.length ? '조건에 맞는 프로젝트가 없어요' : "아직 프로젝트가 없어요.<br>'+ 새 프로젝트'로 시작해요."}</div>`;
-  renderArcDetail();
+  if (!AR.pid && list.length) AR.pid = list[0].p.id;
+  // stats
+  const t = today(), wk = monday(t), wkEnd = addDays(wk, 6), live = list.filter(x => x.I.status === '진행 중' || x.I.status === '제안·검토');
+  const moved = live.filter(x => x.I.past.some(e => e.date >= wk)).length, stale = live.filter(x => x.I.health[0] === 'stale' || x.I.health[0] === 'late').length;
+  const due = live.filter(x => x.I.next && x.I.next.date && x.I.next.date >= t && x.I.next.date <= addDays(t, 7)).length;
+  document.getElementById('a-stats').innerHTML = [
+    ['진행 중인 프로젝트', live.length, '개', `전체 ${list.length}개 중 · 보류·종료 제외`],
+    ['이번 주 움직인 프로젝트', moved, '개', `${md(wk)}부터 자료·활동이 쌓인 곳`],
+    ['7일 안에 잡힌 일정', due, '건', '카드의 D-day 순으로 정렬돼요'],
+    ['살펴볼 프로젝트', stale, '개', `${STALE_DAYS}일 넘게 조용하거나 일정이 지난 곳`, stale > 0]
+  ].map(([l, v, u, sub, al]) => `<div class="stat${al ? ' alert' : ''}"><span class="sl">${l}</span><span class="sv en">${v}<small>${u}</small></span><span class="ss">${esc(sub)}</span></div>`).join('');
+  // board
+  const mx = Math.max(1, ...list.flatMap(x => x.I.spark));
+  document.getElementById('a-board').innerHTML = list.map(({ p, I }) => `<button class="pcard${p.id === AR.pid ? ' on' : ''}" data-pid="${esc(p.id)}" aria-pressed="${p.id === AR.pid}">
+      <div class="ph"><div><div class="pt">${hl(p.name, AR.q)}</div><div class="pm2">${esc([p.client, p.pm].filter(Boolean).join(' · ') || '고객사·담당 미정')}</div></div><span class="pill ${I.health[0]}">${I.health[1]}</span></div>
+      ${stepBar(I.stage, true)}
+      <div class="rows"><div><span class="k">최근 움직임</span><span class="v">${I.last ? `${ago(I.last.date)} · ${esc(I.last.kind)} · ${esc(I.last.title)}` : '<span style="color:var(--muted)">아직 기록 없음</span>'}</span></div>
+        <div><span class="k">다음 일정</span><span class="v">${nextLine(I.next)}</span></div></div>
+      <div class="pf"><span class="cnts">자료 ${I.docs} · 영업 활동 ${I.acts}</span><span class="spark" title="최근 8주 주별 움직임: ${I.spark.join(', ')}" aria-label="최근 8주 주별 움직임 ${I.spark.join(', ')}">${I.spark.map(n => `<i class="${n ? '' : 'z'}" style="height:${n ? Math.max(4, Math.round(n / mx * 22)) : 2}px"></i>`).join('')}</span></div>
+    </button>`).join('') || `<div class="empty" style="grid-column:1/-1">${PROJECTS.length ? '조건에 맞는 프로젝트가 없어요' : "아직 프로젝트가 없어요. '+ 새 프로젝트'로 진행 중인 사업부터 등록해 보세요"}</div>`;
+  renderLanes(list); renderArcDetail();
 }
-const lastDoc = id => docsOf(id).map(d => d.date).filter(Boolean).sort().pop() || '';
+function renderLanes(list) {
+  const t = today(), w0 = addDays(monday(t), -7 * 8), W = 13, cols = Array.from({ length: W }, (_, i) => addDays(w0, 7 * i)), cur = monday(t);
+  document.getElementById('a-legend').innerHTML = EV_KINDS.map(k => `<span><i class="ev ${evCls(k)}"></i>${esc(k)}</span>`).join('') + '<span><i class="ev nx"></i>다음 일정</span>';
+  const box = document.getElementById('a-lanes');
+  if (!list.length) { box.innerHTML = '<div class="empty">프로젝트를 만들면 여기에 주별 흐름이 그려져요</div>'; box.style.gridTemplateColumns = '1fr'; return; }
+  box.style.gridTemplateColumns = `minmax(${innerWidth < 640 ? 110 : 150}px, ${innerWidth < 640 ? 130 : 220}px) repeat(${W}, minmax(40px, 1fr))`;
+  let h = '<div class="lh c0" style="text-align:left">프로젝트</div>' + cols.map((c, i) => { const d = parse(c), newMo = i === 0 || parse(cols[i - 1]).getMonth() !== d.getMonth();
+    return `<div class="lh${newMo ? ' mo' : ''}">${newMo ? `${d.getMonth() + 1}월 ` : ''}${d.getDate()}일${c === cur ? '<br>이번 주' : ''}</div>`; }).join('');
+  list.forEach(({ p, I }) => { h += `<div class="ln${p.id === AR.pid ? ' on' : ''}" data-pid="${esc(p.id)}" title="${esc(p.name)}">${esc(p.name)}</div>`;
+    cols.forEach(c => { const e = c.slice(0), end = addDays(c, 6), xs = I.ev.filter(x => x.date >= e && x.date <= end && x.date <= t), nx = I.next && I.next.date && I.next.date >= e && I.next.date <= end;
+      const dots = xs.slice(0, 4).map(x => `<i class="ev ${evCls(x.kind)}" title="${esc(md(x.date))} ${esc(x.kind)} · ${esc(x.title)}"></i>`).join('') + (xs.length > 4 ? `<span class="more">+${xs.length - 4}</span>` : '') + (nx ? `<i class="ev nx" title="${esc(md(I.next.date))} 다음 일정 · ${esc(I.next.what)}"></i>` : '');
+      h += `<div class="lc${c === cur ? ' now' : c > cur ? ' fut' : ''}" aria-label="${esc(p.name)} ${md(c)} 주 ${xs.length}건${nx ? ', 다음 일정' : ''}">${dots}</div>`; }); });
+  box.innerHTML = h;
+  const sc = box.parentElement; if (sc && sc.scrollWidth > sc.clientWidth) sc.scrollLeft = sc.scrollWidth - sc.clientWidth - 4 * 44;
+}
 function renderArcDetail() {
   const box = document.getElementById('a-detail'), p = PROJECTS.find(x => x.id === AR.pid);
-  if (!p) { box.innerHTML = AR.editP == null ? `<article class="db-card"><div class="empty">${PROJECTS.length ? '왼쪽에서 프로젝트를 골라 주세요' : '첫 프로젝트를 만들면 여기에서 미팅록·메일·제안서를 모아 볼 수 있어요'}</div></article>` : ''; document.getElementById('a-dcard').hidden = true; return; }
-  const all = docsOf(p.id), q = AR.q, plan = (PLAN.plan || []).find(x => String(x.no) === String(p.planNo));
-  const shown = all.filter(d => (!AR.type || d.type === AR.type) && (qhit(d.title, q) || qhit(d.body, q) || !q)).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.updatedAt || '').localeCompare(a.updatedAt || ''));
-  const cnt = t => all.filter(d => d.type === t).length;
-  const chips = `<button data-type="" class="${AR.type ? '' : 'on'}">전체 ${all.length}</button>` + DOC_TYPES.filter(t => cnt(t)).map(t => `<button data-type="${esc(t)}" class="${AR.type === t ? 'on' : ''}">${esc(t)} ${cnt(t)}</button>`).join('');
-  const items = shown.map(d => { const u = safeUrl(d.link), long = (d.body || '').split('\n').length > 4 || (d.body || '').length > 260, open = AR.open.has(d.id) || (q && qhit(d.body, q));
-    return `<div class="arc-item" data-did="${esc(d.id)}"><div class="ih"><span class="dt ${dtCls(d.type)}">${esc(d.type || '기타')}</span><span class="en">${d.date ? esc(md(d.date)) : ''}</span><span class="it">${hl(d.title || '(제목 없음)', q)}</span>${d.pm ? `<span class="pc" style="font-size:12px;color:var(--muted)">${esc(d.pm)}</span>` : ''}</div>
-      ${d.body ? `<div class="ib${long ? ' long' : ''}${open ? ' open' : ''}">${hl(d.body, q)}</div>` : ''}
-      <div class="ia">${u ? `<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${linkLabel(u)} ↗</a>` : ''}${long ? `<button class="btn ghost" data-dact="toggle">${open ? '접기' : '펼치기'}</button>` : ''}${d.body ? '<button class="btn ghost" data-dact="copy">본문 복사</button>' : ''}<button class="btn ghost" data-dact="edit">수정</button><button class="btn ghost" data-dact="del">삭제</button></div>
-      ${AR.confirm === 'd:' + d.id ? `<div class="confirm">이 자료를 삭제할까요? 되돌릴 수 없어요. <span class="btn-row" style="display:inline-flex;margin-left:8px"><button class="btn danger" data-dact="del-ok">삭제</button><button class="btn" data-dact="del-no">취소</button></span></div>` : ''}</div>`; }).join('');
-  const acts = prjActs(p).sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 30);
-  box.innerHTML = `<article class="db-card"><div class="arc-head"><div><h2>${esc(p.name)}</h2><div class="meta">${esc([p.client, p.pm && '담당 ' + p.pm, p.status || '진행 중'].filter(Boolean).join(' · '))}${plan ? `<br>영업 계획 ${esc(planLabel(plan))} · 매출 예정액 ${eok(sales(plan))}` : ''}${kws(p).length ? `<br>관련 기관 키워드: ${esc(kws(p).join(', '))}` : ''}</div></div>
+  if (!p) { box.innerHTML = ''; document.getElementById('a-dcard').hidden = true; return; }
+  const I = prjInfo(p), q = AR.q, plan = (PLAN.plan || []).find(x => String(x.no) === String(p.planNo)), t = today();
+  const cnt = k => I.ev.filter(e => e.kind === k).length;
+  const chips = `<button data-type="" class="${AR.type ? '' : 'on'}">전체 ${I.ev.length}</button>` + EV_KINDS.filter(k => cnt(k)).map(k => `<button data-type="${esc(k)}" class="${AR.type === k ? 'on' : ''}"><i class="ev ${evCls(k)}"></i>${esc(k)} ${cnt(k)}</button>`).join('');
+  const shown = I.ev.filter(e => (!AR.type || e.kind === AR.type) && (!q || qhit(e.title, q) || (e.doc && qhit(e.doc.body, q)) || (e.act && (qhit(e.act.content, q) || qhit(e.act.org, q)))));
+  // upcoming block
+  const ups = []; if (I.next && I.next.date && I.next.date >= t) ups.push(I.next);
+  I.ev.filter(e => e.act && e.act.nextDate && e.act.nextDate >= t).forEach(e => { if (!ups.some(u => u.date === e.act.nextDate && u.what === (e.act.next || e.act.content))) ups.push({ date: e.act.nextDate, what: e.act.next || e.act.content, who: e.act.pm }); });
+  ups.sort((a, b) => a.date.localeCompare(b.date));
+  let tl = '';
+  if (ups.length && !AR.type) tl += `<div class="tl-m up">앞으로 예정 · ${ups.length}건</div>` + ups.map(u => `<div class="tl-i"><span class="td en">${esc(md(u.date))}</span><span class="rail"><i class="ev nx"></i></span><div class="tb"><div class="th"><span class="dd ${daysBetween(t, u.date) <= 3 ? 'soon' : ''}">${dday(u.date)}</span><span class="tt">${esc(u.what)}</span>${u.who ? `<span class="who">${esc(u.who)}</span>` : ''}</div></div></div>`).join('');
+  let lastMo = '';
+  shown.forEach(e => { const mo = e.date.slice(0, 7); if (mo !== lastMo) { tl += `<div class="tl-m">${+mo.slice(0, 4)}년 ${+mo.slice(5)}월</div>`; lastMo = mo; }
+    if (e.doc) { const d = e.doc, u = safeUrl(d.link), long = (d.body || '').split('\n').length > 4 || (d.body || '').length > 260, open = AR.open.has(d.id) || (q && qhit(d.body, q));
+      tl += `<div class="tl-i" data-did="${esc(d.id)}"><span class="td en">${esc(md(e.date))}</span><span class="rail"><i class="ev ${evCls(e.kind)}"></i></span><div class="tb">
+        <div class="th"><span class="dt ${dtCls(d.type)}">${esc(d.type || '기타')}</span><span class="tt">${hl(e.title, q)}</span>${d.pm ? `<span class="who">${esc(d.pm)}</span>` : ''}</div>
+        ${d.body ? `<div class="ib${long ? ' long' : ''}${open ? ' open' : ''}">${hl(d.body, q)}</div>` : ''}
+        <div class="ia">${u ? `<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${linkLabel(u)} ↗</a>` : ''}${long ? `<button class="btn ghost" data-dact="toggle">${open ? '접기' : '펼치기'}</button>` : ''}${d.body ? '<button class="btn ghost" data-dact="copy">본문 복사</button>' : ''}<button class="btn ghost" data-dact="edit">수정</button><button class="btn ghost" data-dact="del">삭제</button></div>
+        ${AR.confirm === 'd:' + d.id ? `<div class="confirm">이 자료를 삭제할까요? 되돌릴 수 없어요. <span class="btn-row" style="display:inline-flex;margin-left:8px"><button class="btn danger" data-dact="del-ok">삭제</button><button class="btn" data-dact="del-no">취소</button></span></div>` : ''}</div></div>`; }
+    else { const a = e.act;
+      tl += `<div class="tl-i"><span class="td en">${esc(md(e.date))}</span><span class="rail"><i class="ev ${evCls(e.kind)}"></i></span><div class="tb">
+        <div class="th"><span class="chip-type">${esc(a.type || '활동')}</span><span class="tt">${hl(a.org || '', q)}</span>${a.stage ? `<span class="chip-stage">${esc(a.stage)}</span>` : ''}<span class="who">${esc(a.pm || '')}</span></div>
+        ${a.content ? `<div class="nx2">${hl(a.content, q)}</div>` : ''}${a.next ? `<div class="nx2">→ ${esc(a.next)}${a.nextDate ? ` (${esc(md(a.nextDate))})` : ''}</div>` : ''}</div></div>`; } });
+  const facts = [
+    ['진행 단계', I.stage || '미정', I.auto ? '최근 영업 활동 기준 자동 표시' : '직접 지정'],
+    ['최근 움직임', I.last ? ago(I.last.date) : '기록 없음', I.last ? `${md(I.last.date)} · ${I.last.kind}` : '자료나 활동을 추가해 주세요'],
+    ['다음 일정', I.next && I.next.date ? dday(I.next.date) : (I.next ? '날짜 미정' : '없음'), I.next ? `${I.next.date ? md(I.next.date) + ' · ' : ''}${I.next.what}` : "'프로젝트 수정'에서 정해요"],
+    plan ? ['매출 예정액', eok(sales(plan)), `영업 계획 No.${plan.no} · 수주 ${plan.when || '-'}`] : ['쌓인 기록', `${I.docs + I.acts}건`, `자료 ${I.docs} · 영업 활동 ${I.acts}`]
+  ];
+  box.innerHTML = `<article class="db-card"><div class="arc-head"><div><div class="eyebrow">PROJECT</div><h2>${esc(p.name)}</h2><div class="meta">${esc([p.client, p.pm && '담당 ' + p.pm].filter(Boolean).join(' · '))} <span class="pill ${I.health[0]}">${I.health[1]}</span> <span class="pill mute">${esc(I.status)}</span></div></div>
       <div class="btn-row"><button class="btn primary" data-pact="add">+ 자료 추가</button><button class="btn ghost" data-pact="edit">프로젝트 수정</button><button class="btn ghost" data-pact="del">삭제</button></div></div>
-      ${AR.confirm === 'p:' + p.id ? `<div class="confirm">'${esc(p.name)}' 프로젝트와 안에 든 자료 ${all.length}건을 모두 삭제할까요? 되돌릴 수 없어요. <span class="btn-row" style="display:inline-flex;margin-left:8px"><button class="btn danger" data-pact="del-ok">삭제</button><button class="btn" data-pact="del-no">취소</button></span></div>` : ''}
-      ${p.memo ? `<div class="arc-memo">${esc(p.memo)}</div>` : ''}
+      ${AR.confirm === 'p:' + p.id ? `<div class="confirm">'${esc(p.name)}' 프로젝트와 안에 든 자료 ${I.docs}건을 모두 삭제할까요? 영업 활동 기록은 지워지지 않아요. 되돌릴 수 없어요. <span class="btn-row" style="display:inline-flex;margin-left:8px"><button class="btn danger" data-pact="del-ok">삭제</button><button class="btn" data-pact="del-no">취소</button></span></div>` : ''}
+      ${stepBar(I.stage, false)}
+      <div class="facts">${facts.map(([k, v, s2]) => `<div><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span><span class="s" title="${esc(s2)}">${esc(s2)}</span></div>`).join('')}</div>
+      ${p.memo ? `<div class="arc-memo">${esc(p.memo)}</div>` : ''}${kws(p).length ? '' : `<p class="card-sub" style="margin-top:10px">'프로젝트 수정'에서 관련 기관 키워드를 적으면 데일리 보고의 영업 활동이 이 타임라인에 자동으로 들어와요.</p>`}</article>
+    <article class="db-card"><header class="card-head"><div><h2 class="card-title">프로젝트 타임라인</h2><p class="card-sub">예정 일정, 자료(미팅록·메일·제안서 등), 영업 활동을 날짜순으로 이어 봐요</p></div></header>
       <div class="arc-chips">${chips}</div>
-      <div class="arc-items">${items || `<div class="empty">${all.length ? '조건에 맞는 자료가 없어요' : "아직 쌓인 자료가 없어요. '+ 자료 추가'로 티로 회의록이나 메일을 붙여 넣어 보세요"}</div>`}</div></article>
-    <article class="db-card"><header class="card-head"><div><h2 class="card-title">관련 영업 활동</h2><p class="card-sub">${kws(p).length ? `데일리 보고 기록 중 기관·내용에 키워드가 들어간 활동 · ${acts.length}건` : "'프로젝트 수정'에서 관련 기관 키워드를 적으면 영업 활동 기록이 여기에 모여요"}</p></div></header>
-      ${acts.length ? `<div class="scroll"><table class="db-table"><thead><tr><th>날짜</th><th>PM</th><th>유형</th><th>기관·고객사</th><th>내용</th><th>단계</th></tr></thead><tbody>${acts.map(a => `<tr><td data-label="날짜" class="en">${esc(md(a.date))}</td><td data-label="PM">${esc(a.pm)}</td><td data-label="유형"><span class="chip-type">${esc(a.type)}</span></td><td data-label="기관·고객사">${esc(a.org)}</td><td data-label="내용" class="wrap">${esc(a.content)}</td><td data-label="단계">${a.stage ? `<span class="chip-stage">${esc(a.stage)}</span>` : '-'}</td></tr>`).join('')}</tbody></table></div>` : (kws(p).length ? '<div class="empty">키워드에 맞는 활동 기록이 아직 없어요</div>' : '')}</article>`;
+      <div class="tl">${tl || `<div class="empty">${I.ev.length ? '조건에 맞는 기록이 없어요' : "아직 기록이 없어요. '+ 자료 추가'로 티로 회의록이나 메일을 붙여 넣어 보세요"}</div>`}</div></article>`;
 }
 // project form
 function openPForm(p) {
@@ -1848,7 +2010,8 @@ function openPForm(p) {
   document.getElementById('a-ptitle').textContent = p ? '프로젝트 수정' : '새 프로젝트';
   document.getElementById('a-plansel').innerHTML = '<option value="">연결 안 함</option>' + (PLAN.plan || []).map(x => `<option value="${esc(x.no)}">${esc(planLabel(x))}</option>`).join('');
   f.pm.innerHTML = opts(LISTS.pm, p ? p.pm : (localStorage.getItem('udi-last-pm') || ''), '선택'); f.status.innerHTML = opts(PRJ_ST, p ? (p.status || '진행 중') : '진행 중');
-  ['name', 'client', 'keywords', 'memo', 'planNo'].forEach(k => f[k].value = p ? (p[k] || '') : '');
+  f.stage.innerHTML = opts(LISTS.stage, p ? (p.stage || '') : '', '자동 (최근 영업 활동 기준)');
+  ['name', 'client', 'keywords', 'memo', 'planNo', 'nextAction', 'nextDate'].forEach(k => f[k].value = p ? (p[k] || '') : '');
   card.hidden = false; card.classList.add('arc-dirty'); document.getElementById('a-dcard').hidden = true; card.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => f.name.focus(), 200);
 }
 function closePForm() { AR.editP = null; const c = document.getElementById('a-pcard'); c.hidden = true; c.classList.remove('arc-dirty'); renderArchive(); }
@@ -1857,7 +2020,7 @@ document.getElementById('a-plansel').addEventListener('change', e => { const x =
   if (!f.keywords.value && x.client) f.keywords.value = x.client.replace(/\s*\(.*$/, '').split(/[\/·,]/).map(s => s.trim()).filter(Boolean).join(', '); });
 document.getElementById('a-pform').addEventListener('submit', async e => {
   e.preventDefault(); if (!CAN_WRITE) return; const f = e.target, id = AR.editP || ('tmp' + Date.now());
-  const body = { id: AR.editP || '', name: f.name.value.trim(), client: f.client.value.trim(), pm: f.pm.value, status: f.status.value, keywords: f.keywords.value.trim(), planNo: f.planNo.value, memo: f.memo.value.trim() };
+  const body = { id: AR.editP || '', name: f.name.value.trim(), client: f.client.value.trim(), pm: f.pm.value, status: f.status.value, stage: f.stage.value, nextAction: f.nextAction.value.trim(), nextDate: f.nextDate.value, keywords: f.keywords.value.trim(), planNo: f.planNo.value, memo: f.memo.value.trim() };
   if (!body.name) return; const old = PROJECTS.find(p => p.id === id);
   if (old) Object.assign(old, body, { id }); else PROJECTS.push({ ...body, id, createdAt: new Date().toISOString() });
   AR.pid = id; try { localStorage.setItem('udi-arc-pid', id); } catch (x) {} closePForm(); renderHeader();
@@ -1872,7 +2035,7 @@ function openDForm(d, type) {
   const p = PROJECTS.find(x => x.id === AR.pid); if (!p) return; AR.editD = d ? d.id : '';
   const f = document.getElementById('a-dform'), card = document.getElementById('a-dcard');
   document.getElementById('a-dtitle').textContent = (d ? '자료 수정 · ' : '자료 추가 · ') + p.name;
-  f.type.innerHTML = opts(DOC_TYPES, d ? d.type : (type || AR.type || '미팅록')); f.pm.innerHTML = opts(LISTS.pm, d ? d.pm : (localStorage.getItem('udi-last-pm') || p.pm || ''), '선택');
+  f.type.innerHTML = opts(DOC_TYPES, d ? d.type : (type || (DOC_TYPES.includes(AR.type) ? AR.type : '미팅록'))); f.pm.innerHTML = opts(LISTS.pm, d ? d.pm : (localStorage.getItem('udi-last-pm') || p.pm || ''), '선택');
   f.date.value = d ? (d.date || today()) : today(); ['title', 'link', 'body'].forEach(k => f[k].value = d ? (d[k] || '') : '');
   document.getElementById('a-dstate').textContent = ''; setDHint();
   card.hidden = false; card.classList.add('arc-dirty'); document.getElementById('a-pcard').hidden = true; card.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => f.body.focus(), 250);
@@ -1903,9 +2066,11 @@ document.getElementById('a-dform').addEventListener('submit', async e => {
   catch (err) { handleWriteError(err); load(true); }
 });
 document.getElementById('a-dcancel').onclick = closeDForm;
-// list & detail clicks
-document.getElementById('a-list').addEventListener('click', e => { const b = e.target.closest('button[data-pid]'); if (!b) return; AR.pid = b.dataset.pid; AR.type = ''; AR.confirm = null; try { localStorage.setItem('udi-arc-pid', AR.pid); } catch (x) {} closeDForm(); renderArchive();
-  if (innerWidth <= 1024) document.getElementById('a-detail').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+// selection
+function pickProject(pid, scroll) { AR.pid = pid; AR.type = ''; AR.confirm = null; try { localStorage.setItem('udi-arc-pid', pid); } catch (x) {} closeDForm(); renderArchive();
+  if (scroll) document.getElementById('a-detail').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+document.getElementById('a-board').addEventListener('click', e => { const b = e.target.closest('[data-pid]'); if (b) pickProject(b.dataset.pid, true); });
+document.getElementById('a-lanes').addEventListener('click', e => { const b = e.target.closest('.ln[data-pid]'); if (b) pickProject(b.dataset.pid, true); });
 document.getElementById('a-detail').addEventListener('click', async e => {
   const t = e.target.closest('[data-type]'); if (t) { AR.type = t.dataset.type; renderArcDetail(); return; }
   const pb = e.target.closest('[data-pact]'); const p = PROJECTS.find(x => x.id === AR.pid);
@@ -1914,7 +2079,7 @@ document.getElementById('a-detail').addEventListener('click', async e => {
     if (a === 'del-ok') { AR.confirm = null; PROJECTS = PROJECTS.filter(x => x.id !== p.id); DOCS = DOCS.filter(d => d.projectId !== p.id); AR.pid = ''; closeDForm(); renderArchive(); renderHeader();
       try { await api('POST', { action: 'deleteProject', id: p.id }); toast('프로젝트를 삭제했어요'); } catch (err) { handleWriteError(err); load(true); } }
     return; }
-  const db = e.target.closest('[data-dact]'); if (!db) return; const did = db.closest('.arc-item').dataset.did, d = DOCS.find(x => x.id === did), a = db.dataset.dact; if (!d) return;
+  const db = e.target.closest('[data-dact]'); if (!db) return; const did = db.closest('[data-did]').dataset.did, d = DOCS.find(x => x.id === did), a = db.dataset.dact; if (!d) return;
   if (a === 'toggle') { AR.open.has(did) ? AR.open.delete(did) : AR.open.add(did); renderArcDetail(); }
   if (a === 'copy') { try { await navigator.clipboard.writeText(d.body); toast('본문을 복사했어요'); } catch (x) { toast('복사하지 못했어요'); } }
   if (a === 'edit') openDForm(d);
