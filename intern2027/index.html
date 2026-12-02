@@ -775,6 +775,28 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   /* ▼ 구글 시트 연결: Apps Script 웹 앱 배포 주소를 따옴표 안에 붙여 넣으세요 */
   const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwoUj_Z8gqU1R4UFyuG28cvU0J2dU4QVE-YibwM2D3Q2PWuki6PmfCraeZu2jHxBQGFXA/exec';
 
+  /* v24 콜드메일 링크 추적: 주소 끝 ?c=코드 로 들어오면 방문·버튼 클릭·제출을 시트에 기록 */
+  const TRK = (() => {
+    let code = '';
+    try {
+      const q = new URLSearchParams(location.search).get('c');
+      if (q && /^[a-z0-9]{4,12}$/i.test(q)) { code = q.toLowerCase(); localStorage.setItem('udi_c', code); }
+      else code = localStorage.getItem('udi_c') || '';
+      if (q) history.replaceState(null, '', location.pathname + location.hash);
+    } catch (_) {}
+    const dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? '휴대폰' : 'PC';
+    const once = k => { try { if (sessionStorage.getItem(k)) return false; sessionStorage.setItem(k, '1'); } catch (_) {} return true; };
+    const send = (ev, where) => {
+      if (!code || !SHEET_URL) return;
+      try { fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ kind: 'track', code, ev, where: where || '', dev }) }).catch(() => {}); } catch (_) {}
+    };
+    if (code && once('udi_v_' + code)) send('visit', location.hash || '첫 화면');
+    const place = a => a.closest('header,nav') ? '상단 메뉴' : a.closest('.band,.band-cta') ? '하단 배너' : a.closest('.hero,.cta') ? '첫 화면' : '본문';
+    document.querySelectorAll('a[href="#survey"]').forEach(a => a.addEventListener('click', () => { if (once('udi_k_' + code)) send('cta', place(a)); }));
+    return { send };
+  })();
+
   $('bizno').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, '').slice(0, 10); e.target.value = d.length > 5 ? `${d.slice(0,3)}-${d.slice(3,5)}-${d.slice(5)}` : d.length > 3 ? `${d.slice(0,3)}-${d.slice(3)}` : d; });
   const form = $('intentForm'); const v = id => $(id).value.trim();
   form.addEventListener('submit', async e => {
@@ -801,6 +823,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
         btn.disabled = false; btn.textContent = '수요조사 제출하기'; return;
       }
       btn.disabled = false; btn.textContent = '수요조사 제출하기';
+      TRK.send('submit', '수요조사 폼');
     }
     $('summary').textContent = `기업명: ${v('company')}\n사업자번호: ${v('bizno') || '-'}\n기업 유형: ${v('type')}\n피보험자 수: ${v('staff')}명\n희망 직무: ${jobs.join(', ')}\n희망 인원: ${v('count')}명\n희망 시기: ${v('when')}\n근무지: ${v('place') || '-'}\n담당자: ${v('name')} / ${v('phone')} / ${v('email')}\n궁금한 점: ${v('memo') || '-'}\n참여의향서: 양식 수령 후 이메일 회신 예정`;
     $('fields').style.display = 'none'; $('done').classList.add('show');
