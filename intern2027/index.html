@@ -707,8 +707,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <h3>2027 인턴형 사전 수요조사</h3>
       <p class="form-sub">아래 항목을 작성해 제출해 주세요. 3분이면 끝납니다.</p>
       <div id="fields">
-        <div class="row"><div class="f"><label for="company">기업명 <span class="req">*</span></label><input type="text" id="company" placeholder="회사 이름"></div><div class="f"><label for="bizno">사업자등록번호</label><input type="text" id="bizno" placeholder="000-00-00000" inputmode="numeric"></div></div>
-        <div class="row"><div class="f"><label for="type">기업 유형</label><select id="type"><option>일반 기업</option><option>사회적기업</option><option>예비사회적기업</option><option>소셜벤처</option><option>벤처기업</option><option>이노비즈 또는 메인비즈</option><option>공공기관 또는 비영리</option></select></div><div class="f"><label for="staff">고용보험 피보험자 수 <span class="req">*</span></label><input type="number" id="staff" min="1" placeholder="명"></div></div>
+        <div class="row"><div class="f"><label for="company">기업명 <span class="req">*</span></label><input type="text" id="company" placeholder="회사 이름"></div><div class="f"><label for="bizno">사업자등록번호 <span class="req">*</span></label><input type="text" id="bizno" placeholder="000-00-00000" inputmode="numeric" maxlength="12" autocomplete="off"></div></div>
+        <div class="row"><div class="f"><label for="type">기업 유형 <span class="req">*</span></label><select id="type"><option value="" selected disabled>선택해 주세요</option><option>일반 기업</option><option>사회적기업</option><option>예비사회적기업</option><option>소셜벤처</option><option>벤처기업</option><option>이노비즈 또는 메인비즈</option><option>공공기관 또는 비영리</option></select></div><div class="f"><label for="staff">고용보험 피보험자 수 <span class="req">*</span></label><input type="number" id="staff" min="1" placeholder="명"></div></div>
         <div class="f"><span class="lab">희망 직무 <span class="req">*</span></span><div class="chips" id="jobs"><label><input type="checkbox" value="경영 사무">경영 사무</label><label><input type="checkbox" value="광고 마케팅">광고 마케팅</label><label><input type="checkbox" value="콘텐츠 기획">콘텐츠 기획</label><label><input type="checkbox" value="디자인">디자인</label><label><input type="checkbox" value="IT와 데이터">IT와 데이터</label><label><input type="checkbox" value="ESG와 임팩트">ESG와 임팩트</label></div></div>
         <div class="row"><div class="f"><label for="count">희망 인원 <span class="req">*</span></label><input type="number" id="count" min="1" placeholder="명"></div><div class="f"><label for="when">희망 시기</label><select id="when"><option>2027 상반기</option><option>2027 하반기</option><option>시기 무관</option></select></div></div>
         <div class="f"><label for="place">근무지</label><input type="text" id="place" placeholder="예: 서울 성동구"></div>
@@ -775,14 +775,16 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   /* ▼ 구글 시트 연결: Apps Script 웹 앱 배포 주소를 따옴표 안에 붙여 넣으세요 */
   const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwoUj_Z8gqU1R4UFyuG28cvU0J2dU4QVE-YibwM2D3Q2PWuki6PmfCraeZu2jHxBQGFXA/exec';
 
+  $('bizno').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, '').slice(0, 10); e.target.value = d.length > 5 ? `${d.slice(0,3)}-${d.slice(3,5)}-${d.slice(5)}` : d.length > 3 ? `${d.slice(0,3)}-${d.slice(3)}` : d; });
   const form = $('intentForm'); const v = id => $(id).value.trim();
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const jobs = [...document.querySelectorAll('#jobs input:checked')].map(x => x.value);
-    const need = [['company','기업명'],['staff','피보험자 수'],['count','희망 인원'],['name','담당자 성함'],['phone','연락처'],['email','이메일']];
+    const need = [['company','기업명'],['bizno','사업자등록번호'],['type','기업 유형'],['staff','피보험자 수'],['count','희망 인원'],['name','담당자 성함'],['phone','연락처'],['email','이메일']];
     const miss = need.filter(([id]) => !v(id)).map(([, l]) => l);
     if (!jobs.length) miss.push('희망 직무');
     if (miss.length) { $('err').textContent = '다음 항목을 채워 주세요: ' + miss.join(', '); return; }
+    if (v('bizno').replace(/\D/g, '').length !== 10) { $('err').textContent = '사업자등록번호 10자리를 확인해 주세요.'; $('bizno').focus(); return; }
     if (!/^\S+@\S+\.\S+$/.test(v('email'))) { $('err').textContent = '이메일 주소 형식을 확인해 주세요.'; return; }
     if (!$('agree').checked) { $('err').textContent = '개인정보 수집에 동의해야 제출할 수 있습니다.'; return; }
     $('err').textContent = '';
