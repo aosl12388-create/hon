@@ -1,10 +1,16 @@
 function runSetupNow(){
-  var t=SpreadsheetApp.openById(SHEET_ID).getSheetByName('콜드메일 발송 대상');
+  var ss=SpreadsheetApp.openById(SHEET_ID);
+  var t=ss.getSheetByName('콜드메일 발송 대상');
   var f=t.getRange('C2:C').createTextFinder('루트에너지').matchEntireCell(true).findNext();
   if(f){t.getRange(f.getRow(),10,1,2).setValues([['ask@rootenergy.co.kr','회사 홈페이지·채용 공고에 공개된 대표메일']]);}
+  var m=ss.getSheetByName('콜드메일 본문'); var mv=m.getDataRange().getValues(); var n=0;
+  mv.forEach(function(r,i){var s=String(r[1]),o=s;
+    s=s.replace('정식 신청이 아니며, 참여 여부는 공고 확정 후 결정하시면 됩니다.','지금은 사전 수요조사 기간입니다. 인턴십 공고가 뜨면 바로 참여의향서 양식을 보내 드리고, 제출해 주시면 3월 중 회신드립니다.');
+    if(s!==o){m.getRange(i+1,2).setValue(s);n++;}});
   scheduleColdMails('2026-12-04T10:30:00+09:00');
+  sendColdMailPreview();
   var v=t.getRange(2,1,t.getLastRow()-1,12).getValues().filter(function(r){return r[2]&&/@/.test(r[9])&&r[11]==='미발송';});
-  Logger.log('발송 예정 '+v.length+': '+v.map(function(r){return r[2]+' '+r[9];}).join(' | '));
+  Logger.log('본문 수정 '+n+' / 발송 예정 '+v.length+': '+v.map(function(r){return r[2]+' '+r[9];}).join(' | '));
 }
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
@@ -867,13 +873,14 @@ function autoReply_(d) {
     const lines = [
       `${name}님, 안녕하세요. 유디임팩트 홍성훈 PM입니다.`,
       `2027 미래내일일경험 인턴형 사전 수요조사에 응답해 주셔서 감사합니다.`,
-      '', '남겨 주신 질문', `"${memo}"`, ''
+      '', '■ 남겨 주신 질문', `"${memo}"`, ''
     ];
     if (hit.length) {
-      lines.push('관련해서 자주 묻는 내용을 먼저 보내드립니다.', '');
-      hit.forEach((h, i) => lines.push(`Q${i + 1}. ${h.q}`, `A. ${h.a}`, ''));
-      lines.push('위 내용은 2026년 청년 일경험 지원사업 시행지침 기준이며, 2027년 지침이 확정되면 달라질 수 있습니다.');
-      lines.push('답이 충분하지 않았다면 이 메일에 회신해 주세요. 담당자가 직접 답변드리겠습니다.');
+      lines.push('■ 관련 안내');
+      hit.forEach((h, i) => lines.push(`Q${i + 1}. ${h.q}`, `A. ${h.a}`));
+      lines.push('', '■ 참고');
+      lines.push('- 위 내용은 2026년 청년 일경험 지원사업 시행지침 기준이며, 2027년 지침이 확정되면 달라질 수 있습니다.');
+      lines.push('- 답이 충분하지 않았다면 이 메일에 회신해 주세요. 담당자가 직접 답변드리겠습니다.');
     } else {
       lines.push('내용을 확인해 담당자가 2~3일 안에 직접 답변드리겠습니다.');
     }
@@ -881,7 +888,8 @@ function autoReply_(d) {
     MailApp.sendEmail({
       to: email, replyTo: NOTIFY_EMAIL, name: '유디임팩트 홍성훈',
       subject: `[유디임팩트] 인턴형 수요조사 문의 답변 — ${company}`,
-      body: lines.join('\n')
+      body: lines.join('\n'),
+      htmlBody: mailHtml_(lines.join('\n'))
     });
     status = hit.length ? '자동답변 발송' : '접수 안내 발송';
   }
@@ -914,7 +922,7 @@ function sendColdMails() {
     if (!ok.test(email) || !link) { skipped.push(name); return; }
     const co = name.replace(/^㈜|^\(주\)|^주식회사\s*/, '');
     const fill = s => s.split('{기업명}').join(co).split('{개인 링크}').join(link);
-    MailApp.sendEmail({ to: email, subject: fill(subj), body: fill(body), name: '유디임팩트 홍성훈', replyTo: NOTIFY_EMAIL });
+    MailApp.sendEmail({ to: email, subject: fill(subj), body: fill(body), htmlBody: mailHtml_(fill(body)), name: '유디임팩트 홍성훈', replyTo: NOTIFY_EMAIL });
     t.getRange(i + 2, 12, 1, 2).setValues([['발송 완료', Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm')]]);
     sent.push(name + ' <' + email + '>');
     Utilities.sleep(1500);
@@ -934,4 +942,65 @@ function scheduleColdMails(iso) {
   const at = new Date(iso || '2026-12-04T10:30:00+09:00');
   ScriptApp.newTrigger('sendColdMails').timeBased().at(at).create();
   Logger.log('예약 완료: ' + Utilities.formatDate(at, 'Asia/Seoul', 'yyyy-MM-dd HH:mm'));
+}
+
+
+// ===== 메일을 읽기 좋은 HTML로 바꾸기 =====
+// 시트의 일반 텍스트 본문을 그대로 쓰되, 받는 쪽에서는 제목·목록·버튼이 정리돼 보이도록 변환
+// ■ 로 시작하는 줄 = 소제목, - 로 시작하는 줄 = 목록, ▶ 로 시작하고 주소가 있는 줄 = 버튼
+// Q1. 로 시작하는 줄 = 질문(굵게), A. 로 시작하는 줄 = 답변, " 로 감싼 줄 = 인용
+function mailHtml_(text) {
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const link = s => esc(s).replace(/(https?:\/\/[^\s<]+|[\w.+-]+@[\w-]+\.[\w.-]+)/g, m =>
+    m.indexOf('@') > 0 && m.indexOf('http') !== 0
+      ? `<a href="mailto:${m}" style="color:#3a5cff">${m}</a>`
+      : `<a href="${m}" style="color:#3a5cff">${m}</a>`);
+  const P = 'margin:0 0 14px;';
+  const out = [];
+  let para = [], list = [];
+  const flushPara = () => { if (para.length) { out.push(`<p style="${P}">${para.join('<br>')}</p>`); para = []; } };
+  const flushList = () => {
+    if (list.length) {
+      out.push('<ul style="margin:0 0 16px;padding-left:20px">' +
+        list.map(x => `<li style="margin:0 0 6px;padding-left:2px">${x}</li>`).join('') + '</ul>');
+      list = [];
+    }
+  };
+  String(text).split('\n').forEach(raw => {
+    const line = raw.trim();
+    if (!line) { flushPara(); flushList(); return; }
+    let m;
+    if (line.indexOf('■') === 0) {
+      flushPara(); flushList();
+      out.push(`<h3 style="margin:26px 0 10px;padding-left:10px;border-left:4px solid #3a5cff;font-size:16px;line-height:1.4;color:#111">${esc(line.replace(/^■\s*/, ''))}</h3>`);
+    } else if (line.indexOf('- ') === 0) {
+      flushPara(); list.push(link(line.slice(2)));
+    } else if ((m = line.match(/^▶\uFE0F?\s*(.*?)[:：]?\s*(https?:\/\/\S+)$/))) {
+      flushPara(); flushList();
+      out.push(`<p style="margin:6px 0 16px"><a href="${m[2]}" style="display:inline-block;background:#3a5cff;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:8px">${esc(m[1] || '바로가기')}</a></p>`);
+    } else if (/^Q\d+\./.test(line)) {
+      flushPara(); flushList();
+      out.push(`<p style="margin:18px 0 6px;font-weight:700;color:#111">${esc(line)}</p>`);
+    } else if (line.indexOf('A. ') === 0) {
+      flushPara(); flushList();
+      out.push(`<p style="margin:0 0 14px;padding:12px 14px;background:#f4f6fb;border-radius:8px">${link(line.slice(3))}</p>`);
+    } else if (/^".*"$/.test(line)) {
+      flushPara(); flushList();
+      out.push(`<p style="margin:0 0 16px;padding:10px 14px;border-left:3px solid #c9d2e8;color:#444">${esc(line.slice(1, -1))}</p>`);
+    } else {
+      flushList(); para.push(link(line));
+    }
+  });
+  flushPara(); flushList();
+  return `<div style="max-width:620px;font-family:'Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;font-size:15px;line-height:1.75;color:#222;word-break:keep-all">${out.join('')}</div>`;
+}
+
+// 콜드메일 1차 본문을 내 메일로 미리 받아 보기
+function sendColdMailPreview() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const m = ss.getSheetByName('콜드메일 본문').getDataRange().getValues();
+  const get = k => { const r = m.find(x => String(x[0]).trim() === k); return r ? String(r[1]) : ''; };
+  const fill = s => s.split('{기업명}').join('테스트기업').split('{개인 링크}').join(SITE_URL + '/?c=test00');
+  MailApp.sendEmail({ to: NOTIFY_EMAIL, subject: '[미리보기] ' + fill(get('제목 (1차)')), body: fill(get('본문 (1차)')),
+    htmlBody: mailHtml_(fill(get('본문 (1차)'))), name: '유디임팩트 홍성훈' });
 }
