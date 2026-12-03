@@ -1,16 +1,11 @@
 function runSetupNow(){
   var ss=SpreadsheetApp.openById(SHEET_ID);
-  var t=ss.getSheetByName('콜드메일 발송 대상');
-  var f=t.getRange('C2:C').createTextFinder('루트에너지').matchEntireCell(true).findNext();
-  if(f){t.getRange(f.getRow(),10,1,2).setValues([['ask@rootenergy.co.kr','회사 홈페이지·채용 공고에 공개된 대표메일']]);}
-  var m=ss.getSheetByName('콜드메일 본문'); var mv=m.getDataRange().getValues(); var n=0;
-  mv.forEach(function(r,i){var s=String(r[1]),o=s;
-    s=s.replace('정식 신청이 아니며, 참여 여부는 공고 확정 후 결정하시면 됩니다.','지금은 사전 수요조사 기간입니다. 인턴십 공고가 뜨면 바로 참여의향서 양식을 보내 드리고, 제출해 주시면 3월 중 회신드립니다.');
-    if(s!==o){m.getRange(i+1,2).setValue(s);n++;}});
-  scheduleColdMails('2026-12-04T10:30:00+09:00');
+  var a=ss.createTextFinder('udimpact-intern2027.netlify.app').matchFormulaText(true).replaceAllWith('udimpact-intern2027.pages.dev');
+  var b=ss.createTextFinder('udimpact-intern2027.netlify.app').replaceAllWith('udimpact-intern2027.pages.dev');
+  setupTracking();
+  var q=ss.getSheetByName('콜드메일 발송 대상').getRange('Q2:Q4').getDisplayValues().map(function(r){return r[0];});
   sendColdMailPreview();
-  var v=t.getRange(2,1,t.getLastRow()-1,12).getValues().filter(function(r){return r[2]&&/@/.test(r[9])&&r[11]==='미발송';});
-  Logger.log('본문 수정 '+n+' / 발송 예정 '+v.length+': '+v.map(function(r){return r[2]+' '+r[9];}).join(' | '));
+  Logger.log('수식 '+a+' / 값 '+b+' / 예시 '+q.join(' , '));
 }
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
@@ -141,7 +136,7 @@ function buildGuideAndDashboard() {
     ['2027 미래내일일경험 인턴형 사전 수요조사 — 응답 시트 안내'],
     [''],
     ['■ 이 파일은'],
-    ['수요조사 사이트(https://udimpact-intern2027.netlify.app)에서 기업이 제출한 응답이 자동으로 쌓이는 시트입니다.'],
+    ['수요조사 사이트(https://udimpact-intern2027.pages.dev)에서 기업이 제출한 응답이 자동으로 쌓이는 시트입니다.'],
     ['응답은 「수요조사 응답」 탭에 한 줄씩 추가됩니다. 응답 칸은 직접 고치지 말고, 진행 관리 칸(O~Q열)만 입력하세요.'],
     ['「대시보드」 탭은 응답이 들어올 때마다 자동으로 다시 계산됩니다.'],
     [''],
@@ -316,7 +311,7 @@ function buildColdMailSheet() {
       '- 사회적 가치를 함께 나눌 청년 인재를 미리 만나 보고 싶은 곳',
       '',
       '■ 사전 수요조사 (3분)',
-      'https://udimpact-intern2027.netlify.app',
+      'https://udimpact-intern2027.pages.dev',
       '정식 신청이 아니며, 참여 여부는 공고 확정 후 결정하시면 됩니다.',
       '',
       '■ 유디임팩트는',
@@ -338,7 +333,7 @@ function buildColdMailSheet() {
       '지난번 안내드린 2027 미래내일일경험 인턴형 사전 수요조사를 다시 한번 전해 드립니다.',
       '인턴 수당은 정부가 지급하고, 회사는 인턴 1명당 기업 지원금 40만원과 멘토 수당을 받는 구조입니다. (2026년 기준)',
       '',
-      '사전 수요조사: https://udimpact-intern2027.netlify.app',
+      '사전 수요조사: https://udimpact-intern2027.pages.dev',
       '정식 신청이 아니며, 응답해 주시면 참여의향서 양식이 나오는 대로 먼저 보내 드리겠습니다.',
       '',
       '감사합니다.',
@@ -424,7 +419,7 @@ function mergeColdMailIntoSurvey() {
 // ===== 콜드메일 링크 추적: 홈페이지 방문·버튼 클릭 기록 =====
 const TRACK_TAB = '콜드메일 발송 대상';
 const LOG_TAB = '방문 기록';
-const SITE_URL = 'https://udimpact-intern2027.netlify.app';
+const SITE_URL = 'https://udimpact-intern2027.pages.dev';
 const TRACK_EVENTS = { visit: '홈페이지 방문', cta: '수요조사 참여 버튼 클릭', submit: '수요조사 제출' };
 
 function track_(d) {
