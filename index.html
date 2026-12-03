@@ -673,7 +673,7 @@ body { --logo-h: 16px; --logo-h-sm: 16px; }
 .lanes .more { font-size: 10px; color: var(--muted); font-weight: 700; }
 .lane-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--soft-ink); }
 .lane-legend span { display: inline-flex; align-items: center; gap: 4px; }
-.k0 { background: #1F687C; } .k1 { background: #2E9E5B; } .k2 { background: #3D6FB8; } .k3 { background: #D39A1F; } .k4 { background: #8A5BB0; } .k5 { background: #C8453F; } .k6 { background: #9A958B; }
+.k8 { background: #0E8FA0; } .k0 { background: #1F687C; } .k1 { background: #2E9E5B; } .k2 { background: #3D6FB8; } .k3 { background: #D39A1F; } .k4 { background: #8A5BB0; } .k5 { background: #C8453F; } .k6 { background: #9A958B; }
 .arc-main { display: grid; gap: var(--s-4); }
 .arc-main > .db-card { margin: 0; }
 .arc-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
@@ -721,7 +721,27 @@ a.lnk { font-size: 12px; font-weight: 700; color: var(--accent); text-decoration
 a.lnk:hover { background: var(--accent-10); }
 .dt { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--accent-10); color: var(--accent); white-space: nowrap; }
 .dt.t1 { background: #E3F4EA; color: #1B6B3A; } .dt.t2 { background: #E6EEF9; color: #2B4E86; } .dt.t3 { background: #FFF1D6; color: #8A5A00; }
-.dt.t4 { background: #F2E8F7; color: #6B3A86; } .dt.t5 { background: var(--red-10); color: #A1262B; } .dt.t6 { background: var(--gray-1); color: var(--soft-ink); }
+.dt.t4 { background: #F2E8F7; color: #6B3A86; } .dt.t5 { background: var(--red-10); color: #A1262B; } .dt.t6 { background: #DFF1F4; color: #0E6A78; } .dt.t7 { background: var(--gray-1); color: var(--soft-ink); }
+.fdrop { border: 1.5px dashed var(--accent-20); border-radius: var(--r-md); padding: 14px 16px; background: var(--accent-10); }
+.fdrop.over { border-color: var(--accent); background: #DCEBEE; }
+.fdrop p { margin: 0; font-size: 12px; color: var(--soft-ink); line-height: 1.6; }
+.fdrop p b { color: var(--ink); font-size: 13px; }
+.linkbtn { all: unset; cursor: pointer; color: var(--accent); font-weight: 800; text-decoration: underline; }
+.flist { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.flist:empty { display: none; }
+.fchip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: 4px 6px 4px 10px; max-width: 100%; }
+.fchip .fx { font-size: 10px; font-weight: 800; color: var(--paper); background: var(--accent); border-radius: 4px; padding: 1px 4px; }
+.fchip .fn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 280px; }
+.fchip .fs { color: var(--muted); font-weight: 400; }
+.fchip button { all: unset; cursor: pointer; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); }
+.fchip button:hover { background: var(--red-10); color: #A1262B; }
+.fchip.up { border-style: dashed; color: var(--soft-ink); }
+a.fchip { text-decoration: none; padding-right: 10px; } a.fchip:hover { border-color: var(--accent); }
+.mdir { display: inline-block; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 7px; }
+.mdir.d1 { background: #1F687C; color: #fff; } .mdir.d2 { background: #3D6FB8; color: #fff; } .mdir.d3 { background: #FFF1D6; color: #8A5A00; }
+.mailbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 12px; border-radius: var(--r-md); background: var(--ivory-50); font-size: 12px; color: var(--soft-ink); }
+.mailbar b { color: var(--ink); }
+body.no-upload .fdrop, body.no-mail .mailbar, body.no-mail .mailfield { display: none !important; }
 .help-fold summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--soft-ink); }
 mark { background: #FFE58A; color: inherit; border-radius: 2px; padding: 0 1px; }
 @media (max-width: 1200px) { .pboard { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1160,10 +1180,10 @@ select.off { background: var(--red-10); }
       </div>
       <div class="db-section">
         <article class="db-card">
-          <header class="card-head"><div><h2 class="card-title">슬랙 내용 붙여넣기</h2><p class="card-sub">PM 이름이 글에 없으면 아래 '기본 PM'으로 넣어요 · 날짜가 없으면 '기준 날짜'로 넣어요</p></div></header>
+          <header class="card-head"><div><h2 class="card-title">슬랙 내용 붙여넣기</h2><p class="card-sub">영업 활동은 이름 없이 저장돼요 · 보고로 저장할 때만 작성자를 골라요 · 날짜가 없으면 '기준 날짜'로 넣어요</p></div></header>
           <div class="toolbar" style="margin-bottom:12px">
             <label>기준 날짜<input type="date" class="ctl" id="i-date"></label>
-            <label>기본 PM<select class="ctl" id="i-pm"></select></label>
+            <label>작성자 <span style="font-weight:400;color:var(--muted)">(선택)</span><select class="ctl" id="i-pm"></select></label>
             <label>보고 종류<select class="ctl" id="i-kind"><option value="daily">데일리</option><option value="weekly">위클리</option></select></label>
           </div>
           <textarea class="ctl" id="i-text" rows="10" style="width:100%;min-height:200px;line-height:1.6" placeholder="예)&#10;홍성훈 · 오늘 한 일&#10;- GS리테일 미팅: 2027 창업가형 인재 프로그램 수요 확인&#10;- 한양대 창업지원단 통화, 글로벌 액셀러레이팅 재발주 문의&#10;내일 할 일&#10;- GS리테일 제안서 초안 공유 (12/2)&#10;이슈&#10;- 2027 단가 기준 확인 필요"></textarea>
@@ -1216,6 +1236,7 @@ select.off { background: var(--red-10); }
             <label>진행 단계<select class="ctl" name="stage"></select></label>
             <label>다음 액션<input class="ctl" name="nextAction" maxlength="300" placeholder="예: 운영안 초안 회신"></label>
             <label>다음 일정<input class="ctl en" type="date" name="nextDate"></label>
+            <label class="span2 mailfield">클라이언트 메일 주소·도메인 <span>(쉼표로 구분 · 예: hanafn.com, kim@hana.com · 이 주소와 주고받은 메일이 1시간마다 자동 저장돼요 · gmail.com·naver.com은 전체 주소로)</span><input class="ctl" name="mailDomains" maxlength="500" placeholder="예: hanafn.com, hanafoundation.or.kr"></label>
             <label class="span2">관련 기관 키워드 <span>(쉼표로 구분 · 이 기관과의 영업 활동이 타임라인에 자동으로 모여요)</span><input class="ctl" name="keywords" maxlength="300" placeholder="예: 하나금융, 함께일하는재단"></label>
             <label class="span2">메모<textarea class="ctl" name="memo" rows="3" placeholder="사업 개요, 핵심 담당자, 일정 등"></textarea></label>
             <div class="btn-row span2"><button class="btn primary" type="submit">프로젝트 저장</button><button class="btn" type="button" id="a-pcancel">취소</button></div>
@@ -1228,9 +1249,13 @@ select.off { background: var(--red-10); }
             <label>자료 유형<select class="ctl" name="type" id="a-dtype"></select></label>
             <label>날짜<input class="ctl en" type="date" name="date" required></label>
             <label>작성자<select class="ctl" name="pm"></select></label>
+            <label id="a-dirwrap" hidden>메일 구분<select class="ctl" name="dir"><option value="발신">발신 · 우리가 먼저 보냄</option><option value="회신">회신 · 우리가 답장</option><option value="수신">수신 · 클라이언트가 보냄</option></select></label>
             <label>링크 <span>(티로·드라이브·메일 주소)</span><input class="ctl" name="link" type="url" maxlength="1000" placeholder="https://"></label>
             <label class="span2">제목<input class="ctl" name="title" maxlength="300" placeholder="비워 두면 본문 첫 줄로 채워요"></label>
-            <label class="span2">내용<textarea class="ctl" name="body" id="a-dbody" rows="12" placeholder="회의록·메일 본문을 그대로 붙여 넣으세요"></textarea></label>
+            <div class="span2 fdrop" id="a-fdrop"><input type="file" id="a-file" multiple hidden>
+              <p><b>파일 첨부</b> · 여기로 끌어다 놓거나 <button type="button" class="linkbtn" id="a-fpick">파일 선택</button> · PDF·PPT·엑셀·한글 등 파일당 25MB까지 · 구글 드라이브 '유니브셀 프로젝트 아카이브/프로젝트명' 폴더에 저장돼요</p>
+              <div class="flist" id="a-flist"></div></div>
+            <label class="span2">내용<textarea class="ctl" name="body" id="a-dbody" rows="8" placeholder="보낸 자료 설명, 회의록·메일 본문을 붙여 넣으세요"></textarea></label>
             <div class="btn-row span2"><button class="btn primary" type="submit">자료 저장</button><button class="btn" type="button" id="a-dcancel">취소</button><span class="card-sub" id="a-dstate"></span></div>
           </form>
         </article>
@@ -1313,7 +1338,7 @@ let LISTS = clone(DEFAULT_LISTS);
 let PLAN = { plan: clone(SNAPSHOT.plan), leadPlan: clone(SNAPSHOT.leadPlan), leadTrack: clone(SNAPSHOT.leadTrack) };
 let ACTS = [];
 let REPORTS = [];
-let PROJECTS = [], DOCS = [];          // [{id, ...}]
+let PROJECTS = [], DOCS = [], FEAT = [];          // [{id, ...}]
 let UID = null, MODE = 'connecting', CAN_WRITE = true;
 const LKEY = 'udi-cell-local-v2';
 function mergeLists(l) { const out = clone(DEFAULT_LISTS); if (l) for (const k in out) if (Array.isArray(l[k])) out[k] = l[k].filter(x => typeof x === 'string'); return out; }
@@ -1361,7 +1386,7 @@ async function load(quiet) {
   if (!KEY) { showGate(); return; }
   try {
     const j = await api('GET');
-    LISTS = mergeLists(j.lists); PLAN = j.plan; ACTS = j.acts || []; REPORTS = j.reports || []; PROJECTS = j.projects || []; DOCS = j.docs || []; SHEET_URL = j.sheetUrl || '';
+    LISTS = mergeLists(j.lists); PLAN = j.plan; ACTS = j.acts || []; REPORTS = j.reports || []; PROJECTS = j.projects || []; DOCS = j.docs || []; FEAT = j.features || []; document.body.classList.toggle('no-upload', !FEAT.includes('upload')); document.body.classList.toggle('no-mail', !FEAT.includes('mail')); SHEET_URL = j.sheetUrl || '';
     MODE = 'shared'; lastLoad = Date.now(); hideGate(); setSync(); renderAll();
     const sl = document.getElementById('sheet-link'); if (sl && SHEET_URL.startsWith('https://')) sl.href = SHEET_URL;
   } catch (e) { if (e && e.code === 'key') return; MODE = 'local'; setSync(); if (!quiet) toast('구글 시트에서 데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'); }
@@ -1672,12 +1697,12 @@ const nextWorkday = d => { let x = addDays(d, 1); while ([0, 6].includes(parse(x
 const DONE_END = /(완료|발송|미팅|작성|진행|컨텍|컨택|통화|확인|제출|참석|송부|회신|방문)\s*(완료)?\s*$/;
 const LEAD_KW = /담당자|미팅|메일|제안|기획안|컨텍|컨택|콜|협력|통화|방문|회신|견적|계약/;
 function orgFrom(t) {
-  t = String(t || '').replace(/^\(.*?\)\s*/, '');
-  const dm = t.match(/([가-힣A-Za-z0-9&]{2,15})\s*(?:ESG|HR|CSR|사회공헌)?\s*(?:담당자|담당|팀장|대표|과장|부장|매니저)/); if (dm && !ORG_STOP.test(dm[1]) && !/^(기존|신규|사전|위한|기업)$|형$|지원$/.test(dm[1])) return cleanOrg(dm[1]);
+  t = String(t || '').replace(/^(\([^)]*\)\s*)+/, m => /\((재|사|주)\)\s*$/.test(m) ? m.match(/\((재|사|주)\)\s*$/)[0] : '').replace(/^\((재|사|주)\)\s*/, '');
+  const dm = t.match(/([가-힣A-Za-z0-9&]{2,15})\s*(?:ESG|HR|CSR|사회공헌)?\s*(?:담당자|담당|팀장|대표|과장|부장|매니저)/); if (dm && !ORG_STOP.test(dm[1]) && !/일경험|미래내일/.test(dm[1]) && !/^(기존|신규|사전|위한|기업|시니어|주니어|수석|책임|선임|팀)$|형$|지원$/.test(dm[1])) return cleanOrg(dm[1]);
   const k = knownOrgs().find(o => t.includes(o) && !ORG_STOP.test(o)); if (k) { const m = t.match(new RegExp('^((?:[가-힣A-Za-z0-9&]+\\s*,\\s*)*' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:\\s*,\\s*[가-힣A-Za-z0-9&]+)*)')); return m ? m[1] : k; }
   const [o, , strong] = splitOrg(t); if (o && strong) return o;
   const m = t.match(/^([가-힣A-Za-z0-9&]{2,15}(?:\s*,\s*[가-힣A-Za-z0-9&]{2,15})*)\s+(.*)$/);
-  if (m && !ORG_STOP.test(m[1]) && !/^(금주|금일|오늘|내일|기존|신규|총|사전|홈페이지|수요조사|콜드콜|기업|대기업|중견기업|B2B|B2C)/.test(m[1]) && LEAD_KW.test(m[2])) return cleanOrg(m[1]);
+  if (m && !ORG_STOP.test(m[1]) && !/^(금주|금일|오늘|내일|기존|신규|총|사전|홈페이지|수요조사|콜드콜|콜드메일|기업|대기업|중견기업|B2B|B2C|담당자|담당|미래내일|일경험)|일경험/.test(m[1]) && LEAD_KW.test(m[2])) return cleanOrg(m[1]);
   return '';
 }
 function itemsOf(txt) { // → [{title, subs:[{t, deep:[]}]}]
@@ -1697,7 +1722,7 @@ function dailyActs(a, b, c, date, pm) {
       if (/예정/.test(sb.t) && !/완료/.test(sb.t)) { const tgt = main || rows[rows.length - 1]; if (tgt) { tgt.next = sb.t; tgt.nextDate = findDate(sb.t, date) || ''; return; } }
       const r = mk(sb.t, it.title, deep); rows.push(r); main = main || r; }); });
   [[b, false], [c, true]].forEach(([txt, tmr]) => itemsOf(txt).forEach(it => { const lines = it.subs.length ? it.subs.map(x => x.t + (x.deep.length ? ` (${x.deep.join(', ')})` : '')) : [it.title];
-    lines.forEach(l => { const org = orgFrom(l) || (it.subs.length ? '' : orgFrom(it.title)); if (!org) return;
+    const tOrg = orgFrom(it.title); lines.forEach(l => { const org = tOrg || orgFrom(l); if (!org) return;
       const nd = findDate(l, date) || (tmr ? nextWorkday(date) : ''), hit = rows.find(r => r.org && org.split(/\s*,\s*/).some(o => r.org.includes(o)));
       if (hit) { if (!hit.next) { hit.next = l; hit.nextDate = nd; } return; }
       rows.push({ use: false, date, pm, type: typeOf(l), stage: guessStage(l), org, cat: LISTS.cat.find(x => l.includes(x)) || '', content: (it.title ? it.title + ' · ' : '') + l, next: l, nextDate: nd, pending: true }); }); }));
@@ -1739,6 +1764,7 @@ function parseDailyPaste(text) {
   lines.forEach((x, i) => {
     if (!date) { const m = x.t.match(/(\d{1,2})\s*[\/.]\s*(\d{1,2})\s*(?:\(.\))?.*(?:데일리|보고)/); if (m) { const now = new Date(); let y = now.getFullYear(); if (+m[1] > now.getMonth() + 2) y--; date = `${y}-${pad(+m[1])}-${pad(+m[2])}`; return; } }
     const s2 = secOf(x.t); if (s2 >= 0) { sec = s2; return; }
+    const nm = x.t.match(/^([1-3])-\d+/); if (nm && (sec < 0 || +nm[1] - 1 > sec)) sec = +nm[1] - 1;
     if (sec < 0) { head.push(x.t); return; }
     out[sec].push(x);
   });
@@ -1872,7 +1898,7 @@ function parseSlack(text, baseDate, defPm, kind) {
   return { acts, reps: Object.entries(reps).map(([p, r]) => ({ kind, date: kind === 'weekly' ? monday(baseDate) : baseDate, pm: p, a: (r.g.length ? r.g.map(g => '[' + g + ']').join('\n') + '\n\n' : '') + fmt(r.a), b: fmt(r.b), c: fmt(r.c) })).filter(r => r.a || r.b || r.c) };
 }
 function renderImport() {
-  const pmSel = document.getElementById('i-pm'); pmSel.innerHTML = opts(LISTS.pm, pmSel.value || (() => { try { return localStorage.getItem('udi-last-pm') || ''; } catch (e) { return ''; } })(), '선택 (글에 이름이 없을 때 필수)');
+  const pmSel = document.getElementById('i-pm'); pmSel.innerHTML = opts(LISTS.pm, pmSel.value || (() => { try { return localStorage.getItem('udi-last-pm') || ''; } catch (e) { return ''; } })(), '선택 안 함');
   const dt = document.getElementById('i-date'); if (!dt.value) dt.value = today();
   const box = document.getElementById('i-result'); box.hidden = !IMP.acts.length && !IMP.reps.length; if (box.hidden) return;
   const o = (list, v) => opts(list, v, '-');
@@ -1898,9 +1924,13 @@ function renderImport() {
 document.getElementById('i-parse').onclick = () => {
   const text = document.getElementById('i-text').value; if (!text.trim()) { toast('슬랙 내용을 붙여 넣어 주세요'); return; }
   const defPm = document.getElementById('i-pm').value;
-  if (!defPm && !LISTS.pm.some(p => text.includes(p))) { toast('글에 PM 이름이 없어요. 먼저 \'기본 PM\'을 골라 주세요'); document.getElementById('i-pm').focus(); return; }
   try { if (defPm) localStorage.setItem('udi-last-pm', defPm); } catch (e) {}
-  IMP = parseSlack(text, document.getElementById('i-date').value || today(), defPm, document.getElementById('i-kind').value); IMP.showAll = false;
+  const base = document.getElementById('i-date').value || today(), kind = document.getElementById('i-kind').value;
+  if (kind === 'daily' && /^\s*[*•\-]?\s*[1-3]-\d+\.?\s/m.test(text)) {
+    const r = parseDailyPaste(text), d = r.date || base;
+    IMP = { acts: dailyActs(r.a, r.b, r.c, d, '').map(a => ({ ...a, sales: true, group: '' })), reps: (r.a || r.b || r.c) ? [{ kind: 'daily', date: d, pm: defPm, a: r.a, b: r.b, c: r.c }] : [] };
+  } else IMP = parseSlack(text, base, defPm, kind);
+  IMP.showAll = false;
   renderImport(); if (!IMP.acts.length && !IMP.reps.length) toast('분류할 줄을 찾지 못했어요'); else document.getElementById('i-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 document.getElementById('i-clear').onclick = () => { document.getElementById('i-text').value = ''; IMP = { acts: [], reps: [] }; renderImport(); document.getElementById('i-sum').textContent = ''; };
@@ -1919,7 +1949,7 @@ document.getElementById('i-save').onclick = async () => {
 document.getElementById('i-reps').addEventListener('change', e => { const ri = e.target.dataset.ri; if (ri == null || e.target.tagName !== 'SELECT') return; IMP.reps[+ri].pm = e.target.value; renderImport(); });
 document.getElementById('i-reps').addEventListener('input', e => { const t = e.target; if (t.tagName === 'TEXTAREA') IMP.reps[+t.dataset.ri][t.dataset.k] = t.value; });
 document.getElementById('i-saverep').onclick = async () => {
-  const rs = IMP.reps.filter(r => LISTS.pm.includes(r.pm)); if (!rs.length) { toast('목록에 있는 PM 이름이 붙은 보고가 없어요'); return; }
+  const rs = IMP.reps.filter(r => LISTS.pm.includes(r.pm)); if (!rs.length) { toast('보고로 저장하려면 보고 카드에서 작성자를 골라 주세요 · 영업 활동은 위 표에서 이름 없이 저장할 수 있어요'); return; }
   const btn = document.getElementById('i-saverep'); btn.disabled = true;
   for (const r of rs) { const body = { ...r, updatedAt: new Date().toISOString() }; REPORTS = REPORTS.filter(x => !(x.kind === r.kind && x.date === r.date && x.pm === r.pm)); REPORTS.push(body); try { await api('POST', { action: 'saveReport', report: body }); } catch (e) { handleWriteError(e); } }
   btn.disabled = false; renderAll(); toast(`보고 ${rs.length}건을 저장했어요`);
@@ -2124,15 +2154,32 @@ document.getElementById('k-this').onclick = () => { kState.month = today().slice
 document.getElementById('k-pm').onchange = e => { kState.pm = e.target.value; kState.gpm = e.target.value; renderKpi(); renderHeader(); };
 
 // ---------- PROJECT ARCHIVE ----------
-const DOC_TYPES = ['미팅록', '메일', '제안서', '기획안', '계약·견적', '기타'];
+const DOC_TYPES = ['미팅록', '메일', '제안서', '기획안', '계약·견적', '발송 자료', '기타'];
+const FMAX = 25 * 1024 * 1024;
+const FUP = { keep: [], add: [] };            // keep: already-saved attachments, add: File objects waiting to upload
+const filesOf = d => { try { const x = JSON.parse(d.files || '[]'); return Array.isArray(x) ? x : []; } catch (e) { return []; } };
+const fsize = n => n >= 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB';
+const fext = n => (String(n).split('.').pop() || '').slice(0, 4).toUpperCase();
+const MDIR = { '발신': 'd1', '회신': 'd2', '수신': 'd3' };
+const dirOf = d => d && d.type === '메일' ? (d.dir || ((String(d.body || '').match(/^\[(발신|회신|수신)\]/) || [])[1]) || '') : '';
+const fileChips = d => filesOf(d).map(f => `<a class="fchip" href="${esc(safeUrl(f.url))}" target="_blank" rel="noopener noreferrer" title="${esc(f.name)}"><span class="fx">${esc(fext(f.name))}</span><span class="fn">${esc(f.name)}</span><span class="fs">${f.size ? fsize(f.size) : ''}</span></a>`).join('');
+function renderFList() {
+  document.getElementById('a-flist').innerHTML = FUP.keep.map((f, i) => `<span class="fchip"><span class="fx">${esc(fext(f.name))}</span><span class="fn">${esc(f.name)}</span><span class="fs">${f.size ? fsize(f.size) : ''}</span><button type="button" data-fk="${i}" aria-label="첨부 빼기">×</button></span>`).join('') +
+    FUP.add.map((f, i) => `<span class="fchip up"><span class="fx">${esc(fext(f.name))}</span><span class="fn">${esc(f.name)}</span><span class="fs">${fsize(f.size)} · 저장 시 업로드</span><button type="button" data-fa="${i}" aria-label="첨부 빼기">×</button></span>`).join('');
+}
+function addFiles(list) { const big = []; [...list].forEach(f => { if (f.size > FMAX) big.push(f.name); else FUP.add.push(f); }); renderFList();
+  if (big.length) toast(`25MB가 넘는 파일은 드라이브에 직접 올리고 링크로 넣어 주세요: ${big.join(', ')}`);
+  const t = document.getElementById('a-dform').title; if (!t.value && FUP.add[0]) t.dataset.auto = t.dataset.auto || FUP.add[0].name.replace(/\.[^.]+$/, ''); }
+const b64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = rej; r.readAsDataURL(f); });
 const EV_KINDS = ['영업 활동', ...DOC_TYPES];               // k0..k6 colors
-const DOC_HINT = { '미팅록': '티로(Tiro) 회의록의 요약이나 전문을 복사해 붙여 넣고, 티로 공유 링크를 넣어요', '메일': '메일 본문을 통째로 붙여 넣으면 제목·날짜를 알아서 채워요. 지메일 스레드 주소를 링크에 넣어 두면 원문으로 바로 가요', '제안서': '파일은 구글 드라이브 링크로, 내용에는 핵심 요약이나 버전별 변경점을 적어요', '기획안': '파일은 구글 드라이브 링크로, 내용에는 목표·일정·예산 요약을 적어요', '계약·견적': '견적 금액, 조건, 계약 일정을 적고 파일 링크를 넣어요', '기타': '참고 자료나 기사, 메모를 남겨요' };
+const DOC_HINT = { '미팅록': '티로(Tiro) 회의록의 요약이나 전문을 복사해 붙여 넣고, 티로 공유 링크를 넣어요', '메일': '메일 본문을 통째로 붙여 넣으면 제목·날짜를 알아서 채워요. 지메일 스레드 주소를 링크에 넣어 두면 원문으로 바로 가요', '제안서': '파일은 구글 드라이브 링크로, 내용에는 핵심 요약이나 버전별 변경점을 적어요', '기획안': '파일은 구글 드라이브 링크로, 내용에는 목표·일정·예산 요약을 적어요', '계약·견적': '견적 금액, 조건, 계약 일정을 적고 견적서·계약서 파일을 첨부해요', '발송 자료': '클라이언트에게 보낸 제안서·예산·회사소개서 등을 파일로 첨부하고, 누구에게 언제 무엇을 보냈는지 적어요', '기타': '참고 자료나 기사, 메모를 남겨요' };
 const PRJ_ST = ['제안·검토', '진행 중', '보류', '종료'];
 const STALE_DAYS = 14;
-const AR = { pid: '', type: '', q: '', pm: '', st: '', editP: null, editD: null, open: new Set(), confirm: null };
+const AR = { dir: '', pid: '', type: '', q: '', pm: '', st: '', editP: null, editD: null, open: new Set(), confirm: null };
 try { AR.pid = localStorage.getItem('udi-arc-pid') || ''; } catch (e) {}
-const dtCls = t => 't' + (DOC_TYPES.indexOf(t) + 1 || 6);
-const evCls = k => 'k' + Math.max(0, EV_KINDS.indexOf(k) < 0 ? 6 : EV_KINDS.indexOf(k));
+const dtCls = t => 't' + (DOC_TYPES.indexOf(t) + 1 || 7);
+const EVC = { '영업 활동': 'k0', '미팅록': 'k1', '메일': 'k2', '제안서': 'k3', '기획안': 'k4', '계약·견적': 'k5', '발송 자료': 'k8', '기타': 'k6' };
+const evCls = k => EVC[k] || 'k6';
 const safeUrl = u => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
 const linkLabel = u => /tiro/i.test(u) ? '티로에서 열기' : /mail\.google/i.test(u) ? '메일에서 열기' : /docs\.google|drive\.google/i.test(u) ? '드라이브에서 열기' : /notion/i.test(u) ? '노션에서 열기' : '링크 열기';
 const kws = p => (p.keywords || '').split(/[,，、\n]/).map(x => x.trim()).filter(x => x.length > 1);
@@ -2231,8 +2278,9 @@ function renderArcDetail() {
   if (!p) { box.innerHTML = ''; document.getElementById('a-dcard').hidden = true; return; }
   const I = prjInfo(p), q = AR.q, plan = (PLAN.plan || []).find(x => String(x.no) === String(p.planNo)), t = today();
   const cnt = k => I.ev.filter(e => e.kind === k).length;
-  const chips = `<button data-type="" class="${AR.type ? '' : 'on'}">전체 ${I.ev.length}</button>` + EV_KINDS.filter(k => cnt(k)).map(k => `<button data-type="${esc(k)}" class="${AR.type === k ? 'on' : ''}"><i class="ev ${evCls(k)}"></i>${esc(k)} ${cnt(k)}</button>`).join('');
-  const shown = I.ev.filter(e => (!AR.type || e.kind === AR.type) && (!q || qhit(e.title, q) || (e.doc && qhit(e.doc.body, q)) || (e.act && (qhit(e.act.content, q) || qhit(e.act.org, q)))));
+  const mails = I.ev.filter(e => e.doc && e.kind === '메일'), dcnt = k => mails.filter(e => dirOf(e.doc) === k).length;
+  const chips = (mails.length ? ['발신', '회신', '수신'].filter(k => dcnt(k)).map(k => `<button data-dir="${k}" class="${AR.dir === k ? 'on' : ''}"><span class="mdir ${MDIR[k]}">${k}</span> ${dcnt(k)}</button>`).join('') + '<span style="width:8px"></span>' : '') + `<button data-type="" class="${AR.type || AR.dir ? '' : 'on'}">전체 ${I.ev.length}</button>` + EV_KINDS.filter(k => cnt(k)).map(k => `<button data-type="${esc(k)}" class="${AR.type === k ? 'on' : ''}"><i class="ev ${evCls(k)}"></i>${esc(k)} ${cnt(k)}</button>`).join('');
+  const shown = I.ev.filter(e => (!AR.type || e.kind === AR.type) && (!AR.dir || (e.doc && dirOf(e.doc) === AR.dir)) && (!q || qhit(e.title, q) || (e.doc && (qhit(e.doc.body, q) || qhit(e.doc.files, q))) || (e.act && (qhit(e.act.content, q) || qhit(e.act.org, q)))));
   // upcoming block
   const ups = []; if (I.next && I.next.date && I.next.date >= t) ups.push(I.next);
   I.ev.filter(e => e.act && e.act.nextDate && e.act.nextDate >= t).forEach(e => { if (!ups.some(u => u.date === e.act.nextDate && u.what === (e.act.next || e.act.content))) ups.push({ date: e.act.nextDate, what: e.act.next || e.act.content, who: e.act.pm }); });
@@ -2243,8 +2291,9 @@ function renderArcDetail() {
   shown.forEach(e => { const mo = e.date.slice(0, 7); if (mo !== lastMo) { tl += `<div class="tl-m">${+mo.slice(0, 4)}년 ${+mo.slice(5)}월</div>`; lastMo = mo; }
     if (e.doc) { const d = e.doc, u = safeUrl(d.link), long = (d.body || '').split('\n').length > 4 || (d.body || '').length > 260, open = AR.open.has(d.id) || (q && qhit(d.body, q));
       tl += `<div class="tl-i" data-did="${esc(d.id)}"><span class="td en">${esc(md(e.date))}</span><span class="rail"><i class="ev ${evCls(e.kind)}"></i></span><div class="tb">
-        <div class="th"><span class="dt ${dtCls(d.type)}">${esc(d.type || '기타')}</span><span class="tt">${hl(e.title, q)}</span>${d.pm ? `<span class="who">${esc(d.pm)}</span>` : ''}</div>
+        <div class="th"><span class="dt ${dtCls(d.type)}">${esc(d.type || '기타')}</span>${dirOf(d) ? `<span class="mdir ${MDIR[dirOf(d)]}">${dirOf(d)}</span>` : ''}<span class="tt">${hl(e.title, q)}</span>${d.pm ? `<span class="who">${esc(d.pm)}</span>` : ''}</div>
         ${d.body ? `<div class="ib${long ? ' long' : ''}${open ? ' open' : ''}">${hl(d.body, q)}</div>` : ''}
+        ${filesOf(d).length ? `<div class="flist">${fileChips(d)}</div>` : ''}
         <div class="ia">${u ? `<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${linkLabel(u)} ↗</a>` : ''}${long ? `<button class="btn ghost" data-dact="toggle">${open ? '접기' : '펼치기'}</button>` : ''}${d.body ? '<button class="btn ghost" data-dact="copy">본문 복사</button>' : ''}<button class="btn ghost" data-dact="edit">수정</button><button class="btn ghost" data-dact="del">삭제</button></div>
         ${AR.confirm === 'd:' + d.id ? `<div class="confirm">이 자료를 삭제할까요? 되돌릴 수 없어요. <span class="btn-row" style="display:inline-flex;margin-left:8px"><button class="btn danger" data-dact="del-ok">삭제</button><button class="btn" data-dact="del-no">취소</button></span></div>` : ''}</div></div>`; }
     else { const a = e.act;
@@ -2262,6 +2311,7 @@ function renderArcDetail() {
       ${AR.confirm === 'p:' + p.id ? `<div class="confirm">'${esc(p.name)}' 프로젝트와 안에 든 자료 ${I.docs}건을 모두 삭제할까요? 영업 활동 기록은 지워지지 않아요. 되돌릴 수 없어요. <span class="btn-row" style="display:inline-flex;margin-left:8px"><button class="btn danger" data-pact="del-ok">삭제</button><button class="btn" data-pact="del-no">취소</button></span></div>` : ''}
       ${stepBar(I.stage, false)}
       <div class="facts">${facts.map(([k, v, s2]) => `<div><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span><span class="s" title="${esc(s2)}">${esc(s2)}</span></div>`).join('')}</div>
+      <div class="mailbar">${(p.mailDomains || '').trim() ? `<span>메일 자동 저장 · <b>${esc(p.mailDomains)}</b> · ${p.mailSyncAt ? '마지막 확인 ' + esc(stamp(p.mailSyncAt)) : '아직 확인 전'} · 발신 ${dcnt('발신')} · 회신 ${dcnt('회신')} · 수신 ${dcnt('수신')}</span><button class="btn ghost sm" data-mailsync="1">지금 메일 가져오기</button>` : `<span>'프로젝트 수정'에서 <b>클라이언트 메일 주소·도메인</b>을 넣으면, 주고받은 메일이 발신·회신·수신으로 나뉘어 자동 저장돼요</span>`}</div>
       ${p.memo ? `<div class="arc-memo">${esc(p.memo)}</div>` : ''}${kws(p).length ? '' : `<p class="card-sub" style="margin-top:10px">'프로젝트 수정'에서 관련 기관 키워드를 적으면 데일리 보고의 영업 활동이 이 타임라인에 자동으로 들어와요.</p>`}</article>
     <article class="db-card"><header class="card-head"><div><h2 class="card-title">프로젝트 타임라인</h2><p class="card-sub">예정 일정, 자료(미팅록·메일·제안서 등), 영업 활동을 날짜순으로 이어 봐요</p></div></header>
       <div class="arc-chips">${chips}</div>
@@ -2274,7 +2324,7 @@ function openPForm(p) {
   document.getElementById('a-plansel').innerHTML = '<option value="">연결 안 함</option>' + (PLAN.plan || []).map(x => `<option value="${esc(x.no)}">${esc(planLabel(x))}</option>`).join('');
   f.pm.innerHTML = opts(LISTS.pm, p ? p.pm : (localStorage.getItem('udi-last-pm') || ''), '선택'); f.status.innerHTML = opts(PRJ_ST, p ? (p.status || '진행 중') : '진행 중');
   f.stage.innerHTML = opts(LISTS.stage, p ? (p.stage || '') : '', '자동 (최근 영업 활동 기준)');
-  ['name', 'client', 'keywords', 'memo', 'planNo', 'nextAction', 'nextDate'].forEach(k => f[k].value = p ? (p[k] || '') : '');
+  ['name', 'client', 'keywords', 'memo', 'planNo', 'nextAction', 'nextDate', 'mailDomains'].forEach(k => f[k].value = p ? (p[k] || '') : '');
   card.hidden = false; card.classList.add('arc-dirty'); document.getElementById('a-dcard').hidden = true; card.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => f.name.focus(), 200);
 }
 function closePForm() { AR.editP = null; const c = document.getElementById('a-pcard'); c.hidden = true; c.classList.remove('arc-dirty'); renderArchive(); }
@@ -2283,7 +2333,7 @@ document.getElementById('a-plansel').addEventListener('change', e => { const x =
   if (!f.keywords.value && x.client) f.keywords.value = x.client.replace(/\s*\(.*$/, '').split(/[\/·,]/).map(s => s.trim()).filter(Boolean).join(', '); });
 document.getElementById('a-pform').addEventListener('submit', async e => {
   e.preventDefault(); if (!CAN_WRITE) return; const f = e.target, id = AR.editP || ('tmp' + Date.now());
-  const body = { id: AR.editP || '', name: f.name.value.trim(), client: f.client.value.trim(), pm: f.pm.value, status: f.status.value, stage: f.stage.value, nextAction: f.nextAction.value.trim(), nextDate: f.nextDate.value, keywords: f.keywords.value.trim(), planNo: f.planNo.value, memo: f.memo.value.trim() };
+  const body = { id: AR.editP || '', name: f.name.value.trim(), client: f.client.value.trim(), pm: f.pm.value, status: f.status.value, stage: f.stage.value, nextAction: f.nextAction.value.trim(), nextDate: f.nextDate.value, keywords: f.keywords.value.trim(), planNo: f.planNo.value, memo: f.memo.value.trim(), mailDomains: f.mailDomains.value.trim() };
   if (!body.name) return; const old = PROJECTS.find(p => p.id === id);
   if (old) Object.assign(old, body, { id }); else PROJECTS.push({ ...body, id, createdAt: new Date().toISOString() });
   AR.pid = id; try { localStorage.setItem('udi-arc-pid', id); } catch (x) {} closePForm(); renderHeader();
@@ -2293,13 +2343,14 @@ document.getElementById('a-pform').addEventListener('submit', async e => {
 document.getElementById('a-pcancel').onclick = closePForm;
 document.getElementById('a-newp').onclick = () => openPForm(null);
 // doc form
-function setDHint() { document.getElementById('a-dhint').textContent = DOC_HINT[document.getElementById('a-dtype').value] || ''; }
+function setDHint() { const t = document.getElementById('a-dtype').value; document.getElementById('a-dhint').textContent = DOC_HINT[t] || ''; document.getElementById('a-dirwrap').hidden = t !== '메일'; }
 function openDForm(d, type) {
   const p = PROJECTS.find(x => x.id === AR.pid); if (!p) return; AR.editD = d ? d.id : '';
   const f = document.getElementById('a-dform'), card = document.getElementById('a-dcard');
   document.getElementById('a-dtitle').textContent = (d ? '자료 수정 · ' : '자료 추가 · ') + p.name;
   f.type.innerHTML = opts(DOC_TYPES, d ? d.type : (type || (DOC_TYPES.includes(AR.type) ? AR.type : '미팅록'))); f.pm.innerHTML = opts(LISTS.pm, d ? d.pm : (localStorage.getItem('udi-last-pm') || p.pm || ''), '선택');
   f.date.value = d ? (d.date || today()) : today(); ['title', 'link', 'body'].forEach(k => f[k].value = d ? (d[k] || '') : '');
+  FUP.keep = d ? filesOf(d) : []; FUP.add = []; renderFList(); f.title.dataset.auto = ''; f.dir.value = d && d.dir ? d.dir : '발신'; setDHint();
   document.getElementById('a-dstate').textContent = ''; setDHint();
   card.hidden = false; card.classList.add('arc-dirty'); document.getElementById('a-pcard').hidden = true; card.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => f.body.focus(), 250);
 }
@@ -2319,15 +2370,39 @@ document.getElementById('a-dbody').addEventListener('input', e => { const f = e.
 document.getElementById('a-dform').addEventListener('submit', async e => {
   e.preventDefault(); if (!CAN_WRITE) return; const f = e.target, id = AR.editD || ('tmp' + Date.now());
   const link = f.link.value.trim(); if (link && !safeUrl(link)) { toast('링크는 https:// 로 시작해야 해요'); return; }
-  const body = { id: AR.editD || '', projectId: AR.pid, type: f.type.value, date: f.date.value, title: f.title.value.trim() || f.title.dataset.auto || '', pm: f.pm.value, link, body: f.body.value.replace(/\s+$/, '') };
-  if (!body.title && !body.body && !body.link) { toast('제목·내용·링크 중 하나는 적어 주세요'); return; }
+  const p = PROJECTS.find(x => x.id === AR.pid);
+  const body = { id: AR.editD || '', projectId: AR.pid, type: f.type.value, date: f.date.value, title: f.title.value.trim() || f.title.dataset.auto || '', pm: f.pm.value, link, body: f.body.value.replace(/\s+$/, ''), dir: f.type.value === '메일' ? f.dir.value : '' };
+  if (!body.title && !body.body && !body.link && !FUP.keep.length && !FUP.add.length) { toast('제목·내용·링크·파일 중 하나는 넣어 주세요'); return; }
   if (body.body.length > 45000) { toast('내용이 너무 길어요. 4만 5천 자 이내로 줄여 주세요'); return; }
+  if (p && /^tmp/.test(p.id) && FUP.add.length) { toast('프로젝트 저장이 끝난 뒤에 다시 눌러 주세요'); return; }
   try { if (f.pm.value) localStorage.setItem('udi-last-pm', f.pm.value); } catch (x) {}
+  const btn = f.querySelector('button[type=submit]'), st = document.getElementById('a-dstate'); btn.disabled = true;
+  const files = FUP.keep.slice();
+  try {
+    for (let k = 0; k < FUP.add.length; k++) { const fl = FUP.add[k]; st.textContent = `파일 올리는 중 ${k + 1}/${FUP.add.length} · ${fl.name}`;
+      const j = await api('POST', { action: 'uploadFile', projectId: AR.pid, projectName: p ? p.name : '', name: fl.name, mime: fl.type || 'application/octet-stream', data: await b64(fl) });
+      files.push(j.file); }
+  } catch (err) { btn.disabled = false; st.textContent = ''; FUP.add = FUP.add.filter(x => !files.some(y => y.name === x.name)); FUP.keep = files; renderFList();
+    toast(err && err.message === 'too_big' ? '파일이 너무 커요. 드라이브에 직접 올리고 링크로 넣어 주세요' : '파일을 올리지 못했어요. 잠시 후 다시 시도해 주세요'); return; }
+  body.files = files.length ? JSON.stringify(files) : '';
+  btn.disabled = false; st.textContent = '';
   const old = DOCS.find(d => d.id === id); if (old) Object.assign(old, body, { id }); else DOCS.push({ ...body, id, updatedAt: new Date().toISOString() });
-  f.title.dataset.auto = ''; closeDForm(); renderArchive(); renderHeader();
-  try { const j = await api('POST', { action: 'saveDoc', doc: body }); if (!body.id) { const d = DOCS.find(x => x.id === id); if (d) d.id = j.id; renderArchive(); } toast('자료를 저장했어요'); }
+  f.title.dataset.auto = ''; FUP.keep = []; FUP.add = []; closeDForm(); renderArchive(); renderHeader();
+  try { const j = await api('POST', { action: 'saveDoc', doc: body }); if (!body.id) { const d = DOCS.find(x => x.id === id); if (d) d.id = j.id; renderArchive(); } toast(files.length ? `자료와 파일 ${files.length}개를 저장했어요` : '자료를 저장했어요'); }
   catch (err) { handleWriteError(err); load(true); }
 });
+async function mailSync() {
+  const p = PROJECTS.find(x => x.id === AR.pid); if (!p || !CAN_WRITE) return; toast('메일함을 확인하는 중… 최대 1분 정도 걸려요');
+  try { const j = await api('POST', { action: 'syncMail', projectId: p.id }); await load(true); toast(j.added ? `메일 ${j.added}건${j.files ? `, 첨부 ${j.files}개` : ''}를 저장했어요` : '새로 저장할 메일이 없어요'); }
+  catch (e) { toast(e && e.message === 'busy' ? '다른 확인이 진행 중이에요. 잠시 후 다시 눌러 주세요' : '메일을 가져오지 못했어요. 권한 승인이 끝났는지 확인해 주세요'); }
+}
+document.getElementById('a-fpick').onclick = () => document.getElementById('a-file').click();
+document.getElementById('a-file').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+const fdrop = document.getElementById('a-fdrop');
+['dragenter', 'dragover'].forEach(ev => fdrop.addEventListener(ev, e => { e.preventDefault(); fdrop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => fdrop.addEventListener(ev, e => { e.preventDefault(); fdrop.classList.remove('over'); }));
+fdrop.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+document.getElementById('a-flist').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.fk != null) FUP.keep.splice(+b.dataset.fk, 1); if (b.dataset.fa != null) FUP.add.splice(+b.dataset.fa, 1); renderFList(); });
 document.getElementById('a-dcancel').onclick = closeDForm;
 // selection
 function pickProject(pid, scroll) { AR.pid = pid; AR.type = ''; AR.confirm = null; try { localStorage.setItem('udi-arc-pid', pid); } catch (x) {} closeDForm(); renderArchive();
@@ -2335,7 +2410,9 @@ function pickProject(pid, scroll) { AR.pid = pid; AR.type = ''; AR.confirm = nul
 document.getElementById('a-board').addEventListener('click', e => { const b = e.target.closest('[data-pid]'); if (b) pickProject(b.dataset.pid, true); });
 document.getElementById('a-lanes').addEventListener('click', e => { const b = e.target.closest('.ln[data-pid]'); if (b) pickProject(b.dataset.pid, true); });
 document.getElementById('a-detail').addEventListener('click', async e => {
-  const t = e.target.closest('[data-type]'); if (t) { AR.type = t.dataset.type; renderArcDetail(); return; }
+  const t = e.target.closest('[data-type]'); if (t) { AR.type = t.dataset.type; AR.dir = ''; renderArcDetail(); return; }
+  const dr = e.target.closest('[data-dir]'); if (dr) { AR.dir = AR.dir === dr.dataset.dir ? '' : dr.dataset.dir; AR.type = ''; renderArcDetail(); return; }
+  if (e.target.closest('[data-mailsync]')) { mailSync(); return; }
   const pb = e.target.closest('[data-pact]'); const p = PROJECTS.find(x => x.id === AR.pid);
   if (pb && p) { const a = pb.dataset.pact;
     if (a === 'add') openDForm(null); if (a === 'edit') openPForm(p); if (a === 'del') { AR.confirm = 'p:' + p.id; renderArcDetail(); } if (a === 'del-no') { AR.confirm = null; renderArcDetail(); }
