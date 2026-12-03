@@ -747,6 +747,36 @@ mark { background: #FFE58A; color: inherit; border-radius: 2px; padding: 0 1px; 
 @media (max-width: 1200px) { .pboard { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1024px) { .stat-row, .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .arc-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .pboard, .arc-form { grid-template-columns: 1fr; } .stat .sv { font-size: 24px; } .bigstep span { font-size: 10px; padding: 6px 1px; } .tl-i { grid-template-columns: 52px 14px 1fr; gap: 0 6px; } }
+.kleg { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11px; color: var(--soft-ink); align-items: center; }
+.kleg span { display: inline-flex; align-items: center; gap: 5px; }
+.kleg i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.kleg .b1 { background: #9CC4CE; } .kleg .b2 { background: var(--accent); } .kleg .b3 { background: #2E9E5B; } .kleg .gl { height: 0; border-top: 2px dashed var(--ink); border-radius: 0; width: 14px; }
+.kmg + .kmg { margin-top: 22px; }
+.kmg-h { margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--ink); display: flex; gap: 8px; align-items: baseline; }
+.kmg-h span { font-size: 12px; font-weight: 400; color: var(--muted); }
+.kmg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kmg:last-child .kmg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kmg:last-child .kb .kcol { max-width: 34px; }
+.kmc { border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 10px; background: var(--white); display: grid; gap: 6px; }
+.kmc-h { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.kmc-h .kn2 { font-size: 13px; font-weight: 700; color: var(--soft-ink); }
+.kmc-v { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.kmc-v b { font-size: 28px; font-weight: 800; color: var(--ink); line-height: 1; }
+.kmc-v small { font-size: 12px; color: var(--muted); font-weight: 600; }
+.kmc-v .up { font-size: 11px; font-weight: 800; color: #1B6B3A; } .kmc-v .dn { font-size: 11px; font-weight: 800; color: #A1262B; } .kmc-v .eq { font-size: 11px; color: var(--muted); }
+.kbars { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; align-items: end; margin-top: 6px; }
+.kb { display: grid; grid-template-rows: 14px 64px 16px; justify-items: center; gap: 2px; }
+.kb .kv { font-size: 10px; font-weight: 700; color: var(--muted); line-height: 14px; }
+.kb .kcol { position: relative; width: 100%; max-width: 22px; height: 64px; border-radius: 6px 6px 2px 2px; background: var(--gray-1); overflow: visible; }
+.kb .kf { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 6px 6px 2px 2px; background: #9CC4CE; }
+.kb .kf.met { background: #2E9E5B; }
+.kb .kg { position: absolute; left: -3px; right: -3px; border-top: 2px dashed var(--ink); opacity: .55; }
+.kb .km { font-size: 10px; color: var(--muted); white-space: nowrap; }
+.kb.cur .kf { background: var(--accent); } .kb.cur .kf.met { background: #1B6B3A; }
+.kb.cur .kv { color: var(--ink); font-size: 11px; } .kb.cur .km { color: var(--ink); font-weight: 800; }
+.kb.fut .kcol { background: repeating-linear-gradient(135deg, var(--gray-1) 0 4px, transparent 4px 7px); }
+@media (max-width: 1200px) { .kmg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .kmg-grid, .kmg:last-child .kmg-grid { grid-template-columns: 1fr; } }
 .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
 .kpi-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .kgroup { margin-bottom: var(--s-5); }
@@ -1153,8 +1183,8 @@ select.off { background: var(--red-10); }
       </div>
       <div class="db-section">
         <article class="db-card">
-          <header class="card-head"><div><h2 class="card-title" id="k-year-title">월별 KPI 달성률</h2><p class="card-sub">칸마다 실적 / 목표 · 달성률 · 목표가 없는 달은 실적만 보여요</p></div></header>
-          <div class="scroll"><table class="db-table ktable" id="k-year"></table></div>
+          <header class="card-head"><div><h2 class="card-title" id="k-year-title">월별 KPI 달성률</h2><p class="card-sub">KPI마다 6개월 흐름 · 진한 막대가 선택한 달 · 점선은 목표</p></div><div class="kleg"><span><i class="b1"></i>실적</span><span><i class="b2"></i>선택한 달</span><span><i class="b3"></i>목표 달성</span><span><i class="gl"></i>목표</span></div></header>
+          <div class="kmulti" id="k-year"></div>
         </article>
       </div>
       <div class="db-section">
@@ -2107,13 +2137,17 @@ function renderKpi() {
   document.getElementById('k-cal-sub').textContent = `활동 ${xs.length}건 · 활동한 날 ${activeDays}일 · 보고 쓴 날 ${repDays.size}일 · 날짜를 누르면 그날 데일리 보고로 가요`;
   // yearly table
   const months = Array.from({ length: 6 }, (_, i) => addMonth(M, i - 3));
-  let tb = `<thead><tr><th>KPI</th>${months.map(m => `<th class="c${m === M ? ' cur' : ''}">${mlabel(m)}</th>`).join('')}</tr></thead><tbody>`;
-  const allV = months.map(m => kpiVals(m, pm)), allG = months.map(m => kpiGoal(m, pm).g);
-  KPIS.forEach((K, ki) => { if (!ki || KPIS[ki - 1].g !== K.g) { const G = KGROUPS.find(x => x[0] === K.g); tb += `<tr class="sec-row"><td colspan="${months.length + 1}">${G[1]} · ${G[2]}</td></tr>`; } tb += `<tr><td>${esc(K.name)}</td>` + months.map((m, i) => { const v = allV[i][K.k], goal = +allG[i][K.k] || 0, future = m > cm;
-      if (future && !v) return `<td class="kc${m === M ? ' cur' : ''}"><span>${goal ? '목표 ' + goal : '-'}</span></td>`;
-      const r = goal ? v / goal : null, cls = r == null ? '' : r >= 1 ? 'g' : m === cm ? (kStatus(m, v, goal)[0] === 'ok' ? '' : 'w') : 'b';
-      return `<td class="kc ${cls}${m === M ? ' cur' : ''}" data-label="${mlabel(m)}"><b class="en">${v}${goal ? `<span> / ${goal}</span>` : ''}</b>${r != null ? `<span class="en">${Math.round(r * 100)}%</span>` : ''}</td>`; }).join('') + '</tr>'; });
-  document.getElementById('k-year').innerHTML = tb + '</tbody>';
+  const allV = months.map(m => kpiVals(m, pm)), allG = months.map(m => kpiGoal(m, pm).g), mi = months.indexOf(M);
+  const mlab = m => `${+m.slice(5)}월`;
+  document.getElementById('k-year').innerHTML = KGROUPS.map(([gk, gn, gs]) => `<div class="kmg"><p class="kmg-h">${gn}<span>${gs}</span></p><div class="kmg-grid">` + KPIS.filter(K => K.g === gk).map(K => {
+    const vs = months.map((m, i) => m > cm ? null : allV[i][K.k]), gs2 = months.map((m, i) => +allG[i][K.k] || 0);
+    const mx = Math.max(1, ...vs.filter(v => v != null), ...gs2), cur = vs[mi] ?? 0, prev = mi > 0 ? vs[mi - 1] : null, goal = gs2[mi];
+    const dlt = prev == null ? '' : cur - prev, dTxt = dlt === '' ? '' : dlt > 0 ? `<span class="up">▲ ${dlt}</span>` : dlt < 0 ? `<span class="dn">▼ ${-dlt}</span>` : '<span class="eq">전월과 같음</span>';
+    const bars = months.map((m, i) => { const v = vs[i], g = gs2[i], h = v == null ? 0 : Math.round(v / mx * 100), gh = g ? Math.round(g / mx * 100) : 0, met = g && v != null && v >= g;
+      return `<div class="kb${i === mi ? ' cur' : ''}${v == null ? ' fut' : ''}" title="${mlabel(m)} ${v == null ? '예정' : v + K.unit}${g ? ` / 목표 ${g}${K.unit}` : ''}">
+        <span class="kv en">${v == null ? '' : v}</span><span class="kcol">${g ? `<i class="kg" style="bottom:${gh}%"></i>` : ''}<i class="kf${met ? ' met' : ''}" style="height:${v ? Math.max(h, 3) : 0}%"></i></span><span class="km">${mlab(m)}</span></div>`; }).join('');
+    return `<article class="kmc"><div class="kmc-h"><span class="kn2">${esc(K.name)}</span>${goal ? `<span class="kst ${kStatus(M, cur, goal)[0]}">${Math.round(cur / goal * 100)}%</span>` : ''}</div>
+      <div class="kmc-v"><b class="en">${cur}</b><small>${K.unit}${goal ? ` / ${goal}${K.unit}` : ''}</small>${dTxt}</div><div class="kbars" role="img" aria-label="${esc(K.name)} 최근 6개월 ${vs.map((v, i) => mlabel(months[i]) + ' ' + (v ?? '-')).join(', ')}">${bars}</div></article>`; }).join('') + '</div></div>').join('');
   document.getElementById('k-year-title').textContent = `월별 KPI 달성률 · ${pm || TEAM} · ${+months[0].slice(5)}월~${+months[5].slice(5)}월`;
   document.getElementById('k-report').textContent = kpiText(M, pm, vals, g, xs);
   // goal form
