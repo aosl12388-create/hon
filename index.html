@@ -760,7 +760,7 @@ mark { background: #FFE58A; color: inherit; border-radius: 2px; padding: 0 1px; 
 .cal .day .rp { font-size: 10px; font-weight: 700; color: var(--accent); background: var(--white); border: 1px solid var(--accent-20); border-radius: 999px; padding: 0 6px; }
 .cal button.day.h1, .cal-legend .h1 { background: #E6F0F2; } .cal button.day.h2, .cal-legend .h2 { background: #C3DCE2; }
 .cal button.day.h3, .cal-legend .h3 { background: #8FBCC7; } .cal button.day.h4, .cal-legend .h4 { background: #5C98A8; }
-.ktable { min-width: 560px; }
+.ktable { min-width: 640px; table-layout: fixed; } .ktable th:first-child, .ktable td:first-child { width: 22%; }
 @media (max-width: 1024px) { .ktable thead { display: table-header-group !important; } .ktable tr { display: table-row !important; } .ktable td, .ktable th { display: table-cell !important; } .ktable td::before { display: none !important; content: none !important; } }
 .cal .day.h4 .cnt, .cal .day.h4 .dn, .cal .day.h4 .sub, .cal .day.h4 .cnt small { color: #fff; }
 .cal-legend { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); }
@@ -776,6 +776,66 @@ mark { background: #FFE58A; color: inherit; border-radius: 2px; padding: 0 1px; 
 .kgoal .btn-row { grid-column: 1 / -1; }
 @media (max-width: 1024px) { .kpi-grid, .kpi-grid.two, .kgoal { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cal button.day { min-height: 70px; padding: 5px; } .cal .day .sub { display: none; } }
 @media (max-width: 640px) { .cal .day .rpt { display: none; } .cal .day .rp { padding: 0 3px; } .kpi-grid, .kpi-grid.two, .kgoal { grid-template-columns: 1fr; } .cal { gap: 3px; } .cal .day .cnt { font-size: 15px; } }
+.dtop { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s-5); align-items: start; }
+.dtop > .db-card, .dtop > .db-card + .db-card { margin: 0 !important; }
+.icon-btn { all: unset; cursor: pointer; width: 34px; height: 34px; border-radius: 10px; display: inline-grid; place-items: center; font-size: 20px; color: var(--ink); border: 1px solid var(--line); background: var(--white); }
+.icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+.icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.sm, .ctl.sm { min-height: 34px; padding: 4px 10px; font-size: 13px; }
+.dcal-head, .dday-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.dcal-nav { display: flex; align-items: center; gap: 10px; }
+.dcal-nav h2 { margin: 0; font-size: 20px; font-weight: 800; color: var(--ink); min-width: 120px; text-align: center; }
+.dcal-tools { display: flex; gap: 8px; align-items: center; }
+.dcal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.dcal .dw { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 2px 0 6px; }
+.dcal .dw.we { color: #B0574F; }
+.dcal button { all: unset; box-sizing: border-box; cursor: pointer; aspect-ratio: 1 / .86; border-radius: 12px; padding: 6px 7px; display: flex; flex-direction: column; justify-content: space-between; background: var(--ivory-50); position: relative; min-height: 58px; }
+.dcal button:hover { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.dcal button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dcal button.out { visibility: hidden; }
+.dcal button.h1 { background: #E6F0F2; } .dcal button.h2 { background: #C9DFE4; } .dcal button.h3 { background: #9CC4CE; } .dcal button.h4 { background: #6FA5B3; }
+.dcal button .n { font-size: 13px; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: center; }
+.dcal button.we .n { color: #B0574F; }
+.dcal button .c { font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1; }
+.dcal button .c small { font-size: 10px; font-weight: 700; color: var(--soft-ink); margin-left: 1px; }
+.dcal button .dots { display: flex; gap: 2px; align-items: center; min-height: 7px; }
+.dcal button .dots .ev { width: 6px; height: 6px; box-shadow: none; }
+.dcal button.h4 .n, .dcal button.h4 .c, .dcal button.h4 .c small { color: #fff; }
+.dcal button.today .n > span:first-child { background: var(--ink); color: var(--paper); border-radius: 999px; padding: 0 6px; }
+.dcal button.sel { box-shadow: inset 0 0 0 2.5px var(--accent), 0 6px 14px rgba(31,104,124,.18); }
+.dcal .rp, .dcal-foot .rp { font-size: 9px; font-weight: 800; color: var(--accent); background: var(--white); border-radius: 999px; padding: 0 5px; line-height: 15px; }
+.dcal .nxt, .dcal-foot .nxt { font-size: 9px; font-weight: 800; color: #8A5A00; background: #FFF1D6; border-radius: 999px; padding: 0 5px; line-height: 15px; }
+.dcal-foot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 11px; color: var(--soft-ink); margin-top: 12px; }
+.dcal-foot span { display: inline-flex; align-items: center; gap: 4px; }
+.dcal-foot .ev { box-shadow: none; width: 7px; height: 7px; }
+.dcal-foot .muted { margin-left: auto; color: var(--muted); }
+.dday-head .eyebrow { margin: 0 0 2px; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--accent); }
+.dday-head h2 { margin: 0; font-size: 26px; font-weight: 800; color: var(--ink); }
+.dd-sub { margin: 4px 0 0; font-size: 13px; color: var(--soft-ink); }
+.dday-nav { display: flex; gap: 6px; align-items: center; }
+.dd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.dd-chips span { font-size: 12px; font-weight: 700; color: var(--soft-ink); background: var(--gray-1); border-radius: 999px; padding: 5px 11px; }
+.dd-chips span b { color: var(--ink); font-size: 14px; margin-left: 3px; }
+.dd-feed { display: grid; gap: 8px; max-height: 470px; overflow: auto; padding-right: 2px; }
+.dd-pm { font-size: 12px; font-weight: 800; color: var(--muted); margin: 6px 0 0; }
+.dd-it { display: grid; grid-template-columns: 4px 1fr auto; gap: 12px; padding: 12px 14px 12px 0; border-radius: 12px; background: var(--white); border: 1px solid var(--line); }
+.dd-it .bar { border-radius: 0 4px 4px 0; }
+.dd-it .top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.dd-it .org { font-size: 15px; font-weight: 800; color: var(--ink); }
+.dd-it .txt { font-size: 13px; color: var(--soft-ink); line-height: 1.55; margin-top: 4px; }
+.dd-prj { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-10); border-radius: 999px; padding: 2px 8px; }
+.dd-it .nx { font-size: 12px; color: var(--ink); margin-top: 6px; }
+.dd-it .nx b { color: #8A5A00; }
+.dd-it .ops { display: flex; flex-direction: column; gap: 2px; }
+.dd-it .ops button { all: unset; cursor: pointer; font-size: 12px; color: var(--muted); padding: 2px 6px; border-radius: 6px; }
+.dd-it .ops button:hover { color: var(--accent); background: var(--accent-10); }
+.dd-it .confirm { grid-column: 1 / -1; margin: 4px 0 0 16px; }
+.dd-reps { margin-top: 14px; display: grid; gap: 6px; }
+.dd-reps .rr { display: flex; justify-content: space-between; gap: 10px; align-items: center; font-size: 13px; padding: 10px 12px; border-radius: 10px; background: var(--accent-10); color: var(--ink); }
+.dd-reps .rr span { color: var(--soft-ink); font-size: 12px; }
+.dd-actions { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+@media (max-width: 1100px) { .dtop { grid-template-columns: 1fr; } .dd-feed { max-height: none; } }
+@media (max-width: 640px) { .dcal { gap: 3px; } .dcal button { padding: 4px; min-height: 46px; border-radius: 8px; aspect-ratio: auto; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); } .dcal button .c { font-size: 14px; } .dcal .rp, .dcal .nxt { display: none; } .dday-head h2 { font-size: 22px; } }
 .dpaste { border: 1px dashed var(--accent-20); border-radius: var(--r-md); padding: 12px 14px; margin-bottom: var(--s-4); background: var(--accent-10); }
 .dpaste[open] { background: var(--white); }
 .dpaste summary { cursor: pointer; font-size: 14px; font-weight: 800; color: var(--accent); }
@@ -923,20 +983,34 @@ select.off { background: var(--red-10); }
 
     <!-- DAILY -->
     <section class="view" id="view-daily">
-      <div class="guide"><div class="db-tint"><h3><b>1</b>하루 활동을 한 건씩 기록</h3><p>미팅·전화·메일·제안은 아래 '활동 추가'에 한 건씩, 하루 정리는 '직접 쓰는 데일리 보고'에 자유롭게 적어요. 모두 구글 시트에 저장돼요.</p></div><div class="db-tint"><h3><b>2</b>숫자 카드로 오늘 한눈에</h3><p>오늘 활동 수, 미팅, 제안·견적 건수와 앞으로 7일 안에 잡힌 다음 일정을 보여줘요. 작은 배지는 전날과 비교한 증감이에요.</p></div><div class="db-tint"><h3><b>3</b>슬랙 보고는 복사만</h3><p>맨 아래 '슬랙 공유용 데일리 보고'가 기록을 PM별로 자동 정리해요. '텍스트 복사'를 눌러 슬랙에 붙여 넣으면 끝이에요.</p></div></div>
-      <div class="toolbar">
-        <label>날짜<input type="date" class="ctl" id="d-date"></label>
-        <div class="btn-row"><button class="btn" id="d-prev" aria-label="전날">‹ 전날</button><button class="btn" id="d-today">오늘</button><button class="btn" id="d-next" aria-label="다음날">다음날 ›</button></div>
-        <label>담당 PM<select class="ctl" id="d-pm"></select></label>
+      <div class="db-section dtop">
+        <article class="db-card dcal-card">
+          <header class="dcal-head">
+            <div class="dcal-nav"><button class="icon-btn" id="dc-prev" aria-label="지난달">‹</button><h2 id="dc-title">2026년 12월</h2><button class="icon-btn" id="dc-next" aria-label="다음달">›</button></div>
+            <div class="dcal-tools"><button class="btn ghost sm" id="d-today">오늘</button><select class="ctl sm" id="d-pm" aria-label="담당 PM"></select></div>
+          </header>
+          <div class="dcal" id="dc-grid"></div>
+          <div class="dcal-foot"><span><i class="ev k0"></i>미팅</span><span><i class="ev k3"></i>제안·견적</span><span><i class="ev k2"></i>연락·메일</span><span><i class="ev k6"></i>기타</span><span class="rp">보고</span><span class="nxt">예정</span><span class="muted" id="dc-sum"></span></div>
+        </article>
+        <article class="db-card dday-card">
+          <header class="dday-head">
+            <div><p class="eyebrow" id="dd-eyebrow">선택한 날</p><h2 id="dd-title">12/3(목)</h2><p class="dd-sub" id="d-sub"></p></div>
+            <div class="dday-nav"><button class="icon-btn" id="d-prev" aria-label="전날">‹</button><input type="date" class="ctl sm" id="d-date" aria-label="날짜"><button class="icon-btn" id="d-next" aria-label="다음날">›</button></div>
+          </header>
+          <div class="dd-chips" id="d-stats"></div>
+          <div class="dd-feed" id="d-table"></div>
+          <div class="empty" id="d-empty" hidden>이 날 기록된 영업 활동이 없어요.</div>
+          <div class="dd-reps" id="dd-reps"></div>
+          <div class="btn-row dd-actions"><button class="btn primary" id="dd-add">+ 활동 추가</button><button class="btn" id="dd-write">데일리 보고 쓰기 · 붙여넣기</button><button class="btn ghost" id="dd-copy">슬랙용 보고 복사</button></div>
+        </article>
       </div>
-      <div class="db-section"><div class="stat-grid" id="d-stats"></div></div>
-      <div class="db-section db-grid">
-        <article class="db-card col-12">
-          <header class="card-head"><div><h2 class="card-title" id="f-title">활동 추가</h2><p class="card-sub">미팅·연락·제안 등 오늘 한 영업 활동을 한 건씩 남겨요</p></div></header>
+      <div class="db-section" id="d-addwrap" hidden>
+        <article class="db-card">
+          <header class="card-head"><div><h2 class="card-title" id="f-title">활동 추가</h2><p class="card-sub">미팅·연락·제안 등 영업 활동을 한 건씩 남겨요</p></div><button class="btn ghost" type="button" id="d-addclose">닫기</button></header>
           <form class="form" id="act-form" autocomplete="off">
             <div class="two">
               <label><span>날짜 <span class="req">*</span></span><input type="date" class="ctl" name="date" required></label>
-              <label><span>담당 PM <span class="req">*</span></span><select class="ctl" name="pm" required></select></label>
+              <label hidden><span>담당 PM</span><select class="ctl" name="pm"></select></label>
             </div>
             <div class="two">
               <label><span>활동 유형 <span class="req">*</span></span><select class="ctl" name="type" required></select></label>
@@ -953,11 +1027,6 @@ select.off { background: var(--red-10); }
               <button class="btn edit-flag" type="button" id="f-cancel">수정 취소</button>
             </div>
           </form>
-        </article>
-        <article class="db-card col-12">
-          <header class="card-head"><div><h2 class="card-title">오늘의 영업 활동</h2><p class="card-sub" id="d-sub"></p></div></header>
-          <div class="scroll"><table class="db-table" id="d-table"></table></div>
-          <div class="empty" id="d-empty" hidden>이 날짜에 기록된 활동이 없어요. 위에서 활동을 추가해 주세요.</div>
         </article>
       </div>
       <div class="db-section">
@@ -1396,30 +1465,62 @@ const dState = { date: today(), pm: '' };
 let editId = null, confirmDel = null;
 const isType = (a, t) => (a.type || '').includes(t);
 function actRows(list, withDate) {
-  return list.map(a => `<tr data-id="${esc(a.id)}">${withDate ? `<td data-label="날짜" class="en">${esc(md(a.date))}</td>` : ''}<td data-label="PM">${esc(a.pm)}</td><td data-label="유형"><span class="chip-type">${esc(a.type)}</span></td>
+  return list.map(a => `<tr data-id="${esc(a.id)}">${withDate ? `<td data-label="날짜" class="en">${esc(md(a.date))}</td>` : ''}<td data-label="담당">${esc(apm(a)) || '-'}</td><td data-label="유형"><span class="chip-type">${esc(a.type)}</span></td>
     <td data-label="기관·고객사">${esc(a.org)}</td><td data-label="내용" class="wrap">${esc(a.content)}</td><td data-label="결과·다음 액션" class="wrap">${esc(a.next) || '-'}</td>
     <td data-label="다음 일정" class="en">${a.nextDate ? esc(md(a.nextDate)) : '-'}</td><td data-label="단계">${a.stage ? `<span class="chip-stage">${esc(a.stage)}</span>` : '-'}</td>
     ${withDate ? '' : `<td data-label="관리" class="c"><button class="btn ghost" data-act="edit" title="수정">수정</button><button class="btn ghost" data-act="del" title="삭제">삭제</button></td>`}</tr>` +
     (confirmDel === a.id && !withDate ? `<tr><td colspan="9"><div class="confirm">이 활동 기록을 삭제할까요? 되돌릴 수 없어요. <span class="btn-row" style="display:inline-flex;margin-left:8px"><button class="btn danger" data-act="del-ok">삭제</button><button class="btn" data-act="del-no">취소</button></span></div></td></tr>` : '')).join('');
 }
-const ACT_HEAD = '<thead><tr><th>PM</th><th>유형</th><th>기관·고객사</th><th>내용</th><th>결과·다음 액션</th><th>다음 일정</th><th>단계</th><th class="c">관리</th></tr></thead>';
+const ACT_HEAD = '<thead><tr><th>담당</th><th>유형</th><th>기관·고객사</th><th>내용</th><th>결과·다음 액션</th><th>다음 일정</th><th>단계</th><th class="c">관리</th></tr></thead>';
+// 활동에는 이름을 적지 않음 — 담당은 키워드로 연결된 프로젝트의 담당 PM을 따름
+function prjOfAct(a) { if (!a) return null; const t = (a.org || '') + ' ' + (a.content || ''); return PROJECTS.find(p => kws(p).some(w => t.includes(w))) || null; }
+function apm(a) { if (!a) return ''; if (a.pm) return a.pm; const p = prjOfAct(a); return p ? (p.pm || '') : ''; }
+const typeCls = a => isType(a, '미팅') ? 'k0' : isType(a, '제안') ? 'k3' : /전화|연락|메일/.test(a.type || '') ? 'k2' : 'k6';
+function renderDCal() {
+  if (!dState.cm) dState.cm = dState.date.slice(0, 7);
+  const M = dState.cm, [y, m] = M.split('-').map(Number), first = (new Date(y, m - 1, 1).getDay() + 6) % 7, n = new Date(y, m, 0).getDate(), t = today();
+  document.getElementById('dc-title').textContent = `${y}년 ${m}월`;
+  const xs = ACTS.filter(a => (a.date || '').slice(0, 7) === M && (!dState.pm || apm(a) === dState.pm)), per = {};
+  xs.forEach(a => (per[a.date] = per[a.date] || []).push(a));
+  const due = {}; ACTS.filter(a => (a.nextDate || '').slice(0, 7) === M && (!dState.pm || apm(a) === dState.pm)).forEach(a => due[a.nextDate] = (due[a.nextDate] || 0) + 1);
+  const reps = new Set(REPORTS.filter(r => r.kind === 'daily' && (r.date || '').slice(0, 7) === M && (!dState.pm || r.pm === dState.pm)).map(r => r.date));
+  const mx = Math.max(3, ...Object.values(per).map(v => v.length));
+  let h = ['월', '화', '수', '목', '금', '토', '일'].map((d, i) => `<div class="dw${i > 4 ? ' we' : ''}">${d}</div>`).join('');
+  for (let i = 0; i < first; i++) h += '<button class="out" tabindex="-1" aria-hidden="true"></button>';
+  for (let d = 1; d <= n; d++) { const ds = `${M}-${pad(d)}`, a = per[ds] || [], c = a.length, w = parse(ds).getDay(), lv = c ? Math.min(4, Math.ceil(c / mx * 4)) : 0;
+    const dots = a.slice(0, 5).map(x => `<i class="ev ${typeCls(x)}"></i>`).join('');
+    h += `<button class="${lv ? 'h' + lv : ''}${w === 0 || w === 6 ? ' we' : ''}${ds === t ? ' today' : ''}${ds === dState.date ? ' sel' : ''}" data-d="${ds}" aria-pressed="${ds === dState.date}" aria-label="${m}월 ${d}일 영업 활동 ${c}건${reps.has(ds) ? ', 보고 있음' : ''}${due[ds] ? `, 예정 일정 ${due[ds]}건` : ''}">
+      <span class="n"><span class="en">${d}</span>${reps.has(ds) ? '<span class="rp">보고</span>' : due[ds] ? `<span class="nxt">예정 ${due[ds]}</span>` : ''}</span>
+      ${c ? `<span class="c en">${c}<small>건</small></span>` : '<span></span>'}<span class="dots">${dots}</span></button>`; }
+  document.getElementById('dc-grid').innerHTML = h;
+  document.getElementById('dc-sum').textContent = `이달 활동 ${xs.length}건 · 활동한 날 ${Object.keys(per).length}일 · 보고 ${reps.size}일`;
+}
 function renderDaily() {
   const pmSel = document.getElementById('d-pm'); pmSel.innerHTML = opts(LISTS.pm, dState.pm, '전체 PM');
   document.getElementById('d-date').value = dState.date;
-  const day = ACTS.filter(a => a.date === dState.date && (!dState.pm || a.pm === dState.pm)).sort((a, b) => (LISTS.pm.indexOf(a.pm) - LISTS.pm.indexOf(b.pm)) || String(a.createdAt).localeCompare(String(b.createdAt)));
-  const prev = ACTS.filter(a => a.date === addDays(dState.date, -1) && (!dState.pm || a.pm === dState.pm));
-  const upcoming = ACTS.filter(a => a.nextDate && a.nextDate > dState.date && a.nextDate <= addDays(dState.date, 7) && (!dState.pm || a.pm === dState.pm));
-  const pms = new Set(day.map(a => a.pm));
-  statCards('d-stats', [
-    ['오늘 영업 활동', day.length + '건', delta(day.length, prev.length) + '<span>전날 대비</span>', '이 날짜에 기록된 모든 활동 수'],
-    ['미팅', day.filter(a => isType(a, '미팅')).length + '건', '', '활동 유형이 \'미팅\'인 기록 (대면·화상)'],
-    ['제안·견적', day.filter(a => isType(a, '제안')).length + '건', '', '제안서·견적을 보낸 기록'],
-    ['7일 내 다음 일정', upcoming.length + '건', `<span>오늘 기록한 PM ${pms.size}명</span>`, '다음 일정이 앞으로 7일 안에 잡힌 활동']
-  ]);
-  document.getElementById('d-sub').textContent = `${md(dState.date)} · ${day.length}건${dState.pm ? ' · ' + dState.pm : ''}`;
-  const t = document.getElementById('d-table');
-  t.innerHTML = day.length ? ACT_HEAD + '<tbody>' + actRows(day, false) + '</tbody>' : '';
-  document.getElementById('d-empty').hidden = !!day.length;
+  const day = ACTS.filter(a => a.date === dState.date && (!dState.pm || apm(a) === dState.pm)).sort((a, b) => (LISTS.pm.indexOf(apm(a)) - LISTS.pm.indexOf(apm(b))) || String(a.createdAt).localeCompare(String(b.createdAt)));
+  const prev = ACTS.filter(a => a.date === addDays(dState.date, -1) && (!dState.pm || apm(a) === dState.pm));
+  const upcoming = ACTS.filter(a => a.nextDate && a.nextDate > dState.date && a.nextDate <= addDays(dState.date, 7) && (!dState.pm || apm(a) === dState.pm));
+  const pms = new Set(day.map(a => apm(a)));
+  renderDCal();
+  const dt = parse(dState.date), isT = dState.date === today();
+  document.getElementById('dd-eyebrow').textContent = isT ? '오늘' : dState.date < today() ? `${ago(dState.date)}` : `${dday(dState.date)}`;
+  document.getElementById('dd-title').textContent = `${dt.getMonth() + 1}월 ${dt.getDate()}일 (${DOW[dt.getDay()]})`;
+  const orgsN = new Set(day.map(a => a.org).filter(Boolean)).size, dueToday = ACTS.filter(a => a.nextDate === dState.date && (!dState.pm || apm(a) === dState.pm));
+  document.getElementById('d-sub').textContent = day.length ? `영업 활동 ${day.length}건${prev.length ? ` · 전날 ${prev.length}건` : ''}` : '기록된 영업 활동 없음';
+  document.getElementById('d-stats').innerHTML = [['미팅', day.filter(a => isType(a, '미팅')).length], ['제안·견적', day.filter(a => isType(a, '제안')).length], ['접촉 기관', orgsN], ['이날 잡힌 일정', dueToday.length], ['7일 내 일정', upcoming.length]]
+    .map(([k, v]) => `<span>${k}<b class="en">${v}</b></span>`).join('');
+  let fh = '', grpPm = null;
+  day.forEach(a => { const pj = prjOfAct(a);
+    fh += `<div class="dd-it" data-id="${esc(a.id)}"><span class="bar ${typeCls(a)}"></span><div><div class="top"><span class="chip-type">${esc(a.type)}</span><span class="org">${esc(a.org)}</span>${a.stage ? `<span class="chip-stage">${esc(a.stage)}</span>` : ''}${pj ? `<span class="dd-prj" title="담당 ${esc(pj.pm || '미정')}">${esc(pj.name)}${pj.pm ? ' · ' + esc(pj.pm) : ''}</span>` : ''}</div>
+      <div class="txt">${esc(a.content)}</div>${a.next || a.nextDate ? `<div class="nx">→ ${esc(a.next || '다음 일정')}${a.nextDate ? ` <b>${esc(md(a.nextDate))}</b>` : ''}</div>` : ''}</div>
+      <div class="ops"><button data-act="edit">수정</button><button data-act="del">삭제</button></div>
+      ${confirmDel === a.id ? `<div class="confirm">이 활동 기록을 삭제할까요? 되돌릴 수 없어요. <span class="btn-row" style="display:inline-flex;margin-left:8px"><button class="btn danger" data-act="del-ok">삭제</button><button class="btn" data-act="del-no">취소</button></span></div>` : ''}</div>`; });
+  if (dueToday.length) fh += `<p class="dd-pm">이날로 잡혀 있던 후속 일정</p>` + dueToday.map(a => `<div class="dd-it"><span class="bar" style="background:#D39A1F"></span><div><div class="top"><span class="org">${esc(a.org)}</span><span class="pc" style="font-size:12px;color:var(--muted)">${esc(md(a.date))} 기록</span></div><div class="txt">${esc(a.next || a.content)}</div></div><div></div></div>`).join('');
+  document.getElementById('d-table').innerHTML = fh;
+  document.getElementById('d-empty').hidden = !!day.length || !!dueToday.length;
+  const reps = REPORTS.filter(r => r.kind === 'daily' && r.date === dState.date && (!dState.pm || r.pm === dState.pm));
+  document.getElementById('dd-reps').innerHTML = reps.map(r => `<div class="rr"><b>${esc(r.pm)} 데일리 보고</b><span>완료 ${itemsOf(r.a).length} · 진행 ${itemsOf(r.b).length} · 내일 ${itemsOf(r.c).length}</span></div>`).join('');
   // form lists
   const f = document.getElementById('act-form');
   const keep = { pm: f.pm.value, type: f.type.value, stage: f.stage.value, cat: f.cat.value };
@@ -1443,42 +1544,51 @@ function teamFmt(r) {
   return [r.a, r.b, r.c].map((v, i) => `${H[i]}\n\n${v ? slackBullets(v) : '* 없음'}\n`).join('\n');
 }
 function dailyText(date, pm) {
-  const day = ACTS.filter(a => a.date === date && (!pm || a.pm === pm));
+  const day = ACTS.filter(a => a.date === date && (!pm || apm(a) === pm));
   const wr = REPORTS.filter(r => r.kind === 'daily' && r.date === date && (!pm || r.pm === pm));
   if (wr.length) {
-    const solo = wr.length === 1 && day.every(a => a.pm === wr[0].pm);
+    const solo = wr.length === 1 && day.every(a => apm(a) === wr[0].pm);
     let s = `${md(date)} 데일리 보고\n영업 스프린트 & 주요 진행사항\n`;
     if (solo) return (s + '\n' + teamFmt(wr[0])).trim();
     const order = [...LISTS.pm, ...new Set([...day.map(a => a.pm), ...wr.map(r => r.pm)].filter(p => !LISTS.pm.includes(p)))];
-    order.forEach(p => { const r = findRep('daily', date, p), xs = day.filter(a => a.pm === p); if (!r && !xs.length) return;
+    order.forEach(p => { const r = findRep('daily', date, p), xs = day.filter(a => apm(a) === p); if (!r && !xs.length) return;
       s += `\n■ ${p}\n` + (r ? teamFmt(r) : xs.map(a => `* [${a.type}] ${a.org}: ${a.content}\n`).join('')); });
     return s.trim();
   }
   if (!day.length) return `[데일리 영업 보고] ${date} (${DOW[parse(date).getDay()]})\n기록된 활동이 없어요.`;
   let s = `[데일리 영업 보고] ${date} (${DOW[parse(date).getDay()]})\n총 ${day.length}건 · 미팅 ${day.filter(a => isType(a, '미팅')).length} · 제안·견적 ${day.filter(a => isType(a, '제안')).length}\n`;
-  const order = [...LISTS.pm, ...new Set(day.map(a => a.pm).filter(p => !LISTS.pm.includes(p)))];
-  order.forEach(p => { const xs = day.filter(a => a.pm === p); if (!xs.length) return; s += `\n■ ${p} (${xs.length}건)\n`;
+  const order = [...LISTS.pm, ...new Set(day.map(a => apm(a)).filter(p => !LISTS.pm.includes(p)))];
+  order.forEach(p => { const xs = day.filter(a => apm(a) === p); if (!xs.length) return; s += `\n■ ${p} (${xs.length}건)\n`;
     xs.forEach(a => { s += `- [${a.type}] ${a.org}: ${a.content}${a.stage ? ` (${a.stage})` : ''}\n`; if (a.next || a.nextDate) s += `  → 다음: ${a.next || ''}${a.nextDate ? ` (${md(a.nextDate)})` : ''}\n`; }); });
   return s.trim();
 }
-document.getElementById('d-date').addEventListener('change', e => { if (e.target.value) { dState.date = e.target.value; document.getElementById('act-form').date.value = dState.date; renderDaily(); renderHeader(); } });
-document.getElementById('d-prev').onclick = () => { dState.date = addDays(dState.date, -1); document.getElementById('act-form').date.value = dState.date; renderDaily(); renderHeader(); };
-document.getElementById('d-next').onclick = () => { dState.date = addDays(dState.date, 1); document.getElementById('act-form').date.value = dState.date; renderDaily(); renderHeader(); };
-document.getElementById('d-today').onclick = () => { dState.date = today(); document.getElementById('act-form').date.value = dState.date; renderDaily(); renderHeader(); };
+function goDay(d) { dState.date = d; dState.cm = d.slice(0, 7); confirmDel = null; const f = document.getElementById('act-form'); if (!f.classList.contains('editing')) f.date.value = d; renderDaily(); renderHeader(); }
+document.getElementById('d-date').addEventListener('change', e => { if (e.target.value) goDay(e.target.value); });
+document.getElementById('d-prev').onclick = () => goDay(addDays(dState.date, -1));
+document.getElementById('d-next').onclick = () => goDay(addDays(dState.date, 1));
+document.getElementById('d-today').onclick = () => goDay(today());
+document.getElementById('dc-prev').onclick = () => { dState.cm = addMonth(dState.cm || dState.date.slice(0, 7), -1); renderDCal(); };
+document.getElementById('dc-next').onclick = () => { dState.cm = addMonth(dState.cm || dState.date.slice(0, 7), 1); renderDCal(); };
+document.getElementById('dc-grid').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (b) goDay(b.dataset.d); });
+function openAdd() { const w = document.getElementById('d-addwrap'); w.hidden = false; const f = document.getElementById('act-form'); if (!f.classList.contains('editing')) f.date.value = dState.date; w.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => f.org.focus(), 250); }
+document.getElementById('dd-add').onclick = () => { resetForm(); openAdd(); };
+document.getElementById('d-addclose').onclick = () => { resetForm(); document.getElementById('d-addwrap').hidden = true; };
+document.getElementById('dd-write').onclick = () => { const p = document.getElementById('d-paste'); p.open = true; p.closest('.db-card').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+document.getElementById('dd-copy').onclick = async () => { try { await copyRich(document.getElementById('d-report').textContent); toast('슬랙용 데일리 보고를 복사했어요'); } catch (e) { toast('복사하지 못했어요'); } };
 document.getElementById('d-pm').onchange = e => { dState.pm = e.target.value; renderDaily(); renderHeader(); };
 const form = document.getElementById('act-form');
 form.addEventListener('submit', async e => {
   e.preventDefault(); if (!CAN_WRITE) return;
   const v = k => form[k].value.trim();
   const body = { date: v('date'), pm: v('pm'), type: v('type'), stage: v('stage'), org: v('org'), cat: v('cat'), content: v('content'), next: v('next'), nextDate: v('nextDate') };
-  if (!body.date || !body.pm || !body.type || !body.org || !body.content) { toast('* 표시 항목을 채워 주세요'); return; }
+  if (!editId || !(ACTS.find(a => a.id === editId) || {}).pm) body.pm = ''; else body.pm = ACTS.find(a => a.id === editId).pm;
+  if (!body.date || !body.type || !body.org || !body.content) { toast('* 표시 항목을 채워 주세요'); return; }
   const prev = editId ? ACTS.find(a => a.id === editId) : null;
   body.createdAt = prev?.createdAt || new Date().toISOString(); body.createdBy = prev?.createdBy || UID || ''; body.updatedAt = new Date().toISOString();
-  try { localStorage.setItem('udi-last-pm', body.pm); } catch (e) {}
   const btn = document.getElementById('f-submit'); btn.disabled = true;
   await saveAct(editId, body); btn.disabled = false;
   toast(editId ? '수정했어요' : '활동을 저장했어요');
-  resetForm(body.date); dState.date = body.date; renderAll();
+  const wasEdit = !!editId; resetForm(body.date); dState.date = body.date; dState.cm = body.date.slice(0, 7); if (wasEdit) document.getElementById('d-addwrap').hidden = true; renderAll();
 });
 function resetForm(date) {
   editId = null; const keepPm = form.pm.value; form.reset(); ['type', 'stage', 'cat'].forEach(k => form[k].value = ''); form.date.value = date || dState.date; form.pm.value = keepPm;
@@ -1486,10 +1596,10 @@ function resetForm(date) {
 }
 document.getElementById('f-cancel').onclick = () => resetForm();
 document.getElementById('d-table').addEventListener('click', e => {
-  const b = e.target.closest('[data-act]'); if (!b) return; const tr = b.closest('tr'), id = tr.dataset.id || confirmDel, act = b.dataset.act;
+  const b = e.target.closest('[data-act]'); if (!b) return; const tr = b.closest('[data-id]'), id = (tr && tr.dataset.id) || confirmDel, act = b.dataset.act;
   if (act === 'edit') { const a = ACTS.find(x => x.id === id); if (!a) return; editId = id;
     ['date', 'pm', 'type', 'stage', 'org', 'cat', 'content', 'next', 'nextDate'].forEach(k => { const f = form[k]; if (f.tagName === 'SELECT' && a[k] && ![...f.options].some(o => o.value === a[k])) f.insertAdjacentHTML('beforeend', `<option value="${esc(a[k])}">${esc(a[k])}</option>`); f.value = a[k] || ''; });
-    form.classList.add('editing'); document.getElementById('f-title').textContent = '활동 수정'; document.getElementById('f-submit').textContent = '수정 저장'; form.org.focus(); }
+    form.classList.add('editing'); document.getElementById('f-title').textContent = '활동 수정'; document.getElementById('f-submit').textContent = '수정 저장'; openAdd(); }
   if (act === 'del') { confirmDel = id; renderDaily(); }
   if (act === 'del-no') { confirmDel = null; renderDaily(); }
   if (act === 'del-ok') { const target = confirmDel; confirmDel = null; deleteAct(target).then(() => toast('삭제했어요')); renderDaily(); }
@@ -1537,14 +1647,14 @@ function renderWrite(pre) {
   f.querySelector('[data-fill]').addEventListener('click', () => {
     const pm = document.getElementById(pre + '-wpm').value; if (!pm) { toast('작성자를 골라 주세요'); return; }
     if (pre === 'd') {
-      const xs = ACTS.filter(a => a.date === dState.date && a.pm === pm);
+      const xs = ACTS.filter(a => a.date === dState.date && apm(a) === pm);
       f.a.value = xs.map(a => `- [${a.type}] ${a.org}: ${a.content}`).join('\n');
       const nx = xs.filter(a => a.next).map(a => `- ${a.org}: ${a.next}${a.nextDate ? ` (${md(a.nextDate)})` : ''}`); if (nx.length && !f.c.value.trim()) f.c.value = nx.join('\n');
     } else {
       const mon = monday(wState.date), xs = weekActs(mon, pm);
       f.a.value = `- 활동 ${xs.length}건 (미팅 ${xs.filter(a => isType(a, '미팅')).length} · 제안·견적 ${xs.filter(a => isType(a, '제안')).length})\n` + xs.map(a => `- ${md(a.date)} [${a.type}] ${a.org}: ${a.content}`).join('\n');
       const nMon = addDays(mon, 7), nEnd = addDays(mon, 13);
-      const nx = ACTS.filter(a => a.pm === pm && a.nextDate && a.nextDate >= nMon && a.nextDate <= nEnd).map(a => `- ${md(a.nextDate)} ${a.org}: ${a.next || a.content}`); if (nx.length && !f.b.value.trim()) f.b.value = nx.join('\n');
+      const nx = ACTS.filter(a => apm(a) === pm && a.nextDate && a.nextDate >= nMon && a.nextDate <= nEnd).map(a => `- ${md(a.nextDate)} ${a.org}: ${a.next || a.content}`); if (nx.length && !f.b.value.trim()) f.b.value = nx.join('\n');
     }
     wDirty[pre] = true; toast('기록으로 채웠어요. 다듬은 뒤 저장해 주세요');
   });
@@ -1608,7 +1718,7 @@ function renderDActs() {
   document.getElementById('d-asum').textContent = `후보 ${DP.acts.length}건 중 ${n}건 체크 · 체크한 활동은 '보고 저장'을 누를 때 영업 활동 기록에도 함께 저장돼요 (${md(dState.date)} 날짜로)`;
 }
 function buildDActs() { const f = document.getElementById('d-wform'), pm = document.getElementById('d-wpm').value;
-  const have = new Set(ACTS.filter(a => a.date === dState.date && a.pm === pm).map(a => a.org + '|' + a.content));
+  const have = new Set(ACTS.filter(a => a.date === dState.date).map(a => a.org + '|' + a.content));
   DP.acts = dailyActs(f.a.value, f.b.value, f.c.value, dState.date, pm).filter(a => !have.has(a.org + '|' + a.content)); renderDActs(); }
 document.getElementById('d-atable').addEventListener('input', e => { const t = e.target, i = +t.dataset.i, f = t.dataset.f; if (!f) return; DP.acts[i][f] = t.type === 'checkbox' ? t.checked : t.value; if (f === 'org') t.classList.toggle('off', !t.value);
   if (f === 'use') renderDActs(); });
@@ -1617,7 +1727,7 @@ document.getElementById('d-aoff').onclick = () => { DP.acts = []; renderDActs();
 async function saveDActs() {
   const sel = DP.acts.filter(a => a.use); if (!sel.length) return 0;
   const pm = document.getElementById('d-wpm').value, now = new Date().toISOString();
-  for (const a of sel) { const { use, pending, ...body } = a; body.pm = pm; body.date = dState.date; if (!body.org) body.org = '(기관 미기재)'; body.createdAt = now; body.updatedAt = now; await saveAct(null, body); }
+  for (const a of sel) { const { use, pending, ...body } = a; body.pm = ''; body.date = dState.date; if (!body.org) body.org = '(기관 미기재)'; body.createdAt = now; body.updatedAt = now; await saveAct(null, body); }
   DP.acts = DP.acts.filter(a => !a.use); renderDActs(); return sel.length;
 }
 // ---------- DAILY REPORT PASTE (team Slack format) ----------
@@ -1770,10 +1880,9 @@ function renderImport() {
   const hiddenN = IMP.acts.length - visible.length;
   document.getElementById('i-more').hidden = !hiddenN && !IMP.showAll;
   document.getElementById('i-more').textContent = IMP.showAll ? '영업 활동 후보만 보기' : `업무 메모 ${hiddenN}줄도 보기`;
-  document.getElementById('i-table').innerHTML = visible.length ? '<thead><tr><th class="c">저장</th><th>날짜</th><th>PM</th><th>유형</th><th>기관·고객사</th><th>내용</th><th>다음 액션</th><th>다음 일정</th><th>단계</th></tr></thead><tbody>' +
+  document.getElementById('i-table').innerHTML = visible.length ? '<thead><tr><th class="c">저장</th><th>날짜</th><th>유형</th><th>기관·고객사</th><th>내용</th><th>다음 액션</th><th>다음 일정</th><th>단계</th></tr></thead><tbody>' +
     visible.map(([a, i]) => `<tr><td class="c"><input type="checkbox" data-i="${i}" data-f="use" ${a.use ? 'checked' : ''} aria-label="저장"></td>
       <td><input type="date" data-i="${i}" data-f="date" value="${esc(a.date)}"></td>
-      <td><select data-i="${i}" data-f="pm" class="${a.pm ? '' : 'off'}">${o(LISTS.pm, a.pm)}</select></td>
       <td><select data-i="${i}" data-f="type">${o(LISTS.actType, a.type)}</select></td>
       <td><input data-i="${i}" data-f="org" value="${esc(a.org)}" class="${a.org ? '' : 'off'}" placeholder="기관 입력" style="width:150px"></td>
       <td class="wrap"><input data-i="${i}" data-f="content" value="${esc(a.content)}" style="width:260px;max-width:none"></td>
@@ -1802,9 +1911,9 @@ document.getElementById('i-more').onclick = () => { IMP.showAll = !IMP.showAll; 
 document.getElementById('i-all').onclick = () => { const on = !IMP.acts.every(a => a.use); IMP.acts.forEach(a => a.use = on); renderImport(); };
 document.getElementById('i-save').onclick = async () => {
   const sel = IMP.acts.filter(a => a.use); if (!sel.length) { toast('저장할 줄을 체크해 주세요'); return; }
-  const bad = sel.filter(a => !a.pm || !a.org || !a.type || !a.content || !a.date); if (bad.length) { toast(`PM·기관·유형·내용이 빈 줄이 ${bad.length}개 있어요`); return; }
+  const bad = sel.filter(a => !a.org || !a.type || !a.content || !a.date); if (bad.length) { toast(`기관·유형·내용이 빈 줄이 ${bad.length}개 있어요`); return; }
   const btn = document.getElementById('i-save'); btn.disabled = true;
-  let ok = 0; for (const a of sel) { const { use, ...body } = a; body.createdAt = new Date().toISOString(); body.updatedAt = body.createdAt; await saveAct(null, body); ok++; document.getElementById('i-sum').textContent = `저장 중… ${ok}/${sel.length}`; }
+  let ok = 0; for (const a of sel) { const { use, ...body } = a; body.pm = ''; body.createdAt = new Date().toISOString(); body.updatedAt = body.createdAt; await saveAct(null, body); ok++; document.getElementById('i-sum').textContent = `저장 중… ${ok}/${sel.length}`; }
   btn.disabled = false; IMP.acts = IMP.acts.filter(a => !a.use); renderImport(); toast(`활동 ${ok}건을 저장했어요`); load(true);
 };
 document.getElementById('i-reps').addEventListener('change', e => { const ri = e.target.dataset.ri; if (ri == null || e.target.tagName !== 'SELECT') return; IMP.reps[+ri].pm = e.target.value; renderImport(); });
@@ -1818,7 +1927,7 @@ document.getElementById('i-saverep').onclick = async () => {
 
 // ---------- WEEKLY ----------
 const wState = { date: today(), pm: '' };
-function weekActs(mon, pm) { const end = addDays(mon, 6); return ACTS.filter(a => a.date >= mon && a.date <= end && (!pm || a.pm === pm)); }
+function weekActs(mon, pm) { const end = addDays(mon, 6); return ACTS.filter(a => a.date >= mon && a.date <= end && (!pm || apm(a) === pm)); }
 function renderWeekly() {
   document.getElementById('w-pm').innerHTML = opts(LISTS.pm, wState.pm, '전체 PM');
   const mon = monday(wState.date); document.getElementById('w-date').value = mon;
@@ -1836,15 +1945,15 @@ function renderWeekly() {
   document.getElementById('w-day-sub').textContent = `${md(mon)} ~ ${md(addDays(mon, 6))} · 합계 ${cur.length}건`;
   const typeOrder = [...LISTS.actType, ...new Set(cur.map(a => a.type).filter(t => !LISTS.actType.includes(t)))];
   rows('w-type', typeOrder.map(t => [t, cur.filter(a => a.type === t).length]).filter(x => x[1]), v => v + '건');
-  const pmOrder = wState.pm ? [wState.pm] : [...LISTS.pm, ...new Set(cur.map(a => a.pm).filter(x => !LISTS.pm.includes(x)))];
-  rows('w-pmrows', pmOrder.map(x => [x, cur.filter(a => a.pm === x).length]), v => v + '건');
+  const pmOrder = wState.pm ? [wState.pm] : [...LISTS.pm, ...new Set(cur.map(a => apm(a)).filter(x => !LISTS.pm.includes(x)))];
+  rows('w-pmrows', pmOrder.map(x => [x, cur.filter(a => apm(a) === x).length]), v => v + '건');
   // next week
   const nMon = addDays(mon, 7), nEnd = addDays(mon, 13);
-  const nxt = ACTS.filter(a => a.nextDate && a.nextDate >= nMon && a.nextDate <= nEnd && (!wState.pm || a.pm === wState.pm)).sort((a, b) => a.nextDate.localeCompare(b.nextDate));
-  document.getElementById('w-nexttable').innerHTML = nxt.length ? '<thead><tr><th>일정</th><th>PM</th><th>기관·고객사</th><th>다음 액션</th></tr></thead><tbody>' + nxt.map(a => `<tr><td data-label="일정" class="en">${esc(md(a.nextDate))}</td><td data-label="PM">${esc(a.pm)}</td><td data-label="기관·고객사">${esc(a.org)}</td><td data-label="다음 액션" class="wrap">${esc(a.next) || esc(a.content)}</td></tr>`).join('') + '</tbody>' : '';
+  const nxt = ACTS.filter(a => a.nextDate && a.nextDate >= nMon && a.nextDate <= nEnd && (!wState.pm || apm(a) === wState.pm)).sort((a, b) => a.nextDate.localeCompare(b.nextDate));
+  document.getElementById('w-nexttable').innerHTML = nxt.length ? '<thead><tr><th>일정</th><th>담당</th><th>기관·고객사</th><th>다음 액션</th></tr></thead><tbody>' + nxt.map(a => `<tr><td data-label="일정" class="en">${esc(md(a.nextDate))}</td><td data-label="PM">${esc(apm(a))}</td><td data-label="기관·고객사">${esc(a.org)}</td><td data-label="다음 액션" class="wrap">${esc(a.next) || esc(a.content)}</td></tr>`).join('') + '</tbody>' : '';
   document.getElementById('w-nextempty').hidden = !!nxt.length;
-  const sorted = cur.slice().sort((a, b) => a.date.localeCompare(b.date) || (LISTS.pm.indexOf(a.pm) - LISTS.pm.indexOf(b.pm)));
-  document.getElementById('w-table').innerHTML = sorted.length ? '<thead><tr><th>날짜</th><th>PM</th><th>유형</th><th>기관·고객사</th><th>내용</th><th>결과·다음 액션</th><th>다음 일정</th><th>단계</th></tr></thead><tbody>' + actRows(sorted, true) + '</tbody>' : '';
+  const sorted = cur.slice().sort((a, b) => a.date.localeCompare(b.date) || (LISTS.pm.indexOf(apm(a)) - LISTS.pm.indexOf(apm(b))));
+  document.getElementById('w-table').innerHTML = sorted.length ? '<thead><tr><th>날짜</th><th>담당</th><th>유형</th><th>기관·고객사</th><th>내용</th><th>결과·다음 액션</th><th>다음 일정</th><th>단계</th></tr></thead><tbody>' + actRows(sorted, true) + '</tbody>' : '';
   document.getElementById('w-empty').hidden = !!sorted.length;
   document.getElementById('w-sub').textContent = `${sorted.length}건 · 날짜순`;
   renderWrite('w');
@@ -1854,14 +1963,14 @@ function weeklyText(mon, pm, cur, prev, nxt) {
   let s = `[위클리 영업 보고] ${md(mon)} ~ ${md(addDays(mon, 6))}${pm ? ' · ' + pm : ''}\n`;
   s += `활동 ${cur.length}건 (지난주 ${prev.length}건) · 미팅 ${cur.filter(a => isType(a, '미팅')).length} · 제안·견적 ${cur.filter(a => isType(a, '제안')).length} · 접촉 기관 ${new Set(cur.map(a => a.org)).size}곳\n`;
   const won = cur.filter(a => a.stage === '수주'); if (won.length) s += `수주: ${won.map(a => a.org).join(', ')}\n`;
-  const order = [...LISTS.pm, ...new Set(cur.map(a => a.pm).filter(p => !LISTS.pm.includes(p)))];
+  const order = [...LISTS.pm, ...new Set(cur.map(a => apm(a)).filter(p => !LISTS.pm.includes(p)))];
   const wr = REPORTS.filter(r => r.kind === 'weekly' && r.date === mon && (!pm || r.pm === pm));
   if (wr.length) { s += '\n■ PM별 위클리 보고\n'; order.forEach(p => { const w = writtenBlock('weekly', mon, p); if (w) s += `\n${p}\n${w}`; }); }
   s += '\n■ PM별 주요 활동\n';
   let any = false;
-  order.forEach(p => { const xs = cur.filter(a => a.pm === p); if (!xs.length) return; any = true; s += `${p} (${xs.length}건)\n`; xs.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(a => { s += `- ${md(a.date)} [${a.type}] ${a.org}: ${a.content}${a.stage ? ` (${a.stage})` : ''}\n`; }); });
+  order.forEach(p => { const xs = cur.filter(a => apm(a) === p); if (!xs.length) return; any = true; s += `${p} (${xs.length}건)\n`; xs.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(a => { s += `- ${md(a.date)} [${a.type}] ${a.org}: ${a.content}${a.stage ? ` (${a.stage})` : ''}\n`; }); });
   if (!any) s += '기록된 활동이 없어요.\n';
-  s += '\n■ 다음 주 예정\n' + (nxt.length ? nxt.map(a => `- ${md(a.nextDate)} ${a.pm} · ${a.org}: ${a.next || a.content}`).join('\n') : '잡힌 일정이 없어요.');
+  s += '\n■ 다음 주 예정\n' + (nxt.length ? nxt.map(a => `- ${md(a.nextDate)} ${apm(a)} · ${a.org}: ${a.next || a.content}`).join('\n') : '잡힌 일정이 없어요.');
   return s.trim();
 }
 document.getElementById('w-date').addEventListener('change', e => { if (e.target.value) { wState.date = e.target.value; renderWeekly(); renderHeader(); } });
@@ -1913,7 +2022,7 @@ const kState = { month: today().slice(0, 7), pm: '', gpm: '' };
 const ym = (y, m) => `${y}-${pad(m)}`;
 const addMonth = (s, n) => { const [y, m] = s.split('-').map(Number); const d = new Date(y, m - 1 + n, 1); return ym(d.getFullYear(), d.getMonth() + 1); };
 const daysIn = s => { const [y, m] = s.split('-').map(Number); return new Date(y, m, 0).getDate(); };
-const monthActs = (m, pm) => ACTS.filter(a => (a.date || '').slice(0, 7) === m && (!pm || a.pm === pm));
+const monthActs = (m, pm) => ACTS.filter(a => (a.date || '').slice(0, 7) === m && (!pm || apm(a) === pm));
 const kpiVals = (m, pm) => { const xs = monthActs(m, pm); const o = {}; KPIS.forEach(K => o[K.k] = K.f(xs, m, pm)); return o; };
 function goalRow(m, who) { const r = REPORTS.find(x => x.kind === 'kpi' && x.date === m && x.pm === who); if (!r) return null; try { return JSON.parse(r.a || '{}'); } catch (e) { return null; } }
 function kpiGoal(m, pm) { // own month first, then most recent earlier month
@@ -1967,9 +2076,7 @@ function renderKpi() {
   const activeDays = Object.keys(per).length;
   document.getElementById('k-cal-sub').textContent = `활동 ${xs.length}건 · 활동한 날 ${activeDays}일 · 보고 쓴 날 ${repDays.size}일 · 날짜를 누르면 그날 데일리 보고로 가요`;
   // yearly table
-  const allMonths = Array.from({ length: 12 }, (_, i) => ym(y, i + 1));
-  const hasData = m => m === M || m === cm || monthActs(m, pm).length || REPORTS.some(r => (r.kind === 'kpi' ? r.date === m && r.pm === (pm || TEAM) : (r.date || '').slice(0, 7) === m));
-  const firstM = allMonths.find(hasData) || M, months = allMonths.filter(m => m >= firstM);
+  const months = Array.from({ length: 6 }, (_, i) => addMonth(M, i - 3));
   let tb = `<thead><tr><th>KPI</th>${months.map(m => `<th class="c${m === M ? ' cur' : ''}">${mlabel(m)}</th>`).join('')}</tr></thead><tbody>`;
   const allV = months.map(m => kpiVals(m, pm)), allG = months.map(m => kpiGoal(m, pm).g);
   KPIS.forEach((K, ki) => { if (!ki || KPIS[ki - 1].g !== K.g) { const G = KGROUPS.find(x => x[0] === K.g); tb += `<tr class="sec-row"><td colspan="${months.length + 1}">${G[1]} · ${G[2]}</td></tr>`; } tb += `<tr><td>${esc(K.name)}</td>` + months.map((m, i) => { const v = allV[i][K.k], goal = +allG[i][K.k] || 0, future = m > cm;
@@ -1977,7 +2084,7 @@ function renderKpi() {
       const r = goal ? v / goal : null, cls = r == null ? '' : r >= 1 ? 'g' : m === cm ? (kStatus(m, v, goal)[0] === 'ok' ? '' : 'w') : 'b';
       return `<td class="kc ${cls}${m === M ? ' cur' : ''}" data-label="${mlabel(m)}"><b class="en">${v}${goal ? `<span> / ${goal}</span>` : ''}</b>${r != null ? `<span class="en">${Math.round(r * 100)}%</span>` : ''}</td>`; }).join('') + '</tr>'; });
   document.getElementById('k-year').innerHTML = tb + '</tbody>';
-  document.getElementById('k-year-title').textContent = `${y}년 월별 KPI 달성률 · ${pm || TEAM}`;
+  document.getElementById('k-year-title').textContent = `월별 KPI 달성률 · ${pm || TEAM} · ${+months[0].slice(5)}월~${+months[5].slice(5)}월`;
   document.getElementById('k-report').textContent = kpiText(M, pm, vals, g, xs);
   // goal form
   const gpm = kState.gpm, gsel = document.getElementById('k-gpm');
@@ -2041,7 +2148,7 @@ const steps = () => LISTS.stage.filter(x => x !== '보류');
 // everything that happened on a project, newest first
 function prjEvents(p) {
   const ev = docsOf(p.id).map(d => ({ kind: d.type || '기타', date: d.date || (d.updatedAt || '').slice(0, 10), title: d.title || '(제목 없음)', who: d.pm, doc: d }));
-  prjActs(p).forEach(a => ev.push({ kind: '영업 활동', date: a.date, title: `${a.type || '활동'} · ${a.org || ''}`.replace(/ · $/, ''), who: a.pm, act: a }));
+  prjActs(p).forEach(a => ev.push({ kind: '영업 활동', date: a.date, title: `${a.type || '활동'} · ${a.org || ''}`.replace(/ · $/, ''), who: apm(a), act: a }));
   return ev.filter(e => e.date).sort((a, b) => b.date.localeCompare(a.date));
 }
 // derived status for a project
