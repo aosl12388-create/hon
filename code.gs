@@ -1,15 +1,3 @@
-function runRemoveNow(){
-  const ss=SpreadsheetApp.openById(SHEET_ID); const out=[];
-  const isF=s=>/재단|\(재\)/.test(String(s));
-  [['인턴 수요 기업',1],['사회적기업 추가 후보',1]].forEach(([tab,col])=>{
-    const sh=ss.getSheetByName(tab); if(!sh) return;
-    const v=sh.getDataRange().getValues();
-    for(let i=v.length-1;i>=1;i--){ if(isF(v[i][col])){ out.push(tab+': '+v[i][col]); sh.deleteRow(i+1);} }
-  });
-  const cm=ss.getSheetByName('콜드메일 발송 대상'); const cv=cm.getDataRange().getValues(); const cmF=[];
-  for(let i=cv.length-1;i>=1;i--){ if(isF(cv[i][2])){ if(String(cv[i][11]).indexOf('발송 완료')<0){ out.push('콜드메일(미발송 삭제): '+cv[i][2]); cm.deleteRow(i+1);} else cmF.push(cv[i][2]); } }
-  console.log('REMOVED', out.join(' | ')||'none'); console.log('COLD_SENT_FOUNDATIONS', cmF.join(',')||'none');
-}
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
  * 사용법: script.google.com 새 프로젝트에 이 코드를 붙여 넣고 (응답 시트는 SHEET_ID로 연결)
@@ -106,7 +94,7 @@ function ops_(mode, data) {
       const have = new Set(rows.map(r => normName_(r[1])).concat(cv.map(r => normName_(r[2]))));
       let no = Math.max(0, ...rows.map(r => Number(r[0]) || 0)); const added = [], skipped = [];
       (data || []).forEach(d => {
-        const k = normName_(d.name); if (!k || have.has(k)) { skipped.push(d.name); return; }
+        const k = normName_(d.name); if (!k || have.has(k) || /재단|\(재\)/.test(String(d.name))) { skipped.push(d.name); return; }
         have.add(k); no++;
         sh.appendRow([no, clean_(d.name), clean_(d.field), clean_(d.basis), clean_(d.job), clean_(d.count), clean_(d.deadline), clean_(d.url),
           clean_(d.judge), '', clean_(d.contact), '데일리 자동 수집 ' + Utilities.formatDate(new Date(), 'Asia/Seoul', 'MM-dd') + (d.memo ? ' · ' + clean_(d.memo) : ''), '']);
