@@ -1,26 +1,3 @@
-function runUpdateBodyNow(){
-  const sh=SpreadsheetApp.openById(SHEET_ID).getSheetByName('콜드메일 본문');
-  const v=sh.getDataRange().getValues(); const log=[];
-  const ADDR=' | 서울 종로구 돈화문로 88-1 (와룡동, C&H빌딩)';
-  v.forEach((r,i)=>{
-    let s=String(r[1]); const o=s;
-    if(r[0]==='본문 (1차)'){
-      const a=s.indexOf('■ 유디임팩트는'), b=s.indexOf('\n\n궁금하신 점');
-      if(a>0&&b>a){
-        let sec=s.slice(a,b).split('\n').filter(l=>l.indexOf('- 주소:')!==0).join('\n');
-        s=s.slice(0,a).replace(/\n+$/,'')+s.slice(b);
-        const head='PM입니다.\n\n'; const h=s.indexOf(head);
-        if(h>0) s=s.slice(0,h+head.length)+sec+'\n\n'+s.slice(h+head.length);
-      }
-    }
-    s=s.split(ADDR).join('');
-    if(s!==o){ sh.getRange(i+1,2).setValue(s); log.push(r[0]); }
-  });
-  const b=sh.getDataRange().getValues().find(r=>r[0]==='본문 (1차)')[1];
-  console.log('UPDATED',log.join(','),'\n'+b);
-  sendColdMailPreview();
-  console.log('PREVIEW SENT');
-}
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
  * 사용법: script.google.com 새 프로젝트에 이 코드를 붙여 넣고 (응답 시트는 SHEET_ID로 연결)
