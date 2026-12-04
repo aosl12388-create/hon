@@ -1694,7 +1694,7 @@ function renderWrite(pre) {
   if (!wDirty[pre] || f.dataset.for !== kind + date + pm) { f.a.value = r ? r.a : ''; f.b.value = r ? r.b : ''; f.c.value = r ? r.c : ''; f.dataset.for = kind + date + pm; wDirty[pre] = false; }
   f.querySelectorAll('textarea,button').forEach(x => x.disabled = !pm || !CAN_WRITE);
   document.getElementById(pre + '-wstate').textContent = !pm ? '먼저 작성자를 골라 주세요' : r ? '저장됨 · ' + stamp(r.updatedAt) : '아직 저장한 보고가 없어요';
-  const all = REPORTS.filter(x => x.kind === kind && x.date === date).sort((a, b) => LISTS.pm.indexOf(a.pm) - LISTS.pm.indexOf(b.pm));
+  const all = REPORTS.filter(x => x.kind === kind && x.date === date && x.pm !== '#파이프라인').sort((a, b) => LISTS.pm.indexOf(a.pm) - LISTS.pm.indexOf(b.pm));
   const L = W_LABELS[kind];
   document.getElementById(pre + '-wlist').innerHTML = all.map(x => `<div class="wcard" data-pm="${esc(x.pm)}"><h3>${esc(x.pm)}<span>${esc(stamp(x.updatedAt))}<button class="btn ghost" data-ract="edit" style="margin-left:6px">수정</button><button class="btn ghost" data-ract="del">삭제</button></span></h3>${repDel === pre + kind + date + x.pm ? `<div class="confirm">${esc(x.pm)}님의 이 보고를 삭제할까요? 구글 시트에서도 지워지고 되돌릴 수 없어요.<div class="btn-row" style="margin-top:8px"><button class="btn danger" data-ract="del-ok">삭제</button><button class="btn" data-ract="del-no">취소</button></div></div>` : ''}<dl>${[x.a, x.b, x.c].map((v, i) => v ? `<dt>${L[i]}</dt><dd>${esc(v)}</dd>` : '').join('')}</dl></div>`).join('');
 }
@@ -2049,13 +2049,14 @@ function weekGroups(xs, isMP, no, line) {
 }
 // ---------- PIPELINE (셀 전체, 주 1회) ----------
 const PIPE_ROWS = [['m', '영업중(미팅)'], ['p', '논의중(제안)'], ['w', '수주완료'], ['d', '드랍/미진행/장기고객'], ['l', '리드']];
-function getPipe(mon) { const r = REPORTS.find(x => x.kind === 'pipe' && x.date === mon); if (!r) return null; try { return JSON.parse(r.a); } catch (e) { return null; } }
+const PIPE_PM = '#파이프라인';   // 서버가 위클리 보고 행으로 저장 (작성자 칸에 이 이름)
+function getPipe(mon) { const r = findRep('weekly', mon, PIPE_PM); if (!r) return null; try { return JSON.parse(r.a); } catch (e) { return null; } }
 let pDirty = false;
 function renderPipe(mon) {
   const f = document.getElementById('w-pform'), cur = getPipe(mon), last = cur || getPipe(addDays(mon, -7)) || {};
   if (!pDirty || f.dataset.for !== mon) { PIPE_ROWS.forEach(([k]) => { f[k].value = last[k] ?? ''; }); f.ln.value = last.ln || ''; f.dataset.for = mon; pDirty = false; }
   f.querySelectorAll('input,button').forEach(x => x.disabled = !CAN_WRITE);
-  const r = REPORTS.find(x => x.kind === 'pipe' && x.date === mon);
+  const r = findRep('weekly', mon, PIPE_PM);
   document.getElementById('w-pstate').textContent = r ? '저장됨 · ' + stamp(r.updatedAt) : getPipe(addDays(mon, -7)) ? '지난주 숫자를 불러왔어요 · 고친 뒤 저장해 주세요' : '아직 저장한 숫자가 없어요';
 }
 (() => {
@@ -2064,8 +2065,8 @@ function renderPipe(mon) {
   f.addEventListener('submit', async e => {
     e.preventDefault(); const mon = monday(wState.date), v = {};
     PIPE_ROWS.forEach(([k]) => { const n = f[k].value.trim(); if (n !== '') v[k] = Math.max(0, parseInt(n, 10) || 0); }); if (f.ln.value.trim()) v.ln = f.ln.value.trim();
-    const body = { kind: 'pipe', date: mon, pm: '셀', a: JSON.stringify(v), b: '', c: '', updatedAt: new Date().toISOString() };
-    REPORTS = REPORTS.filter(r => !(r.kind === 'pipe' && r.date === mon)); REPORTS.push(body); pDirty = false; renderAll(); toast('파이프라인을 저장하는 중…');
+    const body = { kind: 'weekly', date: mon, pm: PIPE_PM, a: JSON.stringify(v), b: '', c: '', updatedAt: new Date().toISOString() };
+    REPORTS = REPORTS.filter(r => !(r.kind === 'weekly' && r.date === mon && r.pm === PIPE_PM)); REPORTS.push(body); pDirty = false; renderAll(); toast('파이프라인을 저장하는 중…');
     try { await api('POST', { action: 'saveReport', report: body }); toast('파이프라인을 저장했어요'); } catch (x) { handleWriteError(x); load(true); }
   });
 })();
@@ -2079,7 +2080,7 @@ function weeklyText(mon, pm) {
     if (k === 'l' && p.ln) note.push(p.ln);
     s += `• ${label} : ${n}건${note.length ? ` (${note.join(', ')})` : ''}\n`;
   });
-  const order = [...LISTS.pm, ...new Set(REPORTS.filter(r => r.kind === 'weekly' && r.date === mon).map(r => r.pm).filter(x => !LISTS.pm.includes(x)))];
+  const order = [...LISTS.pm, ...new Set(REPORTS.filter(r => r.kind === 'weekly' && r.date === mon).map(r => r.pm).filter(x => x !== PIPE_PM && !LISTS.pm.includes(x)))];
   const wr = order.map(x => findRep('weekly', mon, x)).filter(r => r && (!pm || r.pm === pm));
   const part = (k, empty) => { const xs = wr.map(r => (r[k] || '').trim()).filter(Boolean); return xs.length ? xs.join('\n\n') : empty; };
   s += `\n\n2. 금주 액션 결과 (${weekLabel(mon)})\n${part('a', '-')}\n`;
