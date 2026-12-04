@@ -984,13 +984,13 @@ svg.chart text { font-family: "UDI Offline Latin", "UDI Offline Korean", sans-se
 .form { display: grid; gap: var(--s-3); }
 .form { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s-4); }
 .form .two { display: contents; }
-.form .span2 { grid-column: span 2; } .form .span4 { grid-column: 1 / -1; } .form .row2 { grid-row: span 2; }
+.form .span2 { grid-column: span 2; } .form .span3 { grid-column: span 3; } .form .span4 { grid-column: 1 / -1; } .form .row2 { grid-row: span 2; }
 .form textarea.ctl { min-height: 40px; height: 40px; }
-@media (max-width: 1024px) { .form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1024px) { .form { grid-template-columns: repeat(2, minmax(0, 1fr)); } .form .span3 { grid-column: 1 / -1; } }
 .form .ctl { width: 100%; }
 .req { color: var(--accent); }
 .edit-flag { display: none; }
-.form.editing .edit-flag { display: inline-flex; }
+.form.editing .edit-flag { display: inline-flex; align-items: center; justify-content: center; }
 .chip-type { display: inline-block; padding: 3px 8px; border-radius: var(--r-full); background: var(--accent-10); color: var(--ink); font-size: 11px; font-weight: 600; }
 .chip-stage { display: inline-block; padding: 3px 8px; border-radius: var(--r-full); background: var(--gray-1); color: var(--soft-ink); font-size: 11px; font-weight: 600; }
 .report { white-space: pre-wrap; font: 400 13px/1.7 "UDI Offline Korean", sans-serif; background: var(--ivory-50); border-radius: var(--r-md); padding: var(--s-4); max-height: 420px; overflow: auto; margin: 0; }
@@ -1015,7 +1015,7 @@ select.off { background: var(--red-10); }
 .list-card .add { display: flex; gap: 6px; } .list-card .add .ctl { flex: 1; min-width: 0; }
 .li-edit { flex: 1; }
 @media (max-width: 1180px) { .lists { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 768px) { .lists { grid-template-columns: 1fr; } .form { grid-template-columns: 1fr; } .form .span2, .form .row2 { grid-column: auto; grid-row: auto; } .chart-row { grid-template-columns: 6em minmax(0,1fr) 3em; } }
+@media (max-width: 768px) { .lists { grid-template-columns: 1fr; } .form { grid-template-columns: 1fr; } .form .span2, .form .span3, .form .row2 { grid-column: auto; grid-row: auto; } .chart-row { grid-template-columns: 6em minmax(0,1fr) 3em; } }
 </style>
 </head>
 <body>
@@ -1080,9 +1080,9 @@ select.off { background: var(--red-10); }
               <label><span>활동 유형 <span class="req">*</span></span><select class="ctl" name="type" required></select></label>
               <label>영업 단계<select class="ctl" name="stage"></select></label>
             </div>
-            <label class="span2"><span>기관·고객사 <span class="req">*</span></span><input class="ctl" name="org" list="org-list" required placeholder="예: 한양대학교 창업지원단"></label>
-            <datalist id="org-list"></datalist>
             <label>관련 분야<select class="ctl" name="cat"></select></label>
+            <label class="span3"><span>기관·고객사 <span class="req">*</span></span><input class="ctl" name="org" list="org-list" required placeholder="예: 한양대학교 창업지원단"></label>
+            <datalist id="org-list"></datalist>
             <label>다음 일정<input type="date" class="ctl" name="nextDate"></label>
             <label class="span2"><span>활동 내용 <span class="req">*</span></span><textarea class="ctl" name="content" required placeholder="누구와 무엇을 논의했는지"></textarea></label>
             <label class="span2">결과·다음 액션<input class="ctl" name="next" placeholder="예: 12월 첫째 주 제안서 송부"></label>
