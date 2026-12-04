@@ -1183,6 +1183,45 @@ details.fold > .db-card { border: 0; box-shadow: none; padding-top: 0; }
 .kb-cnt { color: #D2532E; }
 @media (max-width: 1100px) { #k-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { #k-cards { grid-template-columns: 1fr; } .db-main { padding: 20px 16px 48px; } }
+
+/* ===== v4: 톤 통일 (청록 하나 + 연한 배경, 진한 그라데이션 없음) ===== */
+:root { --accent: #1A93A6; --accent-10: #EAF5F7; --accent-20: #D3EBEF; --accent-50: #8CCAD4; --accent-60: #6DBBC7; --accent-ext-1: #8CCAD4; --accent-ext-2: #1A93A6;
+  --u-acc: #1A93A6; --u-acc-bg: #EAF5F7; --u-warm: #E98A5E; --u-warm-bg: #FDF1EA; --u-ink: #1F2429; --u-soft: #5E6670; --u-mute: #9AA1A9; --u-line: #ECEAE5; }
+.db-topbar .kicker { color: var(--u-acc); }
+.db-menu > a.is-current { background: var(--u-acc-bg); color: #13707F; }
+.btn.primary { background: var(--u-acc); color: #fff; }
+.btn.primary:hover { background: #157F90; filter: none; }
+/* daily hero */
+.hstreak { background: var(--u-warm-bg); color: var(--u-ink); box-shadow: none; border: 1px solid #F7E0D3; }
+.hstreak b { color: #B85A31; }
+.hstreak > span { color: var(--u-soft); }
+.sdots .sd { color: var(--u-soft); }
+.sdots .sd.on i { background: var(--u-warm); box-shadow: none; }
+.sdots .sd:not(.on) i { background: #fff; border: 2px dashed #F0C2A9; }
+.hst, .hst:nth-child(2), .hst:nth-child(3), .hst:nth-child(4) { background: #fff; border: 1px solid var(--u-line); }
+.hst b, .hst:nth-child(2) b, .hst:nth-child(3) b, .hst:nth-child(4) b { color: var(--u-ink); }
+.dbest { background: var(--u-warm-bg); color: #A0502C; }
+/* calendar */
+.dcal button.sel { background: var(--u-acc) !important; box-shadow: none; }
+.dcal button.today:not(.sel) .n > span:first-child { background: var(--u-acc-bg); color: #13707F; }
+.chip-type { background: var(--u-acc-bg); color: #13707F; }
+/* project */
+.arc-side .pcard.on { background: var(--u-acc-bg); box-shadow: inset 3px 0 0 var(--u-acc); }
+.bigstep span.on { background: var(--accent-20); color: #13707F; }
+.bigstep span.cur { background: var(--u-acc); color: #fff; }
+.cheer { background: var(--u-warm-bg); color: #A0502C; }
+.mailbar { background: var(--u-acc-bg); border-color: transparent; }
+/* kpi */
+.khero { background: var(--u-acc-bg); color: var(--u-ink); box-shadow: none; border: 1px solid var(--accent-20); }
+.khero h2 { color: var(--u-ink); }
+.khero p { color: var(--u-soft); }
+.khero .btn { background: var(--u-acc); color: #fff; }
+.ring { background: radial-gradient(closest-side, var(--u-acc-bg) 78%, transparent 80%), conic-gradient(var(--u-acc) calc(var(--p) * 1%), var(--accent-20) 0); }
+.ring b { color: #13707F; }
+.kbar i { background: var(--u-acc); }
+.kbg.on .ic { background: var(--u-warm-bg); }
+.kb-cnt { color: #13707F; }
+.kb.cur .kf { background: var(--u-acc); } .kb .kf { background: var(--accent-20); }
 </style>
 </head>
 <body>
