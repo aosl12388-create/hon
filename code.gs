@@ -1,6 +1,24 @@
-function runReadNow(){
-  const m=SpreadsheetApp.openById(SHEET_ID).getSheetByName('콜드메일 본문').getDataRange().getValues();
-  m.forEach((r,i)=>console.log('ROW'+(i+1)+' ['+r[0]+']\n'+r[1]));
+function runUpdateBodyNow(){
+  const sh=SpreadsheetApp.openById(SHEET_ID).getSheetByName('콜드메일 본문');
+  const v=sh.getDataRange().getValues(); const log=[];
+  const ADDR='서울 종로구 돈화문로 88-1 (와룡동, C&H빌딩)';
+  v.forEach((r,i)=>{
+    let s=String(r[1]); const o=s;
+    if(r[0]==='본문 (1차)'){
+      s=s.replace("■ 유디임팩트는\n- 미래내일일경험 4년 연속 운영기관, 정부지원사업 전문 운영기관\n- B Corp 인증, 2026 사회적기업의 날 고용노동부 장관 표창",
+"■ 유디임팩트는\n- 2015년 창업교육 브랜드 '언더독스'로 시작해 지금까지 약 2만 명의 창업가를 길러 온 임팩트 교육·ESG 솔루션 기업입니다.\n- 청년 일경험·창업교육·지역 활성화 등 정부·기업 프로그램을 운영하고 있습니다.\n- 고용노동부 미래내일일경험 4년 연속 운영기관\n- B Corp 인증, 2026 사회적기업의 날 고용노동부 장관 표창\n- 홈페이지: https://udimpact.ai\n- 주소: "+ADDR);
+      s=s.replace("홍성훈 드림\n유디임팩트 PM | hanauniv@udimpact.ai",
+"홍성훈 드림\n유디임팩트 PM | hanauniv@udimpact.ai\n유디임팩트 주식회사 | "+ADDR+" | https://udimpact.ai");
+    }
+    if(r[0]==='본문 (리마인드)'){
+      s=s.replace("홍성훈 드림 | 유디임팩트 PM | hanauniv@udimpact.ai",
+"홍성훈 드림 | 유디임팩트 PM | hanauniv@udimpact.ai\n유디임팩트 주식회사 | "+ADDR+" | https://udimpact.ai");
+    }
+    if(s!==o){ sh.getRange(i+1,2).setValue(s); log.push(r[0]); }
+  });
+  console.log('UPDATED',log.join(','));
+  sendColdMailPreview();
+  console.log('PREVIEW SENT');
 }
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
