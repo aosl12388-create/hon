@@ -1,11 +1,36 @@
 function runNow(){
-  runInternContactsNow();
-  scheduleColdMails('2026-12-04T16:00:00+09:00');
+  try{ runInternContactsNow(); }catch(e){ console.log('intern err',e); }
+  sendColdMails();
   const sh=SpreadsheetApp.openById(SHEET_ID).getSheetByName('콜드메일 발송 대상');
-  const v=sh.getRange(2,1,sh.getLastRow()-1,17).getValues();
-  const ready=v.filter(r=>/@/.test(r[9])&&String(r[11]).trim()=='미발송'&&r[16]);
-  console.log('READY',ready.length,ready.map(r=>r[2]).join(','));
+  const v=sh.getRange(2,1,sh.getLastRow()-1,13).getValues();
+  console.log('SENT', v.filter(r=>String(r[11]).indexOf('발송 완료')>=0).length);
+  try{ buildDailyStats(); }catch(e){ console.log('stats err',e); }
+  ScriptApp.getProjectTriggers().filter(g=>g.getHandlerFunction()==='buildDailyStats').forEach(g=>ScriptApp.deleteTrigger(g));
+  ScriptApp.newTrigger('buildDailyStats').timeBased().everyDays(1).atHour(8).inTimezone('Asia/Seoul').create();
   console.log('TRIGGERS',ScriptApp.getProjectTriggers().map(t=>t.getHandlerFunction()).join(','));
+}
+function buildDailyStats(){
+  const ss=SpreadsheetApp.openById(SHEET_ID), tz='Asia/Seoul';
+  const firstDate=r=>r.find(c=>c instanceof Date);
+  const day=d=>Utilities.formatDate(d,tz,'yyyy-MM-dd');
+  const agg={};
+  const vs=ss.getSheetByName('방문 기록'); let vh=[];
+  if(vs&&vs.getLastRow()>1){
+    const a=vs.getDataRange().getValues(); vh=a[0];
+    let ci=vh.findIndex(h=>/코드|기업|회사/.test(String(h)));
+    a.slice(1).forEach(r=>{const d=firstDate(r); if(!d)return; const k=day(d); agg[k]=agg[k]||{v:0,c:new Set(),n:0}; agg[k].v++; if(ci>=0&&r[ci])agg[k].c.add(String(r[ci]));});
+  }
+  const rs=ss.getSheetByName('수요조사 응답');
+  if(rs&&rs.getLastRow()>1){
+    rs.getDataRange().getValues().slice(1).forEach(r=>{const d=firstDate(r); if(!d)return; const k=day(d); agg[k]=agg[k]||{v:0,c:new Set(),n:0}; agg[k].n++;});
+  }
+  const keys=Object.keys(agg).sort(); let cum=0;
+  const out=[['날짜','방문 수','방문 기업 수','신규 응답','누적 응답']].concat(keys.map(k=>{cum+=agg[k].n; return [k,agg[k].v,agg[k].c.size,agg[k].n,cum];}));
+  let t=ss.getSheetByName('일자별 현황')||ss.insertSheet('일자별 현황');
+  t.clear(); t.getRange(1,1,out.length,5).setValues(out);
+  t.getRange(1,1,1,5).setFontWeight('bold').setBackground('#eef2f7'); t.setFrozenRows(1); t.autoResizeColumns(1,5);
+  t.getRange(1,7).setValue('매일 오전 8시 자동 갱신 · 마지막 갱신 '+Utilities.formatDate(new Date(),tz,'MM-dd HH:mm'));
+  console.log('STATS',JSON.stringify(out.slice(-5)),'visitHead',JSON.stringify(vh));
 }
 function runInternContactsNow(){
   const C=[["글로랑", "info@glorang.com", "홈페이지 대표메일 / 02-6929-4070"], ["큐엠아이티", "office@qmit.kr", "대표메일 / 02-853-1201"], ["인터엑스", "ai@interxlab.com", "홈페이지 대표메일 / 02-511-9628"], ["로민", "contact@lomin.ai", "홈페이지 대표메일 / 02-6289-0501"], ["바잉스퀘어", "info@buying-square.com", "홈페이지 대표메일 / 02-566-0986"], ["카탈로닉스", "catalonix@catalonix.com", "대표메일"], ["곰앤컴퍼니", "", "대표전화 02-2193-5700 / gomcorp.com (대표메일 미공개)"], ["이랜서", "elancerhg@elancer.co.kr", "대표메일 / 02-545-0042"], ["상상력집단", "edu@imaginationgroup.co.kr", "홈페이지 대표메일 / 070-4366-0380"], ["테이슨", "office@tason.co.kr", "홈페이지 대표메일 / 02-6951-0701"], ["부동산플래닛", "", "홈페이지 bdsplanet.com 문의 (대표메일 미확인)"], ["하이스트레인저", "", "홈페이지 hi-str.com 문의 (대표메일 미확인)"], ["타날리시스", "cs@tanalysis.co.kr", "홈페이지 대표메일 / 02-568-7222"], ["넥스브이", "cs@nexv.co.kr", "홈페이지 대표메일 / 02-886-7000"], ["콘스탄트", "", "대표메일 미확인 (확인 필요)"], ["차봇", "customer.chabotmotors@chabot.co.kr", "차봇 고객센터 메일 / 070-8018-8841"], ["=주식회사 상화", "", "대표메일 미확인 (확인 필요)"], ["테이아", "teia_sales@teia.co.kr", "홈페이지 영업 대표메일 / 02-768-1441"], ["=주식회사 지엔", "", "gne.ai 홈페이지 문의 (대표메일 미확인)"], ["피아스페이스", "contact@pia.space", "홈페이지 대표메일 / 070-4208-4119"], ["하우그로우", "cx@howgrow.kr", "홈페이지 대표메일 / 02-6952-1291"], ["리마커블소프트", "", "홈페이지 remarkablesoft.com 문의 (대표메일 미확인)"], ["더슬립팩토리", "cs@thesleepf.com", "홈페이지 CS메일"], ["빅테크플러스", "bigtech@bigtech.co.kr", "홈페이지 대표메일"], ["오지큐", "ogq@ogqcorp.com", "홈페이지 대표메일 / 070-7430-6158"], ["코넥티브", "ops@connecteve.com", "홈페이지 운영 대표메일"], ["엘핀", "", "대표메일 미확인 (확인 필요)"], ["투케이텍", "contact@2ktech.co.kr", "홈페이지 대표메일"], ["=주식회사 리스트", "", "홈페이지 li-st.com 문의 (대표메일 미확인)"], ["아이오크롭스", "info@iocrops.com", "홈페이지 대표메일 / 070-4466-9904"], ["이앤에프어드바이저", "", "대표전화 02-332-3728 (대표메일 미공개)"], ["케이티피", "", "대표메일 미확인 (확인 필요)"], ["어썸엔터테인먼트", "awesomeofficial@awesomeent.kr", "홈페이지 대표메일 / 02-553-2006"], ["이든앤앨리스", "tax@ethan-alice.com", "대표메일(세무용) / 02-525-5711 — 홈페이지 ethan-alice.com 문의 권장"], ["히든몬스터", "biz@hmon.co.kr", "홈페이지 비즈니스 메일 / 02-2106-5660"], ["오디오가이", "contact@audioguyrecords.com", "홈페이지 대표메일 / 02-734-3348"], ["중앙아이씨에스", "", "대표전화 02-6937-0039 / caics.co.kr (대표메일 미공개)"], ["더나은인재들", "betterpeople@thehrd.kr", "홈페이지 대표메일"], ["엣나우", "", "대표전화 02-547-8718 (대표메일 미확인)"], ["와이오엘오", "info@iloveyolo.com", "홈페이지 대표메일 / 070-8676-8799"], ["트리플하이엠", "hm_qna@hmcorp.co.kr", "홈페이지 문의메일 / 02-2039-3800"], ["패스트뷰", "team@fastviewkorea.com", "대표메일"], ["올림플래닛", "hello@olimplanet.com", "홈페이지 대표메일 / 02-511-5110"], ["스토리타코", "biz@storytaco.com", "홈페이지 비즈니스 메일 / 02-6671-8352"], ["팬딩", "support@fanding.kr", "홈페이지 대표메일 / 02-6956-7942"], ["엠비제트컴퍼니", "mbzcompany@imbz.co.kr", "대표메일"], ["로지브라더스", "", "대표전화 070-4204-7466 (대표메일 미공개)"], ["S&A", "starandalive@naver.com", "홈페이지 공식 메일 / 02-6925-6360"]];
