@@ -740,7 +740,11 @@ a.lnk:hover { background: var(--accent-10); }
 a.fchip { text-decoration: none; padding-right: 10px; } a.fchip:hover { border-color: var(--accent); }
 .mdir { display: inline-block; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 7px; }
 .mdir.d1 { background: #1F687C; color: #fff; } .mdir.d2 { background: #3D6FB8; color: #fff; } .mdir.d3 { background: #FFF1D6; color: #8A5A00; }
-.mailbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 12px; border-radius: var(--r-md); background: var(--ivory-50); font-size: 12px; color: var(--soft-ink); }
+.mailbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-top: 14px; padding: 14px 16px; border-radius: var(--r-md); background: #EEF3FB; border: 1px solid #C9D8F0; font-size: 13px; color: var(--ink); }
+.mailbar .mt { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.mailbar .mi { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 17px; }
+.mailbar .ms { display: block; color: var(--soft-ink); font-size: 12px; margin-top: 2px; }
+.mailbar .btn { font-size: 13px; padding: 9px 16px; }
 .mailbar b { color: var(--ink); }
 body.no-upload .fdrop, body.no-mail .mailbar, body.no-mail .mailfield { display: none !important; }
 .help-fold summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--soft-ink); }
@@ -2431,7 +2435,7 @@ function renderArcDetail() {
       ${AR.confirm === 'p:' + p.id ? `<div class="confirm">'${esc(p.name)}' 프로젝트와 안에 든 자료 ${I.docs}건을 모두 삭제할까요? 영업 활동 기록은 지워지지 않아요. 되돌릴 수 없어요. <span class="btn-row" style="display:inline-flex;margin-left:8px"><button class="btn danger" data-pact="del-ok">삭제</button><button class="btn" data-pact="del-no">취소</button></span></div>` : ''}
       ${stepBar(I.stage, false)}
       <div class="facts">${facts.map(([k, v, s2]) => `<div><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span><span class="s" title="${esc(s2)}">${esc(s2)}</span></div>`).join('')}</div>
-      <div class="mailbar">${(p.mailDomains || '').trim() ? `<span>메일 자동 저장 · <b>${esc(p.mailDomains)}</b> · ${p.mailSyncAt ? '마지막 확인 ' + esc(stamp(p.mailSyncAt)) : '아직 확인 전'} · 발신 ${dcnt('발신')} · 회신 ${dcnt('회신')} · 수신 ${dcnt('수신')}</span><button class="btn ghost sm" data-mailsync="1">지금 메일 가져오기</button>` : `<span>'프로젝트 수정'에서 <b>클라이언트 메일 주소·도메인</b>을 넣으면, 주고받은 메일이 발신·회신·수신으로 나뉘어 자동 저장돼요</span>`}</div>
+      <div class="mailbar">${(p.mailDomains || '').trim() ? `<div class="mt"><span class="mi">✉️</span><div><b>메일 자동 저장 중 · ${esc(p.mailDomains)}</b><span class="ms">${p.mailSyncAt ? '마지막 확인 ' + esc(stamp(p.mailSyncAt)) : '아직 확인 전'} · 발신 ${dcnt('발신')} · 회신 ${dcnt('회신')} · 수신 ${dcnt('수신')} · 1시간마다 자동</span></div></div><button class="btn primary" data-mailsync="1">✉️ 지금 메일 가져오기</button>` : `<div class="mt"><span class="mi">✉️</span><div><b>클라이언트 메일 자동 저장</b><span class="ms">메일 주소나 도메인을 넣으면 주고받은 메일이 발신·회신·수신으로 나뉘어 쌓여요</span></div></div><button class="btn primary" data-pact="edit">메일 도메인 넣기</button>`}</div>
       ${p.memo ? `<div class="arc-memo">${esc(p.memo)}</div>` : ''}${kws(p).length ? '' : `<p class="card-sub" style="margin-top:10px">'프로젝트 수정'에서 관련 기관 키워드를 적으면 데일리 보고의 영업 활동이 이 타임라인에 자동으로 들어와요.</p>`}</article>
     <article class="db-card"><header class="card-head"><div><h2 class="card-title">프로젝트 타임라인</h2><p class="card-sub">예정 일정, 자료(미팅록·메일·제안서 등), 영업 활동을 날짜순으로 이어 봐요</p></div></header>
       <div class="arc-chips">${chips}</div>
