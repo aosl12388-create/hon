@@ -1,65 +1,15 @@
-function runContactsNow(){
-  const C=[
-['웹와치','webwatch@webwatch.or.kr','홈페이지 대표메일 / 02-2678-0078'],
-['의식주의','','대표전화 070-8015-2705 (대표메일 미공개)'],
-['노란들판','norandp@daum.net','홈페이지 대표메일'],
-['닷','dot@dotincorp.com','홈페이지 대표메일 / 02-864-1113'],
-['아로마티카','cs1@aromatica.co.kr','홈페이지 CS메일'],
-['테스트웍스','cs@aiworkx.ai','현 AIWORKX 대표메일 / 02-423-5178'],
-['소소한소통','soso@sosocomm.com','홈페이지 대표메일 / 02-2676-3974'],
-['웰로','cs@wello.info','홈페이지 대표메일'],
-['오후두시랩','hello@2pmlab.co','홈페이지 대표메일'],
-['기후솔루션','solutions@forourclimate.org','홈페이지 대표메일 / 02-6239-0138'],
-['도우누리','gjcare@daum.net','홈페이지 대표메일 / 02-497-8373'],
-['째깍악어','admin@ttcroc.com','홈페이지 대표메일'],
-['퓨처스콜레','support@liveklass.com','라이브클래스 고객지원 메일(대표메일 미공개)'],
-['식스티헤르츠','hello@60hz.io','홈페이지 대표메일'],
-['이큐포올','contact@eq4all.co.kr','홈페이지 대표메일 / 02-6207-7898'],
-['리하베스트','info@reharvest.net','홈페이지 대표메일'],
-['토도웍스','todo@todo-works.com','홈페이지 대표메일 / 080-420-7272'],
-['트래블러스맵','contact@travelersmap.co.kr','홈페이지 대표메일 / 02-2068-2799'],
-['터치포굿','t4g@touch4good.com','홈페이지 대표메일'],
-['놀이나무','plan@norinamoo.com','홈페이지 대표메일'],
-['공감만세','gonggam@fairtravelkorea.com','홈페이지 대표메일'],
-['맘스커리어','pr@momscareer.co.kr','홈페이지 대표메일 / 02-3667-0903'],
-['아워스토리','','홈페이지 ourstory.or.kr 문의 (대표메일 미확인)'],
-['에이티소프트','info@atsoft.kr','홈페이지 대표메일'],
-['282북스','contact@282story.com','홈페이지 대표메일'],
-['더그린제너레이션','thegreenlab@thegreengeneration.net','홈페이지 대표메일'],
-['더사랑','thesarang33@naver.com','공식 메일 / 02-973-1051'],
-['넥스톤','nextone@nextone.co.kr','홈페이지 대표메일 / 02-6951-3631'],
-['컴트리','comtree@comtree.co.kr','홈페이지 대표메일'],
-['번역협동조합','','대표전화 02-388-0003 / transcoop.net (대표메일 미공개)'],
-['필덤','ifeeldom@naver.com','공식 메일 / 02-432-9633'],
-['다숲','dasoopin@naver.com','공식 메일 / 02-877-0110'],
-['희망하우징','heemang3636@naver.com','공식 메일 / 02-2069-3636'],
-['두루행복한세상','dhp1644@naver.com','공식 메일 / 070-8270-5278'],
-['바탕색이엔지','','대표전화 02-6052-9932 / batangsak.com (대표메일 미공개)'],
-['유라이프','u-life@naver.com','공식 메일 / 02-2088-1673'],
-['한누리','','대표전화 02-6084-5130 / okhannuri.com (대표메일 미공개)'],
-['수상한협동조합','suscoop@suscoop.com','홈페이지 대표메일'],
-['홍익덕원','hidw@hongikduckwon.com','홈페이지 대표메일 / 02-6096-6393'],
-['=사회적협동조합 행복한돌봄','carecoop@hanmail.net','홈페이지 공식 메일 / 02-994-8283'],
-['우리사이','woorisai01@hanmail.net','홈페이지 공식 메일 / 02-883-0142'],
-['성동행복한돌봄','','대표전화 02-2291-2323 / sdcarecoop.com (대표메일 미공개)'],
-['나무와열매','','홈페이지 나무와열매.kr 문의 (대표메일 미공개)'],
-['살림의료복지','','홈페이지 salimhealthcoop.or.kr 문의 (대표메일 미공개)']
-  ];
-  const ss=SpreadsheetApp.openById(SHEET_ID), sh=ss.getSheetByName('콜드메일 발송 대상');
-  const v=sh.getRange(2,1,sh.getLastRow()-1,14).getValues(); let n=0,e=0,miss=[];
+function runInternContactsNow(){
+  const C=[["글로랑", "info@glorang.com", "홈페이지 대표메일 / 02-6929-4070"], ["큐엠아이티", "office@qmit.kr", "대표메일 / 02-853-1201"], ["인터엑스", "ai@interxlab.com", "홈페이지 대표메일 / 02-511-9628"], ["로민", "contact@lomin.ai", "홈페이지 대표메일 / 02-6289-0501"], ["바잉스퀘어", "info@buying-square.com", "홈페이지 대표메일 / 02-566-0986"], ["카탈로닉스", "catalonix@catalonix.com", "대표메일"], ["곰앤컴퍼니", "", "대표전화 02-2193-5700 / gomcorp.com (대표메일 미공개)"], ["이랜서", "elancerhg@elancer.co.kr", "대표메일 / 02-545-0042"], ["상상력집단", "edu@imaginationgroup.co.kr", "홈페이지 대표메일 / 070-4366-0380"], ["테이슨", "office@tason.co.kr", "홈페이지 대표메일 / 02-6951-0701"], ["부동산플래닛", "", "홈페이지 bdsplanet.com 문의 (대표메일 미확인)"], ["하이스트레인저", "", "홈페이지 hi-str.com 문의 (대표메일 미확인)"], ["타날리시스", "cs@tanalysis.co.kr", "홈페이지 대표메일 / 02-568-7222"], ["넥스브이", "cs@nexv.co.kr", "홈페이지 대표메일 / 02-886-7000"], ["콘스탄트", "", "대표메일 미확인 (확인 필요)"], ["차봇", "customer.chabotmotors@chabot.co.kr", "차봇 고객센터 메일 / 070-8018-8841"], ["=주식회사 상화", "", "대표메일 미확인 (확인 필요)"], ["테이아", "teia_sales@teia.co.kr", "홈페이지 영업 대표메일 / 02-768-1441"], ["=주식회사 지엔", "", "gne.ai 홈페이지 문의 (대표메일 미확인)"], ["피아스페이스", "contact@pia.space", "홈페이지 대표메일 / 070-4208-4119"], ["하우그로우", "cx@howgrow.kr", "홈페이지 대표메일 / 02-6952-1291"], ["리마커블소프트", "", "홈페이지 remarkablesoft.com 문의 (대표메일 미확인)"], ["더슬립팩토리", "cs@thesleepf.com", "홈페이지 CS메일"], ["빅테크플러스", "bigtech@bigtech.co.kr", "홈페이지 대표메일"], ["오지큐", "ogq@ogqcorp.com", "홈페이지 대표메일 / 070-7430-6158"], ["코넥티브", "ops@connecteve.com", "홈페이지 운영 대표메일"], ["엘핀", "", "대표메일 미확인 (확인 필요)"], ["투케이텍", "contact@2ktech.co.kr", "홈페이지 대표메일"], ["=주식회사 리스트", "", "홈페이지 li-st.com 문의 (대표메일 미확인)"], ["아이오크롭스", "info@iocrops.com", "홈페이지 대표메일 / 070-4466-9904"], ["이앤에프어드바이저", "", "대표전화 02-332-3728 (대표메일 미공개)"], ["케이티피", "", "대표메일 미확인 (확인 필요)"], ["어썸엔터테인먼트", "awesomeofficial@awesomeent.kr", "홈페이지 대표메일 / 02-553-2006"], ["이든앤앨리스", "tax@ethan-alice.com", "대표메일(세무용) / 02-525-5711 — 홈페이지 ethan-alice.com 문의 권장"], ["히든몬스터", "biz@hmon.co.kr", "홈페이지 비즈니스 메일 / 02-2106-5660"], ["오디오가이", "contact@audioguyrecords.com", "홈페이지 대표메일 / 02-734-3348"], ["중앙아이씨에스", "", "대표전화 02-6937-0039 / caics.co.kr (대표메일 미공개)"], ["더나은인재들", "betterpeople@thehrd.kr", "홈페이지 대표메일"], ["엣나우", "", "대표전화 02-547-8718 (대표메일 미확인)"], ["와이오엘오", "info@iloveyolo.com", "홈페이지 대표메일 / 070-8676-8799"], ["트리플하이엠", "hm_qna@hmcorp.co.kr", "홈페이지 문의메일 / 02-2039-3800"], ["패스트뷰", "team@fastviewkorea.com", "대표메일"], ["올림플래닛", "hello@olimplanet.com", "홈페이지 대표메일 / 02-511-5110"], ["스토리타코", "biz@storytaco.com", "홈페이지 비즈니스 메일 / 02-6671-8352"], ["팬딩", "support@fanding.kr", "홈페이지 대표메일 / 02-6956-7942"], ["엠비제트컴퍼니", "mbzcompany@imbz.co.kr", "대표메일"], ["로지브라더스", "", "대표전화 070-4204-7466 (대표메일 미공개)"], ["S&A", "starandalive@naver.com", "홈페이지 공식 메일 / 02-6925-6360"]];
+  const ss=SpreadsheetApp.openById(SHEET_ID), sh=ss.getSheetByName('인턴 수요 기업');
+  const v=sh.getRange(2,1,sh.getLastRow()-1,12).getValues(); let n=0,e=0,miss=[];
   C.forEach(([k,mail,route])=>{
-    const exact=k[0]=='='; const key=exact?k.slice(1):k;
-    const i=v.findIndex(r=>exact?String(r[2]).trim()==key:String(r[2]).indexOf(key)>=0);
+    const ex=k[0]=='='; const key=ex?k.slice(1):k;
+    const i=v.findIndex(r=>ex?String(r[1]).trim()==key:String(r[1]).indexOf(key)>=0);
     if(i<0){miss.push(key);return;}
-    const row=i+2, curJ=String(v[i][9]).trim(), curK=String(v[i][10]).trim();
-    if(mail&&!/@/.test(curJ)){sh.getRange(row,10).setValue(mail);e++;}
-    sh.getRange(row,11).setValue(curK&&curK.indexOf(route)<0?route+' | '+curK:route); n++;
+    const cur=String(v[i][10]).trim(); const val=(mail?mail+' — ':'')+route;
+    sh.getRange(i+2,11).setValue(cur&&cur.indexOf(mail||route)<0?val+' | 기존: '+cur:val); n++; if(mail)e++;
   });
-  const all=sh.getRange(2,10,sh.getLastRow()-1,1).getValues().filter(r=>/@/.test(r[0])).length;
-  console.log('updated',n,'emails',e,'total emails',all,'miss',miss.join(','));
-  const t=ss.getSheetByName('인턴 수요 기업'); const tv=t.getDataRange().getValues();
-  console.log('INTERN rows',tv.length,'HEAD',JSON.stringify(tv[0]));
-  console.log('NAMES',JSON.stringify(tv.slice(1).map(r=>r.slice(0,4).join('/'))));
+  console.log('updated',n,'emails',e,'miss',miss.join(','));
 }
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
