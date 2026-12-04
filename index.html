@@ -2413,12 +2413,12 @@ function renderArcDetail() {
   if (ups.length && !AR.type) tl += `<div class="tl-m up">앞으로 예정 · ${ups.length}건</div>` + ups.map(u => `<div class="tl-i"><span class="td en">${esc(md(u.date))}</span><span class="rail"><i class="ev nx"></i></span><div class="tb"><div class="th"><span class="dd ${daysBetween(t, u.date) <= 3 ? 'soon' : ''}">${dday(u.date)}</span><span class="tt">${esc(u.what)}</span>${u.who ? `<span class="who">${esc(u.who)}</span>` : ''}</div></div></div>`).join('');
   let lastMo = '';
   shown.forEach(e => { const mo = e.date.slice(0, 7); if (mo !== lastMo) { tl += `<div class="tl-m">${+mo.slice(0, 4)}년 ${+mo.slice(5)}월</div>`; lastMo = mo; }
-    if (e.doc) { const d = e.doc, u = safeUrl(d.link), long = (d.body || '').split('\n').length > 4 || (d.body || '').length > 260, open = AR.open.has(d.id) || (q && qhit(d.body, q));
+    if (e.doc) { const d = e.doc, u = safeUrl(d.link), isMail = d.type === '메일', long = isMail || (d.body || '').split('\n').length > 4 || (d.body || '').length > 260, open = AR.open.has(d.id) || (q && qhit(d.body, q)), snd = isMail ? mailFrom(d.body) : '';
       tl += `<div class="tl-i" data-did="${esc(d.id)}"><span class="td en">${esc(md(e.date))}</span><span class="rail"><i class="ev ${evCls(e.kind)}"></i></span><div class="tb">
-        <div class="th"><span class="dt ${dtCls(d.type)}">${esc(d.type || '기타')}</span>${dirOf(d) ? `<span class="mdir ${MDIR[dirOf(d)]}">${dirOf(d)}</span>` : ''}<span class="tt">${hl(e.title, q)}</span>${d.pm ? `<span class="who">${esc(d.pm)}</span>` : ''}</div>
-        ${d.body ? `<div class="ib${long ? ' long' : ''}${open ? ' open' : ''}">${hl(d.body, q)}</div>` : ''}
-        ${filesOf(d).length ? `<div class="flist">${fileChips(d)}</div>` : ''}
-        <div class="ia">${u ? `<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${linkLabel(u)} ↗</a>` : ''}${long ? `<button class="btn ghost" data-dact="toggle">${open ? '접기' : '펼치기'}</button>` : ''}${d.body ? '<button class="btn ghost" data-dact="copy">본문 복사</button>' : ''}<button class="btn ghost" data-dact="edit">수정</button><button class="btn ghost" data-dact="del">삭제</button></div>
+        <div class="th"><span class="dt ${dtCls(d.type)}">${esc(d.type || '기타')}</span>${dirOf(d) ? `<span class="mdir ${MDIR[dirOf(d)]}">${dirOf(d)}</span>` : ''}<span class="tt">${hl(e.title, q)}</span>${d.pm ? `<span class="who">${esc(d.pm)}</span>` : ''}${snd ? `<span class="who">${esc(snd)}${filesOf(d).length ? ` · 📎 ${filesOf(d).length}` : ''}</span>` : ''}</div>
+        ${d.body && (!isMail || open) ? `<div class="ib${long && !isMail ? ' long' : ''}${open ? ' open' : ''}">${hl(d.body, q)}</div>` : ''}
+        ${filesOf(d).length && (!isMail || open) ? `<div class="flist">${fileChips(d)}</div>` : ''}
+        <div class="ia">${u ? `<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${linkLabel(u)} ↗</a>` : ''}${long ? `<button class="btn ghost" data-dact="toggle">${open ? '접기' : isMail ? '내용·첨부 보기' : '펼치기'}</button>` : ''}${d.body ? '<button class="btn ghost" data-dact="copy">본문 복사</button>' : ''}<button class="btn ghost" data-dact="edit">수정</button><button class="btn ghost" data-dact="del">삭제</button></div>
         ${AR.confirm === 'd:' + d.id ? `<div class="confirm">이 자료를 삭제할까요? 되돌릴 수 없어요. <span class="btn-row" style="display:inline-flex;margin-left:8px"><button class="btn danger" data-dact="del-ok">삭제</button><button class="btn" data-dact="del-no">취소</button></span></div>` : ''}</div></div>`; }
     else { const a = e.act;
       tl += `<div class="tl-i"><span class="td en">${esc(md(e.date))}</span><span class="rail"><i class="ev ${evCls(e.kind)}"></i></span><div class="tb">
@@ -2435,7 +2435,7 @@ function renderArcDetail() {
       ${AR.confirm === 'p:' + p.id ? `<div class="confirm">'${esc(p.name)}' 프로젝트와 안에 든 자료 ${I.docs}건을 모두 삭제할까요? 영업 활동 기록은 지워지지 않아요. 되돌릴 수 없어요. <span class="btn-row" style="display:inline-flex;margin-left:8px"><button class="btn danger" data-pact="del-ok">삭제</button><button class="btn" data-pact="del-no">취소</button></span></div>` : ''}
       ${stepBar(I.stage, false)}
       <div class="facts">${facts.map(([k, v, s2]) => `<div><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span><span class="s" title="${esc(s2)}">${esc(s2)}</span></div>`).join('')}</div>
-      <div class="mailbar">${(p.mailDomains || '').trim() ? `<div class="mt"><span class="mi">✉️</span><div><b>메일 자동 저장 중 · ${esc(p.mailDomains)}</b><span class="ms">${p.mailSyncAt ? '마지막 확인 ' + esc(stamp(p.mailSyncAt)) : '아직 확인 전'} · 발신 ${dcnt('발신')} · 회신 ${dcnt('회신')} · 수신 ${dcnt('수신')} · 1시간마다 자동</span></div></div><button class="btn primary" data-mailsync="1">✉️ 지금 메일 가져오기</button>` : `<div class="mt"><span class="mi">✉️</span><div><b>클라이언트 메일 자동 저장</b><span class="ms">메일 주소나 도메인을 넣으면 주고받은 메일이 발신·회신·수신으로 나뉘어 쌓여요</span></div></div><button class="btn primary" data-pact="edit">메일 도메인 넣기</button>`}</div>
+      <div class="mailbar">${(p.mailDomains || '').trim() ? `<div class="mt"><span class="mi">✉️</span><div><b>메일 자동 저장 중 · ${esc(p.mailDomains)}</b><span class="ms">${p.mailSyncAt ? '마지막 확인 ' + esc(stamp(p.mailSyncAt)) : '아직 확인 전'} · 발신 ${dcnt('발신')} · 회신 ${dcnt('회신')} · 수신 ${dcnt('수신')} · 1시간마다 자동</span></div></div><span class="btn-row"><button class="btn ghost" data-mailsync="365" title="최근 1년 메일을 다시 훑어 빠진 것만 추가해요">지난 1년 메일 가져오기</button><button class="btn primary" data-mailsync="1">✉️ 지금 메일 가져오기</button></span>` : `<div class="mt"><span class="mi">✉️</span><div><b>클라이언트 메일 자동 저장</b><span class="ms">메일 주소나 도메인을 넣으면 주고받은 메일이 발신·회신·수신으로 나뉘어 쌓여요</span></div></div><button class="btn primary" data-pact="edit">메일 도메인 넣기</button>`}</div>
       ${p.memo ? `<div class="arc-memo">${esc(p.memo)}</div>` : ''}${kws(p).length ? '' : `<p class="card-sub" style="margin-top:10px">'프로젝트 수정'에서 관련 기관 키워드를 적으면 데일리 보고의 영업 활동이 이 타임라인에 자동으로 들어와요.</p>`}</article>
     <article class="db-card"><header class="card-head"><div><h2 class="card-title">프로젝트 타임라인</h2><p class="card-sub">예정 일정, 자료(미팅록·메일·제안서 등), 영업 활동을 날짜순으로 이어 봐요</p></div></header>
       <div class="arc-chips">${chips}</div>
@@ -2516,9 +2516,10 @@ document.getElementById('a-dform').addEventListener('submit', async e => {
   try { const j = await api('POST', { action: 'saveDoc', doc: body }); if (!body.id) { const d = DOCS.find(x => x.id === id); if (d) d.id = j.id; renderArchive(); } toast(files.length ? `자료와 파일 ${files.length}개를 저장했어요` : '자료를 저장했어요'); }
   catch (err) { handleWriteError(err); load(true); }
 });
-async function mailSync() {
+function mailFrom(body) { const m = String(body || '').match(/^보낸 사람: (.*)$/m); if (!m) return ''; const n = m[1].match(/^"?([^"<]+?)"?\s*</); return n ? n[1].trim() : m[1].replace(/[<>]/g, '').trim(); }
+async function mailSync(days) {
   const p = PROJECTS.find(x => x.id === AR.pid); if (!p || !CAN_WRITE) return; toast('메일함을 확인하는 중… 최대 1분 정도 걸려요');
-  try { const j = await api('POST', { action: 'syncMail', projectId: p.id }); await load(true); toast(j.added ? `메일 ${j.added}건${j.files ? `, 첨부 ${j.files}개` : ''}를 저장했어요` : '새로 저장할 메일이 없어요'); }
+  try { const j = await api('POST', { action: 'syncMail', projectId: p.id, days: days || 0 }); await load(true); toast(j.added ? `메일 ${j.added}건${j.files ? `, 첨부 ${j.files}개` : ''}를 저장했어요` : '새로 저장할 메일이 없어요'); }
   catch (e) { toast(e && e.message === 'busy' ? '다른 확인이 진행 중이에요. 잠시 후 다시 눌러 주세요' : '메일을 가져오지 못했어요. 권한 승인이 끝났는지 확인해 주세요'); }
 }
 document.getElementById('a-fpick').onclick = () => document.getElementById('a-file').click();
@@ -2537,7 +2538,7 @@ document.getElementById('a-lanes').addEventListener('click', e => { const b = e.
 document.getElementById('a-detail').addEventListener('click', async e => {
   const t = e.target.closest('[data-type]'); if (t) { AR.type = t.dataset.type; AR.dir = ''; renderArcDetail(); return; }
   const dr = e.target.closest('[data-dir]'); if (dr) { AR.dir = AR.dir === dr.dataset.dir ? '' : dr.dataset.dir; AR.type = ''; renderArcDetail(); return; }
-  if (e.target.closest('[data-mailsync]')) { mailSync(); return; }
+  { const ms = e.target.closest('[data-mailsync]'); if (ms) { mailSync(+ms.dataset.mailsync > 1 ? +ms.dataset.mailsync : 0); return; } }
   const pb = e.target.closest('[data-pact]'); const p = PROJECTS.find(x => x.id === AR.pid);
   if (pb && p) { const a = pb.dataset.pact;
     if (a === 'folder') { openFolder(p); return; } if (a === 'add') openDForm(null); if (a === 'edit') openPForm(p); if (a === 'del') { AR.confirm = 'p:' + p.id; renderArcDetail(); } if (a === 'del-no') { AR.confirm = null; renderArcDetail(); }
