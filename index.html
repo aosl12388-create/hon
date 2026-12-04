@@ -886,6 +886,10 @@ mark { background: #FFE58A; color: inherit; border-radius: 2px; padding: 0 1px; 
 .dd-actions { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 @media (max-width: 1100px) { .dtop { grid-template-columns: 1fr; } .dd-feed { max-height: none; } }
 @media (max-width: 640px) { .dcal { gap: 3px; } .dcal button { padding: 4px; min-height: 46px; border-radius: 8px; aspect-ratio: auto; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); } .dcal button .c { font-size: 14px; } .dcal .rp, .dcal .nxt { display: none; } .dday-head h2 { font-size: 22px; } }
+.copyrow { grid-column: 1 / -1; background: var(--accent-10); border-radius: var(--r-md); padding: 10px 12px; }
+.copyrow label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--soft-ink); }
+.copyrow label span { font-weight: 400; color: var(--muted); font-size: 12px; }
+#act-form.editing .copyrow { display: none; }
 .dpaste { border: 1px dashed var(--accent-20); border-radius: var(--r-md); padding: 12px 14px; margin-bottom: var(--s-4); background: var(--accent-10); }
 .dpaste[open] { background: var(--white); }
 .dpaste summary { cursor: pointer; font-size: 14px; font-weight: 800; color: var(--accent); }
@@ -1062,6 +1066,7 @@ select.off { background: var(--red-10); }
         <article class="db-card">
           <header class="card-head"><div><h2 class="card-title" id="f-title">활동 추가</h2><p class="card-sub">미팅·연락·제안 등 영업 활동을 한 건씩 남겨요</p></div><button class="btn ghost" type="button" id="d-addclose">닫기</button></header>
           <form class="form" id="act-form" autocomplete="off">
+            <div class="copyrow span4"><label>이전 활동 불러오기 <span>(고르면 내용이 채워지고 거래처만 비워져요)</span><select class="ctl" id="f-copy"></select></label></div>
             <div class="two">
               <label><span>날짜 <span class="req">*</span></span><input type="date" class="ctl" name="date" required></label>
               <label hidden><span>담당 PM</span><select class="ctl" name="pm"></select></label>
@@ -1587,7 +1592,7 @@ function renderDaily() {
   day.forEach(a => { const pj = prjOfAct(a);
     fh += `<div class="dd-it" data-id="${esc(a.id)}"><span class="bar ${typeCls(a)}"></span><div><div class="top"><span class="chip-type">${esc(a.type)}</span><span class="org">${esc(a.org)}</span>${a.stage ? `<span class="chip-stage">${esc(a.stage)}</span>` : ''}${pj ? `<span class="dd-prj" title="담당 ${esc(pj.pm || '미정')}">${esc(pj.name)}${pj.pm ? ' · ' + esc(pj.pm) : ''}</span>` : ''}</div>
       <div class="txt">${esc(a.content)}</div>${a.next || a.nextDate ? `<div class="nx">→ ${esc(a.next || '다음 일정')}${a.nextDate ? ` <b>${esc(md(a.nextDate))}</b>` : ''}</div>` : ''}</div>
-      <div class="ops"><button data-act="edit">수정</button><button data-act="del">삭제</button></div>
+      <div class="ops"><button data-act="copy" title="같은 내용으로 새 활동 만들기 · 거래처만 바꿔요">복사</button><button data-act="edit">수정</button><button data-act="del">삭제</button></div>
       ${confirmDel === a.id ? `<div class="confirm">이 활동 기록을 삭제할까요? 되돌릴 수 없어요. <span class="btn-row" style="display:inline-flex;margin-left:8px"><button class="btn danger" data-act="del-ok">삭제</button><button class="btn" data-act="del-no">취소</button></span></div>` : ''}</div>`; });
   if (dueToday.length) fh += `<p class="dd-pm">이날로 잡혀 있던 후속 일정</p>` + dueToday.map(a => `<div class="dd-it"><span class="bar" style="background:#D39A1F"></span><div><div class="top"><span class="org">${esc(a.org)}</span><span class="pc" style="font-size:12px;color:var(--muted)">${esc(md(a.date))} 기록</span></div><div class="txt">${esc(a.next || a.content)}</div></div><div></div></div>`).join('');
   document.getElementById('d-table').innerHTML = fh;
@@ -1643,7 +1648,21 @@ document.getElementById('d-today').onclick = () => goDay(today());
 document.getElementById('dc-prev').onclick = () => { dState.cm = addMonth(dState.cm || dState.date.slice(0, 7), -1); renderDCal(); };
 document.getElementById('dc-next').onclick = () => { dState.cm = addMonth(dState.cm || dState.date.slice(0, 7), 1); renderDCal(); };
 document.getElementById('dc-grid').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (b) goDay(b.dataset.d); });
-function openAdd() { const w = document.getElementById('d-addwrap'); w.hidden = false; const f = document.getElementById('act-form'); if (!f.classList.contains('editing')) f.date.value = dState.date; w.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => f.org.focus(), 250); }
+function copyAct(a) {
+  if (!a) return; resetForm(today()); openAdd();
+  ['type', 'stage', 'cat', 'content', 'next'].forEach(k => { const f = form[k]; if (f.tagName === 'SELECT' && a[k] && ![...f.options].some(o => o.value === a[k])) f.insertAdjacentHTML('beforeend', `<option value="${esc(a[k])}">${esc(a[k])}</option>`); f.value = a[k] || ''; });
+  form.nextDate.value = a.nextDate && a.nextDate >= today() ? a.nextDate : ''; form.org.value = ''; form.date.value = today();
+  document.getElementById('f-title').textContent = `활동 추가 · '${a.org}' 기록 복사`; setTimeout(() => form.org.focus(), 300);
+  toast('내용을 복사했어요. 거래처만 바꿔서 저장하세요');
+}
+function fillCopyPicker() {
+  const sel = document.getElementById('f-copy'); if (!sel) return;
+  const xs = ACTS.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.createdAt || '').localeCompare(String(a.createdAt || ''))).slice(0, 40);
+  sel.innerHTML = '<option value="">최근 기록에서 고르기</option>' + xs.map(a => `<option value="${esc(a.id)}">${esc(md(a.date))} · ${esc(a.type || '')} · ${esc(a.org || '')} · ${esc((a.content || '').slice(0, 40))}</option>`).join('');
+}
+function openAdd() {
+  fillCopyPicker(); const w = document.getElementById('d-addwrap'); w.hidden = false; const f = document.getElementById('act-form'); if (!f.classList.contains('editing')) f.date.value = dState.date; w.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => f.org.focus(), 250); }
+document.getElementById('f-copy').addEventListener('change', e => { if (e.target.value) copyAct(ACTS.find(x => x.id === e.target.value)); });
 document.getElementById('dd-add').onclick = () => { resetForm(); openAdd(); };
 document.getElementById('d-addclose').onclick = () => { resetForm(); document.getElementById('d-addwrap').hidden = true; };
 document.getElementById('dd-write').onclick = () => { const p = document.getElementById('d-paste'); p.open = true; p.closest('.db-card').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
@@ -1670,6 +1689,7 @@ function resetForm(date) {
 document.getElementById('f-cancel').onclick = () => resetForm();
 document.getElementById('d-table').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return; const tr = b.closest('[data-id]'), id = (tr && tr.dataset.id) || confirmDel, act = b.dataset.act;
+  if (act === 'copy') { copyAct(ACTS.find(x => x.id === id)); return; }
   if (act === 'edit') { const a = ACTS.find(x => x.id === id); if (!a) return; editId = id;
     ['date', 'pm', 'type', 'stage', 'org', 'cat', 'content', 'next', 'nextDate'].forEach(k => { const f = form[k]; if (f.tagName === 'SELECT' && a[k] && ![...f.options].some(o => o.value === a[k])) f.insertAdjacentHTML('beforeend', `<option value="${esc(a[k])}">${esc(a[k])}</option>`); f.value = a[k] || ''; });
     form.classList.add('editing'); document.getElementById('f-title').textContent = '활동 수정'; document.getElementById('f-submit').textContent = '수정 저장'; openAdd(); }
