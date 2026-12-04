@@ -1,10 +1,12 @@
-function runDumpNow(){
-  const ss=SpreadsheetApp.openById(SHEET_ID);
-  ['수요조사 응답','궁금한 점 모음','방문 기록'].forEach(tab=>{
-    const sh=ss.getSheetByName(tab); if(!sh){console.log(tab+' none');return;}
-    const v=sh.getDataRange().getValues();
-    console.log('### '+tab+' rows='+(v.length-1)+'\n'+v.map((r,i)=>(i+1)+': '+r.map(x=>x instanceof Date?Utilities.formatDate(x,'Asia/Seoul','MM-dd HH:mm'):String(x).slice(0,25)).join(' | ')).join('\n'));
+function runCleanNow(){
+  const ss=SpreadsheetApp.openById(SHEET_ID); const out=[];
+  [['수요조사 응답',1,11],['궁금한 점 모음',1,3]].forEach(([tab,nc,ec])=>{
+    const sh=ss.getSheetByName(tab); if(!sh) return; const v=sh.getDataRange().getValues();
+    for(let i=v.length-1;i>=1;i--){ const n=String(v[i][nc]), e=String(v[i][ec]);
+      if(/\[테스트\]|^테스트/.test(n) || /shhong@udimpact\.ai/.test(e)){ sh.deleteRow(i+1); out.push(tab+': '+n); } }
   });
+  buildDailyStats();
+  console.log('REMOVED '+out.join(' | '));
 }
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
