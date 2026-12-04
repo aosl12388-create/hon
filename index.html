@@ -900,6 +900,10 @@ mark { background: #FFE58A; color: inherit; border-radius: 2px; padding: 0 1px; 
 .wform label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--soft-ink); }
 .wform textarea.ctl { min-height: 120px; height: auto; line-height: 1.6; }
 .wform .span3 { grid-column: 1 / -1; }
+.pform { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-4); }
+.pform label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--soft-ink); }
+.pform .span-all { grid-column: 1 / -1; }
+@media (max-width: 760px) { .pform { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .card-head .inline-pm { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--soft-ink); }
 .wlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-5); }
 .wlist:empty { display: none; }
@@ -1111,7 +1115,7 @@ select.off { background: var(--red-10); }
 
     <!-- WEEKLY -->
     <section class="view" id="view-weekly">
-      <div class="guide"><div class="db-tint"><h3><b>1</b>한 주(월~일) 단위로 모아 보기</h3><p>데일리에 남긴 기록을 주 단위로 합쳐 보여줘요. 위쪽 날짜를 바꾸거나 ‹ 지난주 / 다음 주 ›로 이동해요.</p></div><div class="db-tint"><h3><b>2</b>지난주와 비교</h3><p>카드의 배지(▲▼)는 지난주 대비 증감이에요. 요일별·유형별·PM별 막대로 이번 주 활동이 어디에 몰렸는지 봐요.</p></div><div class="db-tint"><h3><b>3</b>다음 주 계획까지 한 번에</h3><p>'직접 쓰는 위클리 보고'에 성과·계획·이슈를 적으면 슬랙용 위클리 텍스트 맨 앞에 들어가요. '다음 일정'은 '다음 주 예정 액션'에 모여요.</p></div></div>
+      <div class="guide"><div class="db-tint"><h3><b>1</b>한 주(월~일) 단위로 모아 보기</h3><p>데일리에 남긴 기록을 주 단위로 합쳐 보여줘요. 위쪽 날짜를 바꾸거나 ‹ 지난주 / 다음 주 ›로 이동해요.</p></div><div class="db-tint"><h3><b>2</b>지난주와 비교</h3><p>카드의 배지(▲▼)는 지난주 대비 증감이에요. 요일별·유형별·PM별 막대로 이번 주 활동이 어디에 몰렸는지 봐요.</p></div><div class="db-tint"><h3><b>3</b>팀 위클리 양식으로 바로 복사</h3><p>파이프라인 숫자와 '직접 쓰는 위클리 보고'(금주 결과·차주 플랜·요청사항)를 적으면 슬랙용 위클리가 1~4번 양식으로 만들어져요.</p></div></div>
       <div class="toolbar">
         <label>주간 (월~일)<input type="date" class="ctl" id="w-date"></label>
         <div class="btn-row"><button class="btn" id="w-prev">‹ 지난주</button><button class="btn" id="w-this">이번 주</button><button class="btn" id="w-next">다음 주 ›</button></div>
@@ -1146,13 +1150,27 @@ select.off { background: var(--red-10); }
       </div>
       <div class="db-section">
         <article class="db-card">
-          <header class="card-head"><div><h2 class="card-title">직접 쓰는 위클리 보고</h2><p class="card-sub">PM마다 이번 주 성과·다음 주 계획·이슈를 직접 적어요 · 주(월~일)마다 한 장씩 저장돼요</p></div>
+          <header class="card-head"><div><h2 class="card-title">1. 스프린트 기간 중 누적 파이프라인 현황</h2><p class="card-sub">셀 전체 숫자를 주마다 한 번 적어요 · 지난주 숫자가 있으면 슬랙 글에 '전주 대비'가 자동으로 붙어요</p></div></header>
+          <form class="pform" id="w-pform" autocomplete="off">
+            <label>영업중(미팅)<input class="ctl" type="number" min="0" name="m" inputmode="numeric"></label>
+            <label>논의중(제안)<input class="ctl" type="number" min="0" name="p" inputmode="numeric"></label>
+            <label>수주완료<input class="ctl" type="number" min="0" name="w" inputmode="numeric"></label>
+            <label>드랍/미진행/장기고객<input class="ctl" type="number" min="0" name="d" inputmode="numeric"></label>
+            <label>리드<input class="ctl" type="number" min="0" name="l" inputmode="numeric"></label>
+            <label>리드 설명<input class="ctl" name="ln" placeholder="간접 의향 확인"></label>
+            <div class="btn-row span-all"><button class="btn primary" type="submit">파이프라인 저장</button><span class="card-sub" id="w-pstate"></span></div>
+          </form>
+        </article>
+      </div>
+      <div class="db-section">
+        <article class="db-card">
+          <header class="card-head"><div><h2 class="card-title">직접 쓰는 위클리 보고</h2><p class="card-sub">2~4번 칸을 적어요 · [리드 발굴]·[미팅·제안] 소제목과 2-1, 3-1 번호를 그대로 쓰면 슬랙 글에 그대로 들어가요</p></div>
             <label class="inline-pm">작성자<select class="ctl" id="w-wpm"></select></label></header>
           <form class="wform" id="w-wform" autocomplete="off">
-            <label>이번 주 성과<textarea class="ctl" name="a" rows="5" placeholder="- 신규 접촉 3곳, 제안 1건"></textarea></label>
-            <label>다음 주 계획<textarea class="ctl" name="b" rows="5" placeholder="- 12/2 GS리테일 제안서 공유"></textarea></label>
-            <label>이슈·요청 사항<textarea class="ctl" name="c" rows="5" placeholder="- 2027 단가 기준 논의 필요"></textarea></label>
-            <div class="btn-row span3"><button class="btn primary" type="submit">보고 저장</button><button class="btn" type="button" data-fill="w">이번 주 기록으로 성과·계획 채우기</button><span class="card-sub" id="w-wstate"></span></div>
+            <label>2. 금주 액션 결과<textarea class="ctl" name="a" rows="8" placeholder="[리드 발굴]&#10;• 2-1. K-뉴딜 콜드메일 발송 → 완료, 225건&#10;&#10;[미팅·제안]&#10;• 2-2. 기업 미팅 → 완료, 2건"></textarea></label>
+            <label>3. 차주 액션 플랜<textarea class="ctl" name="b" rows="8" placeholder="[리드 발굴]&#10;• 3-1. 후속 컨택 13건 / 12/8(화)&#10;&#10;[미팅·제안]&#10;• 3-2. 제안서 발송 2건 / 12/7(월)"></textarea></label>
+            <label>4. 요청사항<textarea class="ctl" name="c" rows="8" placeholder="• 본부장님 : -&#10;• 타 셀 : -"></textarea></label>
+            <div class="btn-row span3"><button class="btn primary" type="submit">보고 저장</button><button class="btn" type="button" data-fill="w">이번 주 기록으로 2·3번 채우기</button><span class="card-sub" id="w-wstate"></span></div>
           </form>
           <div class="wlist" id="w-wlist"></div>
         </article>
@@ -1661,7 +1679,7 @@ document.getElementById('d-table').addEventListener('click', e => {
 });
 
 // ---------- WRITTEN REPORTS ----------
-const W_LABELS = { daily: ['완료', '진행 중·지연', '내일'], weekly: ['이번 주 성과', '다음 주 계획', '이슈·요청 사항'] };
+const W_LABELS = { daily: ['완료', '진행 중·지연', '내일'], weekly: ['금주 액션 결과', '차주 액션 플랜', '요청사항'] };
 const wDirty = { d: false, w: false };
 function repKey(pre) { return pre === 'd' ? { kind: 'daily', date: dState.date } : { kind: 'weekly', date: monday(wState.date) }; }
 function findRep(kind, date, pm) { return REPORTS.find(r => r.kind === kind && r.date === date && r.pm === pm); }
@@ -1706,10 +1724,13 @@ function renderWrite(pre) {
       f.a.value = xs.map(a => `- [${a.type}] ${a.org}: ${a.content}`).join('\n');
       const nx = xs.filter(a => a.next).map(a => `- ${a.org}: ${a.next}${a.nextDate ? ` (${md(a.nextDate)})` : ''}`); if (nx.length && !f.c.value.trim()) f.c.value = nx.join('\n');
     } else {
-      const mon = monday(wState.date), xs = weekActs(mon, pm);
-      f.a.value = `- 활동 ${xs.length}건 (미팅 ${xs.filter(a => isType(a, '미팅')).length} · 제안·견적 ${xs.filter(a => isType(a, '제안')).length})\n` + xs.map(a => `- ${md(a.date)} [${a.type}] ${a.org}: ${a.content}`).join('\n');
+      const mon = monday(wState.date), xs = weekActs(mon, pm).sort((a, b) => a.date.localeCompare(b.date));
+      const isMP = a => isType(a, '미팅') || isType(a, '제안');
+      f.a.value = weekGroups(xs, isMP, '2', a => `${a.org} ${a.content}${a.stage ? ` → ${a.stage}` : ''}`);
       const nMon = addDays(mon, 7), nEnd = addDays(mon, 13);
-      const nx = ACTS.filter(a => apm(a) === pm && a.nextDate && a.nextDate >= nMon && a.nextDate <= nEnd).map(a => `- ${md(a.nextDate)} ${a.org}: ${a.next || a.content}`); if (nx.length && !f.b.value.trim()) f.b.value = nx.join('\n');
+      const nx = ACTS.filter(a => apm(a) === pm && a.nextDate && a.nextDate >= nMon && a.nextDate <= nEnd).sort((a, b) => a.nextDate.localeCompare(b.nextDate));
+      if (nx.length && !f.b.value.trim()) f.b.value = weekGroups(nx, isMP, '3', a => `${a.org} ${a.next || a.content} / ${md(a.nextDate)}`);
+      if (!f.c.value.trim()) f.c.value = '• 본부장님 : -\n• 타 셀 : -';
     }
     wDirty[pre] = true; toast('기록으로 채웠어요. 다듬은 뒤 저장해 주세요');
   });
@@ -2016,21 +2037,54 @@ function renderWeekly() {
   document.getElementById('w-table').innerHTML = sorted.length ? '<thead><tr><th>날짜</th><th>담당</th><th>유형</th><th>기관·고객사</th><th>내용</th><th>결과·다음 액션</th><th>다음 일정</th><th>단계</th></tr></thead><tbody>' + actRows(sorted, true) + '</tbody>' : '';
   document.getElementById('w-empty').hidden = !!sorted.length;
   document.getElementById('w-sub').textContent = `${sorted.length}건 · 날짜순`;
-  renderWrite('w');
-  document.getElementById('w-report').textContent = weeklyText(mon, wState.pm, cur, prev, nxt);
+  renderPipe(mon); renderWrite('w');
+  document.getElementById('w-report').textContent = weeklyText(mon, wState.pm);
 }
-function weeklyText(mon, pm, cur, prev, nxt) {
-  let s = `[위클리 영업 보고] ${md(mon)} ~ ${md(addDays(mon, 6))}${pm ? ' · ' + pm : ''}\n`;
-  s += `활동 ${cur.length}건 (지난주 ${prev.length}건) · 미팅 ${cur.filter(a => isType(a, '미팅')).length} · 제안·견적 ${cur.filter(a => isType(a, '제안')).length} · 접촉 기관 ${new Set(cur.map(a => a.org)).size}곳\n`;
-  const won = cur.filter(a => a.stage === '수주'); if (won.length) s += `수주: ${won.map(a => a.org).join(', ')}\n`;
-  const order = [...LISTS.pm, ...new Set(cur.map(a => apm(a)).filter(p => !LISTS.pm.includes(p)))];
-  const wr = REPORTS.filter(r => r.kind === 'weekly' && r.date === mon && (!pm || r.pm === pm));
-  if (wr.length) { s += '\n■ PM별 위클리 보고\n'; order.forEach(p => { const w = writtenBlock('weekly', mon, p); if (w) s += `\n${p}\n${w}`; }); }
-  s += '\n■ PM별 주요 활동\n';
-  let any = false;
-  order.forEach(p => { const xs = cur.filter(a => apm(a) === p); if (!xs.length) return; any = true; s += `${p} (${xs.length}건)\n`; xs.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(a => { s += `- ${md(a.date)} [${a.type}] ${a.org}: ${a.content}${a.stage ? ` (${a.stage})` : ''}\n`; }); });
-  if (!any) s += '기록된 활동이 없어요.\n';
-  s += '\n■ 다음 주 예정\n' + (nxt.length ? nxt.map(a => `- ${md(a.nextDate)} ${apm(a)} · ${a.org}: ${a.next || a.content}`).join('\n') : '잡힌 일정이 없어요.');
+// 'n월 n주차' — 그 주 목요일이 속한 달 기준 (11/30~12/6 → 12월 1주차)
+function weekLabel(mon) { const t = parse(addDays(mon, 3)); return `${t.getMonth() + 1}월 ${Math.ceil(t.getDate() / 7)}주차`; }
+// 활동 목록 → [리드 발굴] / [미팅·제안] 두 묶음, 2-1·3-1 번호
+function weekGroups(xs, isMP, no, line) {
+  const g = [['리드 발굴', xs.filter(a => !isMP(a))], ['미팅·제안', xs.filter(isMP)]].filter(x => x[1].length); let i = 0;
+  return g.map(([h, ys]) => `[${h}]\n` + ys.map(a => `• ${no}-${++i}. ${line(a)}`).join('\n')).join('\n\n');
+}
+// ---------- PIPELINE (셀 전체, 주 1회) ----------
+const PIPE_ROWS = [['m', '영업중(미팅)'], ['p', '논의중(제안)'], ['w', '수주완료'], ['d', '드랍/미진행/장기고객'], ['l', '리드']];
+function getPipe(mon) { const r = REPORTS.find(x => x.kind === 'pipe' && x.date === mon); if (!r) return null; try { return JSON.parse(r.a); } catch (e) { return null; } }
+let pDirty = false;
+function renderPipe(mon) {
+  const f = document.getElementById('w-pform'), cur = getPipe(mon), last = cur || getPipe(addDays(mon, -7)) || {};
+  if (!pDirty || f.dataset.for !== mon) { PIPE_ROWS.forEach(([k]) => { f[k].value = last[k] ?? ''; }); f.ln.value = last.ln || ''; f.dataset.for = mon; pDirty = false; }
+  f.querySelectorAll('input,button').forEach(x => x.disabled = !CAN_WRITE);
+  const r = REPORTS.find(x => x.kind === 'pipe' && x.date === mon);
+  document.getElementById('w-pstate').textContent = r ? '저장됨 · ' + stamp(r.updatedAt) : getPipe(addDays(mon, -7)) ? '지난주 숫자를 불러왔어요 · 고친 뒤 저장해 주세요' : '아직 저장한 숫자가 없어요';
+}
+(() => {
+  const f = document.getElementById('w-pform');
+  f.addEventListener('input', () => { pDirty = true; });
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); const mon = monday(wState.date), v = {};
+    PIPE_ROWS.forEach(([k]) => { const n = f[k].value.trim(); if (n !== '') v[k] = Math.max(0, parseInt(n, 10) || 0); }); if (f.ln.value.trim()) v.ln = f.ln.value.trim();
+    const body = { kind: 'pipe', date: mon, pm: '셀', a: JSON.stringify(v), b: '', c: '', updatedAt: new Date().toISOString() };
+    REPORTS = REPORTS.filter(r => !(r.kind === 'pipe' && r.date === mon)); REPORTS.push(body); pDirty = false; renderAll(); toast('파이프라인을 저장하는 중…');
+    try { await api('POST', { action: 'saveReport', report: body }); toast('파이프라인을 저장했어요'); } catch (x) { handleWriteError(x); load(true); }
+  });
+})();
+function weeklyText(mon, pm) {
+  const link = KEY ? `${location.origin}${location.pathname}?k=${encodeURIComponent(KEY)}` : location.origin + location.pathname;
+  let s = `대시보드 : ${link}\n\n1. 스프린트 기간 중 누적 파이프라인 현황\n`;
+  const p = getPipe(mon) || {}, q = getPipe(addDays(mon, -7));
+  PIPE_ROWS.forEach(([k, label]) => {
+    const n = p[k] || 0, note = [];
+    if (q) { const dd = n - (q[k] || 0); note.push(`전주 대비 ${dd >= 0 ? '+' : '-'}${Math.abs(dd)}건`); }
+    if (k === 'l' && p.ln) note.push(p.ln);
+    s += `• ${label} : ${n}건${note.length ? ` (${note.join(', ')})` : ''}\n`;
+  });
+  const order = [...LISTS.pm, ...new Set(REPORTS.filter(r => r.kind === 'weekly' && r.date === mon).map(r => r.pm).filter(x => !LISTS.pm.includes(x)))];
+  const wr = order.map(x => findRep('weekly', mon, x)).filter(r => r && (!pm || r.pm === pm));
+  const part = (k, empty) => { const xs = wr.map(r => (r[k] || '').trim()).filter(Boolean); return xs.length ? xs.join('\n\n') : empty; };
+  s += `\n\n2. 금주 액션 결과 (${weekLabel(mon)})\n${part('a', '-')}\n`;
+  s += `\n\n3. 차주 액션 플랜 (완료 시 삭선)\n${part('b', '-')}\n`;
+  s += `\n\n4. 요청사항\n${part('c', '• 본부장님 : -\n• 타 셀 : -')}`;
   return s.trim();
 }
 document.getElementById('w-date').addEventListener('change', e => { if (e.target.value) { wState.date = e.target.value; renderWeekly(); renderHeader(); } });
