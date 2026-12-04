@@ -1,12 +1,3 @@
-function runRemoveNow(){
-  const ss=SpreadsheetApp.openById(SHEET_ID); const out=[];
-  [['인턴 수요 기업',1],['콜드메일 발송 대상',2],['사회적기업 추가 후보',1]].forEach(([tab,col])=>{
-    const sh=ss.getSheetByName(tab); if(!sh) return;
-    const v=sh.getDataRange().getValues();
-    for(let i=v.length-1;i>=1;i--){ if(String(v[i].join('|')).replace(/\s/g,'').indexOf('함께일하는재단')>=0 && String(v[i][col]).replace(/\s/g,'').indexOf('함께일하는재단')>=0){ sh.deleteRow(i+1); out.push(tab+' row '+(i+1)); } }
-  });
-  console.log('REMOVED', out.join(', ')||'none');
-}
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
  * 사용법: script.google.com 새 프로젝트에 이 코드를 붙여 넣고 (응답 시트는 SHEET_ID로 연결)
