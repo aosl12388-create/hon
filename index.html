@@ -1229,6 +1229,11 @@ details.fold > .db-card { border: 0; box-shadow: none; padding-top: 0; }
 .pe-calc { grid-column: 1 / -1; background: #FAF9F6; border-radius: 10px; padding: 10px 14px; font-size: 14px; color: #5E6670; }
 .pe-calc b { color: #1F2429; margin: 0 4px; }
 #t-plan .btn.sm { white-space: nowrap; }
+
+.plan-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.plan-bar .confirm { flex-basis: 100%; }
+#t-plan td.c, #t-plan th.c { width: 34px; text-align: center; }
+#t-plan tr.picked td { background: #FDF1EA; }
 </style>
 </head>
 <body>
@@ -1558,6 +1563,7 @@ details.fold > .db-card { border: 0; box-shadow: none; padding-top: 0; }
       <article class="db-card" id="pe-card" hidden>
         <header class="card-head"><div><h2 class="card-title" id="pe-title">영업 계획 수정</h2><p class="card-sub" id="pe-sub"></p></div><button class="btn ghost" type="button" id="pe-close">닫기</button></header>
         <form class="form" id="pe-form" autocomplete="off">
+          <label id="pe-secw" hidden>구분<select class="ctl" name="sec"><option value="new">신규 영업 계획건</option><option value="ex">기존 영업 계획건</option></select></label>
           <label>담당 PM<select class="ctl" name="pm"></select></label>
           <label>고객 유형<select class="ctl" name="ctype"></select></label>
           <label>재원<select class="ctl" name="fund"></select></label>
@@ -1575,6 +1581,7 @@ details.fold > .db-card { border: 0; box-shadow: none; padding-top: 0; }
           <div class="btn-row span4"><button class="btn primary" type="submit">시트에 저장</button><button class="btn" type="button" id="pe-cancel">취소</button><span class="card-sub" id="pe-state"></span></div>
         </form>
       </article>
+      <div class="plan-bar" id="plan-bar"><button class="btn primary" type="button" id="pl-add">+ 새 영업 건 추가</button><button class="btn" type="button" id="pl-del" disabled>선택 삭제</button><span class="card-sub" id="pl-cnt"></span><div class="confirm" id="pl-confirm" hidden></div></div>
       <article class="db-card"><header class="card-head"><div><h2 class="card-title">영업 계획 (기존 · 신규)</h2><p class="card-sub">예정액 = 사업총액 × 진행율 × 수주 확률 · 빨간 바탕은 목록 관리에 없는 값</p></div></header>
         <div class="scroll edit"><table class="db-table" id="t-plan"></table></div></article>
       <article class="db-card"><header class="card-head"><div><h2 class="card-title">신규 영업 리드 확보·관리계획</h2><p class="card-sub">매출 미반영 · 실행관리용</p></div></header>
@@ -2892,11 +2899,11 @@ const pctSel = (v, k, i) => `<span class="en">${Math.round((v || 0) * 100)}%</sp
 const pctSelOld = (v, k, i) => `<select data-k="${k}" data-i="${i}"${CAN_WRITE ? '' : ' disabled'}>` + PCTS.map(x => `<option value="${x}"${Math.abs(x - (v || 0)) < 1e-9 ? ' selected' : ''}>${Math.round(x * 100)}%</option>`).join('') + '</select>';
 function renderPlan() {
   const L = LISTS, P = PLAN.plan, dis = CAN_WRITE ? '' : ' disabled';
-  let h = '<thead><tr><th>No</th><th>PM</th><th>고객 유형</th><th>재원</th><th>분야 / 고객사(계약)</th><th>고객사(실제)</th><th>프로젝트명</th><th class="num">사업총액</th><th class="num">실비율</th><th>진행율</th><th>수주 확률</th><th class="num">매출 예정액</th><th class="num">실비 예정액</th><th>상태</th><th>후속 논의</th><th>수주 예상</th><th></th></tr></thead><tbody>';
+  let h = `<thead><tr>${CAN_WRITE ? '<th class="c"><input type="checkbox" id="pl-all" aria-label="전체 선택"></th>' : ''}<th>No</th><th>PM</th><th>고객 유형</th><th>재원</th><th>분야 / 고객사(계약)</th><th>고객사(실제)</th><th>프로젝트명</th><th class="num">사업총액</th><th class="num">실비율</th><th>진행율</th><th>수주 확률</th><th class="num">매출 예정액</th><th class="num">실비 예정액</th><th>상태</th><th>후속 논의</th><th>수주 예상</th><th></th></tr></thead><tbody>`;
   [['기존 영업 계획건', true], ['신규 영업 계획건', false]].forEach(([t, ex]) => {
-    h += `<tr class="sec-row"><td colspan="17">${t}</td></tr>`;
+    h += `<tr class="sec-row"><td colspan="18">${t}</td></tr>`;
     P.forEach((p, i) => { if (!!p.existing !== ex) return;
-      h += `<tr><td class="en">${esc(p.no)}</td><td>${sel(L.pm, p.pm, 'pm', i)}</td><td>${sel(L.ctype, p.ctype, 'ctype', i)}</td><td>${sel(L.fund, p.fund, 'fund', i)}</td>
+      h += `<tr class="${PSEL.has(i) ? 'picked' : ''}">${CAN_WRITE ? `<td class="c"><input type="checkbox" data-psel="${i}"${PSEL.has(i) ? ' checked' : ''} aria-label="No.${esc(p.no)} 선택"></td>` : ''}<td class="en">${esc(p.no)}</td><td>${sel(L.pm, p.pm, 'pm', i)}</td><td>${sel(L.ctype, p.ctype, 'ctype', i)}</td><td>${sel(L.fund, p.fund, 'fund', i)}</td>
       <td>${ex ? esc(p.contract) : sel(L.cat, p.cat, 'cat', i)}</td><td class="wrap">${esc(p.client)}</td><td class="wrap">${esc(p.project)}</td>
       <td class="num en">${won(p.total)}</td>
       <td class="num en">${((p.rate || 0) * 100).toFixed(1)}%</td>
@@ -2904,7 +2911,7 @@ function renderPlan() {
       <td class="num en" id="r-${i}">${won(sales(p))}</td><td class="num en" id="s-${i}">${won(scost(p))}</td>
       <td>${sel(L.status, p.status, 'status', i)}</td><td>${sel(L.follow, p.follow, 'follow', i)}</td><td>${sel(MONTHS, p.when, 'when', i)}</td><td>${CAN_WRITE && p.row ? `<button class="btn sm" data-pedit="${i}">✏️ 수정</button>` : ''}</td></tr>`; });
   });
-  document.getElementById('t-plan').innerHTML = h + '</tbody>';
+  document.getElementById('t-plan').innerHTML = h + '</tbody>'; planBar();
   const lead = (id, arr, key, labels) => {
     let t = `<thead><tr><th>No</th><th>고객 유형</th><th>주 담당</th><th>협업 담당 1</th><th>협업 담당 2</th><th>협업 담당 3</th><th>협업 담당 4</th>${labels.map(l => `<th>${l}</th>`).join('')}</tr></thead><tbody>`;
     arr.forEach((l, i) => { t += `<tr><td class="en">${esc(l.no)}</td><td>${sel(L.ctype, l.ctype, key + '.ctype', i, true)}</td><td>${sel(L.pm, l.pm, key + '.pm', i)}</td>` + (l.co || []).map((c, j) => `<td>${sel(L.pm, c, key + '.co' + j, i, true)}</td>`).join('') +
@@ -2920,9 +2927,11 @@ const PE_pct = v => PCTS.map(x => `<option value="${x}"${Math.abs(x - (v || 0)) 
 function peNum(v) { const n = Number(String(v || '').replace(/[^\d.]/g, '')); return isFinite(n) ? n : 0; }
 function peCalc() { const f = document.getElementById('pe-form'), total = peNum(f.total.value), rate = peNum(f.rate.value) / 100, p = { total, rate, progress: +f.progress.value, prob: +f.prob.value };
   document.getElementById('pe-calc').innerHTML = `매출 인식 예정액 <b class="en">${won(sales(p))}</b> · 사업실비 예정액 <b class="en">${won(scost(p))}</b>`; }
-function openPE(i) { const p = PLAN.plan[i]; if (!p) return; PE = i; const f = document.getElementById('pe-form'), L = LISTS;
-  document.getElementById('pe-title').textContent = `✏️ No.${p.no} ${p.project || p.client || ''}`.trim();
-  document.getElementById('pe-sub').textContent = (p.existing ? '기존 영업 계획건' : '신규 영업 계획건') + ` · 시트 ${p.row}행`;
+function openPE(i, add) { const p = add ? { existing: false, progress: 1, prob: .5 } : PLAN.plan[i]; if (!p) return; PE = add ? 'new' : i; const f = document.getElementById('pe-form'), L = LISTS;
+  document.getElementById('pe-secw').hidden = !add; if (add) f.sec.value = 'new';
+  document.getElementById('pe-title').textContent = add ? '➕ 새 영업 건 추가' : `✏️ No.${p.no} ${p.project || p.client || ''}`.trim();
+  document.getElementById('pe-sub').textContent = add ? '저장하면 시트의 해당 구분 맨 아래에 새 행으로 들어가요' : (p.existing ? '기존 영업 계획건' : '신규 영업 계획건') + ` · 시트 ${p.row}행`;
+  f.querySelector('[type=submit]').textContent = add ? '시트에 추가' : '시트에 저장';
   f.pm.innerHTML = PE_opts(L.pm, p.pm); f.ctype.innerHTML = PE_opts(L.ctype, p.ctype, true); f.fund.innerHTML = PE_opts(L.fund, p.fund, true);
   const cw = document.getElementById('pe-catw'); cw.firstChild.textContent = p.existing ? '계약 고객사' : '분야';
   if (p.existing) { cw.querySelector('select').outerHTML = `<input class="ctl" name="cat" maxlength="200">`; f.cat.value = p.contract || ''; }
@@ -2932,20 +2941,41 @@ function openPE(i) { const p = PLAN.plan[i]; if (!p) return; PE = i; const f = d
   f.status.innerHTML = PE_opts(L.status, p.status, true); f.follow.innerHTML = PE_opts(L.follow, p.follow, true); f.when.innerHTML = PE_opts(MONTHS, p.when, true);
   document.getElementById('pe-state').textContent = ''; peCalc();
   const c = document.getElementById('pe-card'); c.hidden = false; c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-function closePE() { PE = -1; document.getElementById('pe-card').hidden = true; }
+function closePE() { PE = -1; document.getElementById('pe-secw').hidden = true; document.getElementById('pe-card').hidden = true; }
 document.getElementById('pe-close').onclick = closePE; document.getElementById('pe-cancel').onclick = closePE;
 document.getElementById('pe-form').addEventListener('input', peCalc);
 document.getElementById('pe-form').addEventListener('change', peCalc);
-document.getElementById('pe-form').addEventListener('submit', async e => { e.preventDefault(); const p = PLAN.plan[PE]; if (!p || !CAN_WRITE) return;
+document.getElementById('pe-form').addEventListener('submit', async e => { e.preventDefault(); const add = PE === 'new', p = add ? null : PLAN.plan[PE]; if ((!add && !p) || !CAN_WRITE) return;
   const f = e.target, total = peNum(f.total.value), rate = peNum(f.rate.value) / 100;
   if (rate > 1) { toast('실비율은 0~100% 사이로 넣어 주세요'); return; }
   const fields = { pm: f.pm.value, ctype: f.ctype.value, fund: f.fund.value, cat: f.cat.value, client: f.client.value.trim(), project: f.project.value.trim(), total, cost: Math.round(total * rate), progress: +f.progress.value, prob: +f.prob.value, status: f.status.value, follow: f.follow.value, when: f.when.value };
   const st = document.getElementById('pe-state'); st.textContent = '시트에 저장하는 중…';
-  try { const j = await api('POST', { action: 'savePlan', row: p.row, no: p.no, fields });
-    if (!j.ok) { st.textContent = j.error === 'moved' ? '시트에서 행 위치가 바뀌었어요. 새로고침 후 다시 해 주세요' : '저장하지 못했어요'; return; }
-    closePE(); await load(true); toast(j.skipped && j.skipped.length ? `저장했어요 · 수식 칸(${j.skipped.length}개)은 시트 계산을 그대로 뒀어요` : `No.${p.no} 영업 계획을 저장했어요`); }
+  if (add && !fields.project && !fields.client) { st.textContent = '프로젝트명이나 고객사 중 하나는 적어 주세요'; return; }
+  try { const j = await api('POST', add ? { action: 'addPlan', existing: e.target.sec.value === 'ex', fields } : { action: 'savePlan', row: p.row, no: p.no, fields });
+    if (!j.ok) { st.textContent = j.error === 'moved' ? '시트에서 행 위치가 바뀌었어요. 새로고침 후 다시 해 주세요' : j.error === 'nosection' ? '시트에서 그 구분을 찾지 못했어요' : '저장하지 못했어요'; return; }
+    closePE(); PSEL.clear(); await load(true); toast(add ? `No.${j.no} 새 영업 건을 추가했어요` : j.skipped && j.skipped.length ? `저장했어요 · 수식 칸(${j.skipped.length}개)은 시트 계산을 그대로 뒀어요` : `No.${p.no} 영업 계획을 저장했어요`); }
   catch (x) { st.textContent = ''; handleWriteError(x); } });
-document.getElementById('view-plan').addEventListener('click', e => { const b = e.target.closest('[data-pedit]'); if (b) openPE(+b.dataset.pedit); });
+const PSEL = new Set();
+function planBar() { const n = PSEL.size, d = document.getElementById('pl-del'), bar = document.getElementById('plan-bar'); if (!d) return;
+  bar.hidden = !CAN_WRITE; d.disabled = !n; d.textContent = n ? `선택 삭제 (${n})` : '선택 삭제'; document.getElementById('pl-cnt').textContent = n ? `${n}건 선택됨` : '체크해서 여러 건을 한 번에 지울 수 있어요';
+  const all = document.getElementById('pl-all'); if (all) { all.checked = n > 0 && n === PLAN.plan.filter(p => p.row).length; all.indeterminate = n > 0 && !all.checked; } }
+function delConfirm(show) { const c = document.getElementById('pl-confirm'); if (!show) { c.hidden = true; return; }
+  const xs = [...PSEL].map(i => PLAN.plan[i]).filter(Boolean);
+  c.innerHTML = `선택한 ${xs.length}건(${xs.slice(0, 3).map(p => 'No.' + esc(p.no)).join(', ')}${xs.length > 3 ? ' 외' : ''})을 구글 시트에서 행째로 삭제할까요? 되돌릴 수 없어요. <span class="btn-row" style="display:inline-flex;margin-left:8px"><button class="btn danger" type="button" id="pl-delok">삭제</button><button class="btn" type="button" id="pl-delno">취소</button></span>`;
+  c.hidden = false; }
+document.getElementById('view-plan').addEventListener('click', async e => {
+  const b = e.target.closest('[data-pedit]'); if (b) { openPE(+b.dataset.pedit); return; }
+  if (e.target.id === 'pl-add') { openPE(-1, true); return; }
+  if (e.target.id === 'pl-del') { delConfirm(true); return; }
+  if (e.target.id === 'pl-delno') { delConfirm(false); return; }
+  if (e.target.id === 'pl-delok') { const rows = [...PSEL].map(i => PLAN.plan[i]).filter(p => p && p.row).map(p => ({ row: p.row, no: String(p.no) }));
+    e.target.disabled = true;
+    try { const j = await api('POST', { action: 'deletePlan', rows }); if (!j.ok) { toast(j.error === 'moved' ? '시트에서 행 위치가 바뀌었어요. 새로고침 후 다시 해 주세요' : '삭제하지 못했어요'); e.target.disabled = false; return; }
+      PSEL.clear(); delConfirm(false); await load(true); toast(`${j.deleted}건을 삭제했어요`); } catch (x) { e.target.disabled = false; handleWriteError(x); } } });
+document.getElementById('view-plan').addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'pl-all') { PSEL.clear(); if (t.checked) PLAN.plan.forEach((p, i) => p.row && PSEL.add(i)); delConfirm(false); renderPlan(); return; }
+  if (t.dataset.psel != null) { const i = +t.dataset.psel; t.checked ? PSEL.add(i) : PSEL.delete(i); t.closest('tr').classList.toggle('picked', t.checked); delConfirm(false); planBar(); } });
 document.getElementById('view-plan').addEventListener('change', e => {
   const t = e.target, k = t.dataset.k, i = +t.dataset.i; if (!k || !CAN_WRITE) return;
   if (k.startsWith('lead')) { const [arr, f] = k.split('.'), row = PLAN[arr][i]; if (f.startsWith('co')) row.co[+f.slice(2)] = t.value; else row[f] = t.value; t.classList.remove('off'); }
