@@ -1126,7 +1126,12 @@ body, .db-shell, .db-main { background: #FBFAF7; }
 .dcal button.today:not(.sel) .n > span:first-child { background: #FFE7DE; color: #D2532E; }
 .dcal-foot { display: none; }
 #d-stats { display: none; }
-.dd-it { border: 0; border-bottom: 1px solid #F1EFEA; border-radius: 0; padding: 14px 4px; background: transparent; }
+.dd-it { border: 0; border-bottom: 1px solid #F1EFEA; border-radius: 0; padding: 14px 4px; background: transparent; grid-template-columns: minmax(0, 1fr) auto; }
+.dcal button .n, .dcal button.h4 .n, .dcal button.h4 .n span { color: #1D2129; }
+.dcal button.we .n, .dcal button.we .n span { color: #C0574A; }
+.dcal button.sel .n > span:first-child { background: transparent !important; color: #fff !important; }
+.dd-feed { max-height: none; gap: 0; }
+.sdots .sd:not(.on) i { background: transparent; border: 2px dashed rgba(255,255,255,.7); box-sizing: border-box; }
 .dd-it:last-child { border-bottom: 0; }
 .dd-it .bar { display: none; }
 .dd-it .org { font-size: 15px; }
