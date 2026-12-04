@@ -1085,6 +1085,99 @@ body, .db-shell, .db-main { background: var(--v2-bg); }
 @media (max-width: 1024px) { .kb-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .kbg.on .ic { animation: none; } }
 @media (hover: hover) and (pointer: fine) { #a-detail .tl-i .ia { opacity: 0; max-height: 0; overflow: hidden; margin-top: 0; transition: opacity .15s; } #a-detail .tl-i:hover .ia, #a-detail .tl-i:focus-within .ia, #a-detail .tl-i .ib.open ~ .ia { opacity: 1; max-height: 60px; margin-top: 6px; } }
+
+/* ===== v3: 여유 있는 배치 + 화사한 색 ===== */
+:root { --v2-bg: #FBFAF7; --v2-acc: #0FA3B8; --c-coral: #FF7A59; --c-sun: #FFC23D; --c-mint: #2BB673; --c-sky: #3D8BFD; --c-violet: #7C6CF2; --c-pink: #F25C9B; }
+body, .db-shell, .db-main { background: #FBFAF7; }
+.db-main { max-width: none; padding: 36px 48px 64px; }
+.db-main > .view { max-width: 1400px; }
+.db-section { margin-bottom: 28px; }
+#chip { display: none; }
+.db-topbar { margin-bottom: 20px; }
+.db-topbar .kicker { color: var(--c-coral); }
+.db-card { border-color: #EFEDE8; box-shadow: 0 1px 2px rgba(29,33,41,.04), 0 6px 24px rgba(29,33,41,.04); border-radius: 18px; padding: 24px; }
+.db-menu > a.is-current { background: linear-gradient(90deg, #E7F8FA, #F3FBFC); color: #0B7D8E; }
+.btn.primary { background: linear-gradient(135deg, #0FA3B8, #3D8BFD); color: #fff; border: 0; }
+.btn.primary:hover { filter: brightness(1.05); }
+/* daily hero — bright */
+.dhero { gap: 18px; }
+.hstreak { background: linear-gradient(135deg, #FF8A5B 0%, #FFB547 100%); color: #fff; box-shadow: 0 8px 24px rgba(255,138,91,.28); }
+.hstreak > span { color: rgba(255,255,255,.9); }
+.sdots .sd { color: rgba(255,255,255,.9); }
+.sdots .sd i { background: rgba(255,255,255,.35); }
+.sdots .sd.on i { background: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.35); }
+.sdots .sd.now:not(.on) i { border-color: #fff; }
+.hst { border: 0; }
+.hst:nth-child(2) { background: #E9F8FB; } .hst:nth-child(3) { background: #EEF0FF; } .hst:nth-child(4) { background: #FFF5DD; }
+.hst:nth-child(2) b { color: #0B7D8E; } .hst:nth-child(3) b { color: #5A4BD6; } .hst:nth-child(4) b { color: #B07A00; }
+.dbest { background: linear-gradient(90deg, #FFF1D6, #FFE7DE); }
+/* daily body */
+.dtop { grid-template-columns: 400px minmax(0, 1fr); gap: 24px; }
+.dcal { gap: 2px; }
+.dcal button { aspect-ratio: auto; min-height: 50px; background: transparent !important; border-radius: 12px; padding: 6px 0 4px; align-items: center; justify-content: flex-start; gap: 4px; }
+.dcal button .n { justify-content: center; font-weight: 600; }
+.dcal button .n .rp, .dcal button .n .nxt, .dcal button .c { display: none; }
+.dcal button .dots { justify-content: center; }
+.dcal button .dots .ev { width: 5px; height: 5px; }
+.dcal button:hover { background: #F3F7F8 !important; box-shadow: none; }
+.dcal button.sel { background: linear-gradient(135deg, #0FA3B8, #3D8BFD) !important; box-shadow: 0 4px 14px rgba(15,163,184,.3); }
+.dcal button.sel .n, .dcal button.sel .n span { color: #fff !important; }
+.dcal button.sel .dots .ev { background: #fff !important; }
+.dcal button.today:not(.sel) .n > span:first-child { background: #FFE7DE; color: #D2532E; }
+.dcal-foot { display: none; }
+#d-stats { display: none; }
+.dd-it { border: 0; border-bottom: 1px solid #F1EFEA; border-radius: 0; padding: 14px 4px; background: transparent; }
+.dd-it:last-child { border-bottom: 0; }
+.dd-it .bar { display: none; }
+.dd-it .org { font-size: 15px; }
+@media (hover: hover) and (pointer: fine) { .dd-it .ops { opacity: 0; transition: opacity .15s; } .dd-it:hover .ops, .dd-it:focus-within .ops { opacity: 1; } }
+.chip-type { background: #EEF6FF; color: #2B5FB8; }
+.wform label { background: #FAF9F6; border-radius: 14px; padding: 14px; }
+.wform textarea.ctl { background: #fff; }
+/* folds */
+details.fold { background: #fff; border: 1px solid #EFEDE8; border-radius: 18px; padding: 0; }
+details.fold > summary { cursor: pointer; list-style: none; padding: 18px 24px; font-weight: 800; font-size: 15px; color: #1D2129; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::after { content: '열기 ›'; float: right; font-size: 13px; font-weight: 600; color: #9AA0AA; }
+details.fold[open] > summary::after { content: '접기'; }
+details.fold > .db-card { border: 0; box-shadow: none; padding-top: 0; }
+/* archive split */
+.arc-actions { display: flex; justify-content: flex-end; gap: 8px; margin: -8px 0 18px; }
+.arc-split { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 24px; align-items: start; margin-bottom: 28px; }
+.arc-side { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 10px; padding: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+.arc-side > .ctl { background: #F6F5F1; border-color: transparent; }
+.arc-filt { display: flex; gap: 6px; } .arc-filt select { flex: 1; min-width: 0; }
+.arc-side .pboard { display: flex; flex-direction: column; gap: 4px; }
+.arc-side .pcard { border: 0; border-radius: 12px; padding: 14px; gap: 8px; background: transparent; }
+.arc-side .pcard:hover { background: #F6F5F1; }
+.arc-side .pcard.on { background: linear-gradient(135deg, #E7F8FA, #EEF0FF); box-shadow: inset 3px 0 0 #0FA3B8; }
+.arc-side .pcard .stepper, .arc-side .pcard .steplab, .arc-side .pcard .pf, .arc-side .pcard .rows .k { display: none; }
+.arc-side .pcard .rows { gap: 2px; font-size: 12px; }
+.arc-side .pcard .rows > div:first-child .v { color: #9AA0AA; }
+.arc-side .pcard .pt { font-size: 15px; }
+.arc-right .arc-main { margin: 0; }
+.arc-right #a-detail > .db-card + .db-card, .arc-right #a-detail > * + * { margin-top: 20px; }
+.bigstep span.on { background: linear-gradient(90deg, #BFEFF5, #D7E3FF); }
+.bigstep span.cur { background: linear-gradient(135deg, #0FA3B8, #3D8BFD); color: #fff; }
+.cheer { background: linear-gradient(90deg, #FFF3D6, #FFE9F1); color: #8A4A1A; }
+.mailbar { background: linear-gradient(90deg, #EAF7FB, #EEF0FF); border-color: transparent; }
+@media (max-width: 1100px) { .arc-split, .dtop { grid-template-columns: 1fr; } .arc-side { position: static; max-height: none; } }
+/* kpi */
+#k-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+#k-cards .kgroup, #k-cards .kpi-grid { display: contents; }
+#k-cards .kgroup-h { display: none; }
+.kcard { background: #fff; border: 1px solid #EFEDE8; border-radius: 18px; padding: 20px 22px; box-shadow: 0 1px 2px rgba(29,33,41,.04); }
+.kcard .kf br, .kcard .kf br ~ * { display: none; }
+.kbar { background: #F1EFEA; height: 8px; border-radius: 99px; }
+.kbar i { border-radius: 99px; background: linear-gradient(90deg, #0FA3B8, #3D8BFD); }
+.khero { background: linear-gradient(135deg, #0FA3B8 0%, #3D8BFD 55%, #7C6CF2 100%); box-shadow: 0 10px 30px rgba(61,139,253,.25); }
+.khero p { color: rgba(255,255,255,.88); }
+.khero .btn { margin-top: 10px; background: #fff; color: #1D2129; border: 0; }
+.ring { background: radial-gradient(closest-side, #2C8FE8 78%, transparent 80%), conic-gradient(#fff calc(var(--p) * 1%), rgba(255,255,255,.28) 0); }
+.kbg.on .ic { background: linear-gradient(135deg, #FFF1D6, #FFE0EC); }
+.kb-cnt { color: #D2532E; }
+@media (max-width: 1100px) { #k-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { #k-cards { grid-template-columns: 1fr; } .db-main { padding: 20px 16px 48px; } }
 </style>
 </head>
 <body>
@@ -1161,7 +1254,7 @@ body, .db-shell, .db-main { background: var(--v2-bg); }
       </div>
       <div class="db-section">
         <article class="db-card">
-          <header class="card-head"><div><h2 class="card-title">직접 쓰는 데일리 보고</h2><p class="card-sub">PM마다 완료·진행 중·내일을 직접 적어요 · 저장하면 구글 시트 '보고 작성' 탭에 남아요</p></div>
+          <header class="card-head"><div><h2 class="card-title">✍️ 데일리 보고 쓰기</h2><p class="card-sub">PM마다 완료·진행 중·내일을 직접 적어요 · 저장하면 구글 시트 '보고 작성' 탭에 남아요</p></div>
             <label class="inline-pm">작성자<select class="ctl" id="d-wpm"></select></label></header>
           <details class="dpaste" id="d-paste"><summary>슬랙에 올린 데일리 보고 붙여넣기 <span>'11/30(월) 데일리 보고 · 1. 완료 · 2. 진행 중/지연 · 3. 내일' 형식을 그대로 붙이면 아래 세 칸에 나눠 넣어요</span></summary>
             <textarea class="ctl" id="d-ptext" rows="10" placeholder="11/30(월) 데일리 보고&#10;영업 스프린트 &amp; 주요 진행사항&#10;1. 완료&#10;* 1-1. K-뉴딜 아카데미 파트너기업 모집&#10;   * 범용제안서 작성 완료&#10;2. 진행 중/지연&#10;…&#10;3. 내일&#10;…"></textarea>
@@ -1181,7 +1274,7 @@ body, .db-shell, .db-main { background: var(--v2-bg); }
           <div class="wlist" id="d-wlist"></div>
         </article>
       </div>
-      <div class="db-section">
+      <div class="db-section" hidden>
         <article class="db-card">
           <header class="card-head"><div><h2 class="card-title">슬랙 공유용 데일리 보고</h2><p class="card-sub">직접 쓴 보고와 활동 기록을 합쳐 자동으로 만들어요 · 복사해서 바로 붙여 넣으세요</p></div><button class="btn primary" data-copy="d-report">텍스트 복사</button></header>
           <pre class="report" id="d-report"></pre>
@@ -1270,32 +1363,32 @@ body, .db-shell, .db-main { background: var(--v2-bg); }
       <div class="db-section" id="k-hero"></div>
       <div class="db-section" id="k-cards"></div>
       <div class="db-section" id="k-badges"></div>
-      <div class="db-section">
+      <details class="db-section fold"><summary>📅 활동 달력</summary>
         <article class="db-card">
           <header class="card-head"><div><h2 class="card-title" id="k-cal-title">활동 달력</h2><p class="card-sub" id="k-cal-sub"></p></div>
             <div class="cal-legend" aria-hidden="true"><span>적음</span><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>많음</span></div></header>
           <div class="cal" id="k-cal"></div>
         </article>
-      </div>
+      </details>
       <div class="db-section">
         <article class="db-card">
           <header class="card-head"><div><h2 class="card-title" id="k-year-title">월별 KPI 달성률</h2><p class="card-sub">KPI마다 6개월 흐름 · 진한 막대가 선택한 달 · 점선은 목표</p></div><div class="kleg"><span><i class="b1"></i>실적</span><span><i class="b2"></i>선택한 달</span><span><i class="b3"></i>목표 달성</span><span><i class="gl"></i>목표</span></div></header>
           <div class="kmulti" id="k-year"></div>
         </article>
       </div>
-      <div class="db-section">
+      <details class="db-section fold"><summary>📋 슬랙용 KPI 리포트</summary>
         <article class="db-card">
           <header class="card-head"><div><h2 class="card-title">월간 KPI 리포트</h2><p class="card-sub">이 달 달성률을 개조식으로 정리해요 · 복사해서 슬랙에 바로 붙여 넣으세요</p></div><button class="btn primary" data-copy="k-report">텍스트 복사</button></header>
           <pre class="report" id="k-report"></pre>
         </article>
-      </div>
-      <div class="db-section">
+      </details>
+      <details class="db-section fold" id="k-goalfold"><summary>🎯 목표 설정</summary>
         <article class="db-card">
           <header class="card-head"><div><h2 class="card-title">KPI 목표 설정</h2><p class="card-sub" id="k-goal-sub"></p></div>
             <label class="inline-pm">대상<select class="ctl" id="k-gpm"></select></label></header>
           <form class="kgoal" id="k-goal" autocomplete="off"></form>
         </article>
-      </div>
+      </details>
     </section>
 
     <section class="view" id="view-import">
@@ -1332,24 +1425,14 @@ body, .db-shell, .db-main { background: var(--v2-bg); }
 
     <!-- OVERVIEW (pipeline) -->
     <section class="view" id="view-archive">
-      <div class="toolbar">
-        <label style="flex:1;min-width:220px">검색<input type="search" class="ctl" id="a-q" placeholder="프로젝트, 기관명, 메일·회의록 내용…"></label>
-        <label>담당 PM<select class="ctl" id="a-pm"></select></label>
-        <label>상태<select class="ctl" id="a-st"></select></label>
-        <div class="btn-row"><a class="btn fold-btn" id="a-root" target="_blank" rel="noopener noreferrer" href="#">전체 드라이브 폴더 ↗</a><button class="btn primary" id="a-newp">+ 새 프로젝트</button></div>
-      </div>
-      <div class="db-section"><div class="stat-row" id="a-stats"></div></div>
-      <div class="db-section">
-        <div class="sec-h"><h2>프로젝트 진행 현황</h2><p>카드를 누르면 아래에 그 프로젝트의 타임라인이 열려요 · 막대는 최근 8주 동안 주별로 움직인 횟수예요</p></div>
-        <div class="pboard" id="a-board"></div>
-      </div>
-      <div class="db-section">
-        <article class="db-card">
-          <header class="card-head"><div><h2 class="card-title">전체 타임라인</h2><p class="card-sub">최근 8주와 앞으로 4주 · 점 하나가 자료나 영업 활동 한 건, 빈 동그라미는 잡혀 있는 다음 일정이에요</p></div>
-            <div class="lane-legend" id="a-legend" aria-label="범례"></div></header>
-          <div class="scroll"><div class="lanes" id="a-lanes"></div></div>
-        </article>
-      </div>
+      <div class="arc-actions"><div class="btn-row"><a class="btn fold-btn" id="a-root" target="_blank" rel="noopener noreferrer" href="#">전체 드라이브 폴더 ↗</a><button class="btn primary" id="a-newp">+ 새 프로젝트</button></div></div>
+      <div class="arc-split">
+        <aside class="db-card arc-side">
+          <input type="search" class="ctl" id="a-q" placeholder="프로젝트·기관·메일 검색" aria-label="검색">
+          <div class="arc-filt"><select class="ctl sm" id="a-pm" aria-label="담당 PM"></select><select class="ctl sm" id="a-st" aria-label="상태"></select></div>
+          <div class="pboard" id="a-board"></div>
+        </aside>
+        <div class="arc-right">
       <div class="db-section arc-main" id="a-main">
         <article class="db-card arc-pform" id="a-pcard" hidden>
           <header class="card-head"><div><h2 class="card-title" id="a-ptitle">새 프로젝트</h2><p class="card-sub">이름만 적어도 저장돼요 · 진행 단계를 비워 두면 최근 영업 활동의 단계로 자동 표시해요</p></div></header>
@@ -1386,6 +1469,16 @@ body, .db-shell, .db-main { background: var(--v2-bg); }
           </form>
         </article>
       </div>
+        </div>
+      </div>
+      <div hidden><div class="stat-row" id="a-stats"></div></div>
+      <details class="db-section fold"><summary>🗺️ 전체 타임라인 보기</summary>
+        <article class="db-card">
+          <header class="card-head"><div><h2 class="card-title">전체 타임라인</h2><p class="card-sub">최근 8주와 앞으로 4주 · 점 하나가 자료나 영업 활동 한 건, 빈 동그라미는 잡혀 있는 다음 일정이에요</p></div>
+            <div class="lane-legend" id="a-legend" aria-label="범례"></div></header>
+          <div class="scroll"><div class="lanes" id="a-lanes"></div></div>
+        </article>
+      </details>
       <details class="db-section help-fold"><summary>이 화면 사용법</summary>
         <div class="guide" style="margin-top:12px"><div class="db-tint"><h3><b>1</b>프로젝트 만들기</h3><p>'+ 새 프로젝트'에서 영업 계획 행을 고르면 이름·고객사·담당 PM이 채워져요. '관련 기관 키워드'를 적으면 데일리 보고의 영업 활동이 자동으로 이어져요.</p></div><div class="db-tint"><h3><b>2</b>자료 쌓기</h3><p>프로젝트 카드를 누르고 '+ 자료 추가'로 티로 회의록, 메일, 제안서·기획안을 붙여 넣어요. 파일은 드라이브·티로 링크로 연결해요.</p></div><div class="db-tint"><h3><b>3</b>진행 보기</h3><p>카드의 단계 막대와 '최근 움직임·다음 일정'으로 한눈에 보고, 2주 넘게 움직임이 없으면 '정체'로 표시돼요.</p></div></div>
       </details>
@@ -2285,7 +2378,7 @@ const KEMO = { acts: '📌', meet: '🤝', orgs: '👋', rep: '📝', prop: '�
 function renderKHero(M, pm, vals, g, paceR) {
   const el = document.getElementById('k-hero'); if (!el) return;
   const t = today(), cm = t.slice(0, 7), ks = KPIS.filter(K => +g[K.k] > 0);
-  if (!ks.length) { el.innerHTML = `<div class="khero"><div class="ring" style="--p:0"><b class="en">-</b></div><div><h2>🎯 이번 달 목표를 정해 볼까요?</h2><p>맨 아래 'KPI 목표 설정'에서 목표를 넣으면 진행률과 예측이 나와요</p></div></div>`; return; }
+  if (!ks.length) { el.innerHTML = `<div class="khero"><div class="ring" style="--p:0"><b class="en">-</b></div><div><h2>🎯 이번 달 목표를 정해 볼까요?</h2><p>아래 '🎯 목표 설정'을 열어 목표를 넣으면 진행률과 예측이 나와요</p><button class="btn sm" type="button" onclick="const f=document.getElementById('k-goalfold');f.open=true;f.scrollIntoView({behavior:'smooth'})">목표 넣기</button></div></div>`; return; }
   const ratio = Math.round(ks.reduce((s, K) => s + Math.min(1, vals[K.k] / +g[K.k]), 0) / ks.length * 100);
   const sts = ks.map(K => kStatus(M, vals[K.k], +g[K.k])[0]), good = sts.filter(x => x === 'good' || x === 'ok').length;
   let h, sub;
@@ -2319,7 +2412,7 @@ function renderKpi() {
     return `<article class="kcard"><div class="kh"><span>${KEMO[K.k] || ''} ${esc(K.name)}</span><span class="kst ${cls}">${lab}</span></div>
       <div class="kn en">${v}<small>${K.unit}${goal ? ` / ${goal}${K.unit} · ${Math.round(r * 100)}%` : ''}</small></div>
       <div class="kbar" role="img" aria-label="${esc(K.name)} 달성률 ${goal ? Math.round(r * 100) + '%' : '목표 없음'}"><i style="width:${Math.min(100, r * 100).toFixed(1)}%"></i>${goal && M === cm ? `<b style="left:calc(${(paceR * 100).toFixed(1)}% - 1px)" title="지금쯤 목표"></b>` : ''}</div>
-      <div class="kf">${esc(foot)}<br>${esc(K.help)}</div></article>`; };
+      <div class="kf" title="${esc(K.help)}">${esc(foot)}</div></article>`; };
   document.getElementById('k-cards').innerHTML = KGROUPS.map(([gk, gn, gs]) => { const ks = KPIS.filter(K => K.g === gk);
     return `<div class="kgroup"><div class="kgroup-h"><h3>${gn}</h3><p>${gs}</p></div><div class="kpi-grid${ks.length === 2 ? ' two' : ''}">${ks.map(card).join('')}</div></div>`; }).join('');
   renderKHero(M, pm, vals, g, paceR); renderKBadges(M, pm, vals, g);
