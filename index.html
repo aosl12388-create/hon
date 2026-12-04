@@ -1427,6 +1427,7 @@ function setSync() {
 const API_URL = 'https://script.google.com/macros/s/AKfycbz7aYLsz4dlaZK5KthJVu6C0_iSo3ywliWBRQs3t-JepkANdY_W-xwBPP95H2kByTOyrA/exec';
 let KEY = '', SHEET_URL = '', lastLoad = 0;
 try { const q = new URLSearchParams(location.search).get('k'); if (q) { localStorage.setItem('udi-cell-key', q); history.replaceState(null, '', location.pathname + location.hash); } KEY = localStorage.getItem('udi-cell-key') || ''; } catch (e) {}
+if (!KEY) KEY = 'open'; // 팀 키 없이 접속 (서버도 키 확인 안 함)
 const bar = () => document.getElementById('loadbar');
 async function openFolder(p) {
   const known = p ? FOLDERS[p.id] : FOLDERS.root;
