@@ -57,7 +57,8 @@
   font-weight: 800;
   font-style: normal;
   font-display: swap;
-}</style>
+}body.no-folder .fold-btn { display: none !important; }
+</style>
 <style>:root {
   /* ---- 지면 배수 (기본 1). 포스터는 포맷 CSS에서 --kt도 함께 지정한다. ---- */
   --k: 1;
@@ -1263,7 +1264,7 @@ select.off { background: var(--red-10); }
         <label style="flex:1;min-width:220px">검색<input type="search" class="ctl" id="a-q" placeholder="프로젝트, 기관명, 메일·회의록 내용…"></label>
         <label>담당 PM<select class="ctl" id="a-pm"></select></label>
         <label>상태<select class="ctl" id="a-st"></select></label>
-        <div class="btn-row"><button class="btn primary" id="a-newp">+ 새 프로젝트</button></div>
+        <div class="btn-row"><button class="btn ghost fold-btn" id="a-root">📁 아카이브 폴더 열기</button><button class="btn primary" id="a-newp">+ 새 프로젝트</button></div>
       </div>
       <div class="db-section"><div class="stat-row" id="a-stats"></div></div>
       <div class="db-section">
@@ -1391,7 +1392,7 @@ let LISTS = clone(DEFAULT_LISTS);
 let PLAN = { plan: clone(SNAPSHOT.plan), leadPlan: clone(SNAPSHOT.leadPlan), leadTrack: clone(SNAPSHOT.leadTrack) };
 let ACTS = [];
 let REPORTS = [];
-let PROJECTS = [], DOCS = [], FEAT = [];          // [{id, ...}]
+let PROJECTS = [], DOCS = [], FEAT = [], FOLDERS = {};          // [{id, ...}]
 let UID = null, MODE = 'connecting', CAN_WRITE = true;
 const LKEY = 'udi-cell-local-v2';
 function mergeLists(l) { const out = clone(DEFAULT_LISTS); if (l) for (const k in out) if (Array.isArray(l[k])) out[k] = l[k].filter(x => typeof x === 'string'); return out; }
@@ -1423,6 +1424,15 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbz7aYLsz4dlaZK5KthJVu6C
 let KEY = '', SHEET_URL = '', lastLoad = 0;
 try { const q = new URLSearchParams(location.search).get('k'); if (q) { localStorage.setItem('udi-cell-key', q); history.replaceState(null, '', location.pathname + location.hash); } KEY = localStorage.getItem('udi-cell-key') || ''; } catch (e) {}
 const bar = () => document.getElementById('loadbar');
+async function openFolder(p) {
+  const known = p ? FOLDERS[p.id] : FOLDERS.root;
+  if (known) { window.open(known, '_blank', 'noopener'); return; }
+  const w = window.open('', '_blank'); toast('드라이브 폴더를 준비하고 있어요');
+  try { const j = await api('POST', { action: 'folder', projectId: p ? p.id : '', projectName: p ? p.name : '' });
+    if (!j.url) throw 0; if (p) FOLDERS[p.id] = j.url; else FOLDERS.root = j.url;
+    if (w) { w.opener = null; w.location.href = j.url; } else window.open(j.url, '_blank', 'noopener'); }
+  catch (x) { if (w) w.close(); toast('폴더를 열지 못했어요. 잠시 후 다시 눌러 주세요'); }
+}
 async function api(method, payload) {
   bar().classList.add('on');
   try {
@@ -1439,7 +1449,7 @@ async function load(quiet) {
   if (!KEY) { showGate(); return; }
   try {
     const j = await api('GET');
-    LISTS = mergeLists(j.lists); PLAN = j.plan; ACTS = j.acts || []; REPORTS = j.reports || []; PROJECTS = j.projects || []; DOCS = j.docs || []; FEAT = j.features || []; document.body.classList.toggle('no-upload', !FEAT.includes('upload')); document.body.classList.toggle('no-mail', !FEAT.includes('mail')); SHEET_URL = j.sheetUrl || '';
+    LISTS = mergeLists(j.lists); PLAN = j.plan; ACTS = j.acts || []; REPORTS = j.reports || []; PROJECTS = j.projects || []; DOCS = j.docs || []; FEAT = j.features || []; FOLDERS = j.folders || {}; document.body.classList.toggle('no-folder', !FEAT.includes('folders')); document.body.classList.toggle('no-upload', !FEAT.includes('upload')); document.body.classList.toggle('no-mail', !FEAT.includes('mail')); SHEET_URL = j.sheetUrl || '';
     MODE = 'shared'; lastLoad = Date.now(); hideGate(); setSync(); renderAll();
     const sl = document.getElementById('sheet-link'); if (sl && SHEET_URL.startsWith('https://')) sl.href = SHEET_URL;
   } catch (e) { if (e && e.code === 'key') return; MODE = 'local'; setSync(); if (!quiet) toast('구글 시트에서 데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'); }
@@ -2416,7 +2426,7 @@ function renderArcDetail() {
     plan ? ['매출 예정액', eok(sales(plan)), `영업 계획 No.${plan.no} · 수주 ${plan.when || '-'}`] : ['쌓인 기록', `${I.docs + I.acts}건`, `자료 ${I.docs} · 영업 활동 ${I.acts}`]
   ];
   box.innerHTML = `<article class="db-card"><div class="arc-head"><div><div class="eyebrow">PROJECT</div><h2>${esc(p.name)}</h2><div class="meta">${esc([p.client, p.pm && '담당 ' + p.pm].filter(Boolean).join(' · '))} <span class="pill ${I.health[0]}">${I.health[1]}</span> <span class="pill mute">${esc(I.status)}</span></div></div>
-      <div class="btn-row"><button class="btn primary" data-pact="add">+ 자료 추가</button><button class="btn ghost" data-pact="edit">프로젝트 수정</button><button class="btn ghost" data-pact="del">삭제</button></div></div>
+      <div class="btn-row"><button class="btn primary" data-pact="add">+ 자료 추가</button><button class="btn ghost fold-btn" data-pact="folder">📁 드라이브 폴더</button><button class="btn ghost" data-pact="edit">프로젝트 수정</button><button class="btn ghost" data-pact="del">삭제</button></div></div>
       ${AR.confirm === 'p:' + p.id ? `<div class="confirm">'${esc(p.name)}' 프로젝트와 안에 든 자료 ${I.docs}건을 모두 삭제할까요? 영업 활동 기록은 지워지지 않아요. 되돌릴 수 없어요. <span class="btn-row" style="display:inline-flex;margin-left:8px"><button class="btn danger" data-pact="del-ok">삭제</button><button class="btn" data-pact="del-no">취소</button></span></div>` : ''}
       ${stepBar(I.stage, false)}
       <div class="facts">${facts.map(([k, v, s2]) => `<div><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span><span class="s" title="${esc(s2)}">${esc(s2)}</span></div>`).join('')}</div>
@@ -2450,6 +2460,7 @@ document.getElementById('a-pform').addEventListener('submit', async e => {
   catch (err) { handleWriteError(err); load(true); }
 });
 document.getElementById('a-pcancel').onclick = closePForm;
+document.getElementById('a-root').addEventListener('click', () => openFolder(null));
 document.getElementById('a-newp').onclick = () => openPForm(null);
 // doc form
 function setDHint() { const t = document.getElementById('a-dtype').value; document.getElementById('a-dhint').textContent = DOC_HINT[t] || ''; document.getElementById('a-dirwrap').hidden = t !== '메일'; }
@@ -2524,7 +2535,7 @@ document.getElementById('a-detail').addEventListener('click', async e => {
   if (e.target.closest('[data-mailsync]')) { mailSync(); return; }
   const pb = e.target.closest('[data-pact]'); const p = PROJECTS.find(x => x.id === AR.pid);
   if (pb && p) { const a = pb.dataset.pact;
-    if (a === 'add') openDForm(null); if (a === 'edit') openPForm(p); if (a === 'del') { AR.confirm = 'p:' + p.id; renderArcDetail(); } if (a === 'del-no') { AR.confirm = null; renderArcDetail(); }
+    if (a === 'folder') { openFolder(p); return; } if (a === 'add') openDForm(null); if (a === 'edit') openPForm(p); if (a === 'del') { AR.confirm = 'p:' + p.id; renderArcDetail(); } if (a === 'del-no') { AR.confirm = null; renderArcDetail(); }
     if (a === 'del-ok') { AR.confirm = null; PROJECTS = PROJECTS.filter(x => x.id !== p.id); DOCS = DOCS.filter(d => d.projectId !== p.id); AR.pid = ''; closeDForm(); renderArchive(); renderHeader();
       try { await api('POST', { action: 'deleteProject', id: p.id }); toast('프로젝트를 삭제했어요'); } catch (err) { handleWriteError(err); load(true); } }
     return; }
