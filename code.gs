@@ -1,11 +1,3 @@
-function runScheduleNow(){
-  scheduleColdMails('2026-12-07T10:30:00+09:00');
-  const sh=SpreadsheetApp.openById(SHEET_ID).getSheetByName('콜드메일 발송 대상');
-  const v=sh.getRange(2,1,sh.getLastRow()-1,17).getValues();
-  const ready=v.filter(r=>/@/.test(r[9])&&String(r[11]).trim()=='미발송'&&r[16]);
-  console.log('READY',ready.length,ready.map(r=>r[2]).join(','));
-  console.log('TRIGGERS',ScriptApp.getProjectTriggers().map(t=>t.getHandlerFunction()).join(','));
-}
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
  * 사용법: script.google.com 새 프로젝트에 이 코드를 붙여 넣고 (응답 시트는 SHEET_ID로 연결)
