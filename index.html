@@ -1222,6 +1222,13 @@ details.fold > .db-card { border: 0; box-shadow: none; padding-top: 0; }
 .kbg.on .ic { background: var(--u-warm-bg); }
 .kb-cnt { color: #13707F; }
 .kb.cur .kf { background: var(--u-acc); } .kb .kf { background: var(--accent-20); }
+
+.plan-top { background: var(--u-acc-bg, #EAF5F7); border-radius: 14px; padding: 14px 18px; margin-bottom: 18px; font-size: 14px; color: #3c4650; }
+.plan-top p { margin: 0; } .plan-top a { font-weight: 700; color: #13707F; margin-left: 6px; }
+#pe-card { margin-bottom: 20px; border: 2px solid var(--accent-20, #D3EBEF); }
+.pe-calc { grid-column: 1 / -1; background: #FAF9F6; border-radius: 10px; padding: 10px 14px; font-size: 14px; color: #5E6670; }
+.pe-calc b { color: #1F2429; margin: 0 4px; }
+#t-plan .btn.sm { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -1234,7 +1241,7 @@ details.fold > .db-card { border: 0; box-shadow: none; padding-top: 0; }
       <a href="#kpi" data-v="kpi">월간 KPI</a>
       <a href="#archive" data-v="archive">프로젝트</a>
       <a href="#overview" data-v="overview">영업 계획</a>
-      <div class="menu-tools"><p>도구</p><a href="#import" data-v="import">슬랙 붙여넣기</a><a href="#plan" data-v="plan">영업 계획 시트</a><a href="#lists" data-v="lists">목록 관리</a></div>
+      <div class="menu-tools"><p>도구</p><a href="#import" data-v="import">슬랙 붙여넣기</a><a href="#plan" data-v="plan">영업 계획 수정</a><a href="#lists" data-v="lists">목록 관리</a></div>
     </nav>
     <div class="side-foot"><p class="card-sub"><span class="sync" id="sync"><i></i><span>연결 중…</span></span><br>Univ IMPACT Cell · 27' 영업</p></div>
   </aside>
@@ -1530,6 +1537,7 @@ details.fold > .db-card { border: 0; box-shadow: none; padding-top: 0; }
 
     <section class="view" id="view-overview">
       <div class="guide"><div class="db-tint"><h3><b>1</b>27년 매출 계획 요약</h3><p>구글 시트 '2. Cell 영업 계획' 탭을 그대로 집계해요. 시트 숫자가 바뀌면 이 화면도 바뀌어요.</p></div><div class="db-tint"><h3><b>2</b>예정액 계산법</h3><p>매출(실비) 인식 예정액 = 사업총액(실비) × 27년 진행율 × 수주 확률. 실비율 = 사업실비 예정액 ÷ 매출 인식 예정액이에요.</p></div><div class="db-tint"><h3><b>3</b>표와 막대 읽는 법</h3><p>PM별·분야별 표는 건수와 금액, 막대는 억 원 단위 예정액이에요. 빨간 줄은 목록 관리에 없는 이름이라 확인이 필요한 행이에요.</p></div></div>
+      <div class="arc-actions"><a class="btn primary" href="#plan">✏️ 영업 계획 수정</a></div>
       <div class="db-section"><div class="stat-grid" id="o-stats" style="--stat-cols:5"></div></div>
       <div class="db-section db-grid">
         <article class="db-card col-8"><header class="card-head"><div><h2 class="card-title">PM별 현황</h2><p class="card-sub">리드 트래킹은 주 담당 기준 · 행 순서는 목록 관리 순서</p></div></header><div class="scroll"><table class="db-table" id="t-pm"></table></div></article>
@@ -1546,7 +1554,27 @@ details.fold > .db-card { border: 0; box-shadow: none; padding-top: 0; }
 
     <!-- PLAN -->
     <section class="view" id="view-plan">
-      <div class="db-tint" style="margin-bottom:16px"><h3>이 화면은 구글 시트 내용을 보여줘요</h3><p>영업 계획 수정은 구글 시트 '2. Cell 영업 계획' 탭에서 해 주세요. 저장하면 1분 안에 이 화면과 현황에 반영돼요. <a id="sheet-link" href="#" target="_blank" rel="noopener">구글 시트 열기</a></p></div>
+      <div class="plan-top"><p>행마다 <b>✏️ 수정</b>을 누르면 금액·확률·상태를 바로 고칠 수 있어요. 저장하면 구글 시트 '2. Cell 영업 계획' 탭에 그대로 반영돼요. <a id="sheet-link" href="#" target="_blank" rel="noopener noreferrer">시트 열기 ↗</a></p></div>
+      <article class="db-card" id="pe-card" hidden>
+        <header class="card-head"><div><h2 class="card-title" id="pe-title">영업 계획 수정</h2><p class="card-sub" id="pe-sub"></p></div><button class="btn ghost" type="button" id="pe-close">닫기</button></header>
+        <form class="form" id="pe-form" autocomplete="off">
+          <label>담당 PM<select class="ctl" name="pm"></select></label>
+          <label>고객 유형<select class="ctl" name="ctype"></select></label>
+          <label>재원<select class="ctl" name="fund"></select></label>
+          <label id="pe-catw">분야<select class="ctl" name="cat"></select></label>
+          <label class="span2">고객사(실제)<input class="ctl" name="client" maxlength="200"></label>
+          <label class="span2">프로젝트명<input class="ctl" name="project" maxlength="300"></label>
+          <label>사업총액 (원)<input class="ctl en" name="total" inputmode="numeric" placeholder="예: 200,000,000"></label>
+          <label>실비율 (%)<input class="ctl en" name="rate" inputmode="decimal" placeholder="예: 55"></label>
+          <label>진행율<select class="ctl" name="progress"></select></label>
+          <label>수주 확률<select class="ctl" name="prob"></select></label>
+          <label>상태<select class="ctl" name="status"></select></label>
+          <label>후속 논의<select class="ctl" name="follow"></select></label>
+          <label>수주 예상<select class="ctl" name="when"></select></label>
+          <div class="pe-calc" id="pe-calc"></div>
+          <div class="btn-row span4"><button class="btn primary" type="submit">시트에 저장</button><button class="btn" type="button" id="pe-cancel">취소</button><span class="card-sub" id="pe-state"></span></div>
+        </form>
+      </article>
       <article class="db-card"><header class="card-head"><div><h2 class="card-title">영업 계획 (기존 · 신규)</h2><p class="card-sub">예정액 = 사업총액 × 진행율 × 수주 확률 · 빨간 바탕은 목록 관리에 없는 값</p></div></header>
         <div class="scroll edit"><table class="db-table" id="t-plan"></table></div></article>
       <article class="db-card"><header class="card-head"><div><h2 class="card-title">신규 영업 리드 확보·관리계획</h2><p class="card-sub">매출 미반영 · 실행관리용</p></div></header>
@@ -1685,7 +1713,7 @@ setInterval(() => { if (document.visibilityState === 'visible' && KEY && Date.no
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && KEY && Date.now() - lastLoad > 20000) load(true); });
 
 // ---------- routing ----------
-const VIEWS = { daily: ['DAILY', '데일리'], weekly: ['WEEKLY', '위클리'], kpi: ['MONTHLY KPI', '월간 KPI'], archive: ['PROJECTS', '프로젝트'], import: ['SLACK IMPORT', '슬랙 내용 가져오기'], overview: ['PIPELINE', '영업 계획'], plan: ['PIPELINE DATA', 'Cell 영업 계획'], lists: ['SETTINGS', '목록 관리'] };
+const VIEWS = { daily: ['DAILY', '데일리'], weekly: ['WEEKLY', '위클리'], kpi: ['MONTHLY KPI', '월간 KPI'], archive: ['PROJECTS', '프로젝트'], import: ['SLACK IMPORT', '슬랙 내용 가져오기'], overview: ['PIPELINE', '영업 계획'], plan: ['PIPELINE', '영업 계획 수정'], lists: ['SETTINGS', '목록 관리'] };
 function greet() { const h = new Date().getHours(); return h < 11 ? '좋은 아침이에요 ☀️' : h < 18 ? '좋은 오후예요 👋' : '오늘도 수고 많았어요 🌙'; }
 const TYPE_EMO = [['미팅', '🤝'], ['제안', '📮'], ['견적', '📮'], ['메일', '✉️'], ['이메일', '✉️'], ['전화', '📞'], ['통화', '📞'], ['행사', '🎪'], ['네트워킹', '🎪'], ['방문', '🚶'], ['연락', '💬']];
 function tE(t) { t = String(t || ''); const m = TYPE_EMO.find(([k]) => t.includes(k)); return m ? m[1] : '📌'; }
@@ -2864,9 +2892,9 @@ const pctSel = (v, k, i) => `<span class="en">${Math.round((v || 0) * 100)}%</sp
 const pctSelOld = (v, k, i) => `<select data-k="${k}" data-i="${i}"${CAN_WRITE ? '' : ' disabled'}>` + PCTS.map(x => `<option value="${x}"${Math.abs(x - (v || 0)) < 1e-9 ? ' selected' : ''}>${Math.round(x * 100)}%</option>`).join('') + '</select>';
 function renderPlan() {
   const L = LISTS, P = PLAN.plan, dis = CAN_WRITE ? '' : ' disabled';
-  let h = '<thead><tr><th>No</th><th>PM</th><th>고객 유형</th><th>재원</th><th>분야 / 고객사(계약)</th><th>고객사(실제)</th><th>프로젝트명</th><th class="num">사업총액</th><th class="num">실비율</th><th>진행율</th><th>수주 확률</th><th class="num">매출 예정액</th><th class="num">실비 예정액</th><th>상태</th><th>후속 논의</th><th>수주 예상</th></tr></thead><tbody>';
+  let h = '<thead><tr><th>No</th><th>PM</th><th>고객 유형</th><th>재원</th><th>분야 / 고객사(계약)</th><th>고객사(실제)</th><th>프로젝트명</th><th class="num">사업총액</th><th class="num">실비율</th><th>진행율</th><th>수주 확률</th><th class="num">매출 예정액</th><th class="num">실비 예정액</th><th>상태</th><th>후속 논의</th><th>수주 예상</th><th></th></tr></thead><tbody>';
   [['기존 영업 계획건', true], ['신규 영업 계획건', false]].forEach(([t, ex]) => {
-    h += `<tr class="sec-row"><td colspan="16">${t}</td></tr>`;
+    h += `<tr class="sec-row"><td colspan="17">${t}</td></tr>`;
     P.forEach((p, i) => { if (!!p.existing !== ex) return;
       h += `<tr><td class="en">${esc(p.no)}</td><td>${sel(L.pm, p.pm, 'pm', i)}</td><td>${sel(L.ctype, p.ctype, 'ctype', i)}</td><td>${sel(L.fund, p.fund, 'fund', i)}</td>
       <td>${ex ? esc(p.contract) : sel(L.cat, p.cat, 'cat', i)}</td><td class="wrap">${esc(p.client)}</td><td class="wrap">${esc(p.project)}</td>
@@ -2874,7 +2902,7 @@ function renderPlan() {
       <td class="num en">${((p.rate || 0) * 100).toFixed(1)}%</td>
       <td>${pctSel(p.progress, 'progress', i)}</td><td>${pctSel(p.prob, 'prob', i)}</td>
       <td class="num en" id="r-${i}">${won(sales(p))}</td><td class="num en" id="s-${i}">${won(scost(p))}</td>
-      <td>${sel(L.status, p.status, 'status', i)}</td><td>${sel(L.follow, p.follow, 'follow', i)}</td><td>${sel(MONTHS, p.when, 'when', i)}</td></tr>`; });
+      <td>${sel(L.status, p.status, 'status', i)}</td><td>${sel(L.follow, p.follow, 'follow', i)}</td><td>${sel(MONTHS, p.when, 'when', i)}</td><td>${CAN_WRITE && p.row ? `<button class="btn sm" data-pedit="${i}">✏️ 수정</button>` : ''}</td></tr>`; });
   });
   document.getElementById('t-plan').innerHTML = h + '</tbody>';
   const lead = (id, arr, key, labels) => {
@@ -2886,6 +2914,38 @@ function renderPlan() {
   lead('t-leadplan', PLAN.leadPlan, 'leadPlan', ['분야', '대상 기관', '실행 계획']);
   lead('t-leadtrack', PLAN.leadTrack, 'leadTrack', ['기관·분야', '대상 사업·접점', '후속 액션', '근거']);
 }
+let PE = -1;
+const PE_opts = (list, v, blank) => (blank || !v ? '<option value=""></option>' : '') + (v && !list.includes(v) ? `<option value="${esc(v)}" selected>${esc(v)}</option>` : '') + list.map(x => `<option value="${esc(x)}"${x === v ? ' selected' : ''}>${esc(x)}</option>`).join('');
+const PE_pct = v => PCTS.map(x => `<option value="${x}"${Math.abs(x - (v || 0)) < 1e-9 ? ' selected' : ''}>${Math.round(x * 100)}%</option>`).join('');
+function peNum(v) { const n = Number(String(v || '').replace(/[^\d.]/g, '')); return isFinite(n) ? n : 0; }
+function peCalc() { const f = document.getElementById('pe-form'), total = peNum(f.total.value), rate = peNum(f.rate.value) / 100, p = { total, rate, progress: +f.progress.value, prob: +f.prob.value };
+  document.getElementById('pe-calc').innerHTML = `매출 인식 예정액 <b class="en">${won(sales(p))}</b> · 사업실비 예정액 <b class="en">${won(scost(p))}</b>`; }
+function openPE(i) { const p = PLAN.plan[i]; if (!p) return; PE = i; const f = document.getElementById('pe-form'), L = LISTS;
+  document.getElementById('pe-title').textContent = `✏️ No.${p.no} ${p.project || p.client || ''}`.trim();
+  document.getElementById('pe-sub').textContent = (p.existing ? '기존 영업 계획건' : '신규 영업 계획건') + ` · 시트 ${p.row}행`;
+  f.pm.innerHTML = PE_opts(L.pm, p.pm); f.ctype.innerHTML = PE_opts(L.ctype, p.ctype, true); f.fund.innerHTML = PE_opts(L.fund, p.fund, true);
+  const cw = document.getElementById('pe-catw'); cw.firstChild.textContent = p.existing ? '계약 고객사' : '분야';
+  if (p.existing) { cw.querySelector('select').outerHTML = `<input class="ctl" name="cat" maxlength="200">`; f.cat.value = p.contract || ''; }
+  else { if (f.cat.tagName !== 'SELECT') f.cat.outerHTML = '<select class="ctl" name="cat"></select>'; f.cat.innerHTML = PE_opts(L.cat, p.cat, true); }
+  f.client.value = p.client || ''; f.project.value = p.project || ''; f.total.value = p.total ? won(p.total) : ''; f.rate.value = p.rate ? (p.rate * 100).toFixed(1).replace(/\.0$/, '') : '';
+  f.progress.innerHTML = PE_pct(p.progress); f.prob.innerHTML = PE_pct(p.prob);
+  f.status.innerHTML = PE_opts(L.status, p.status, true); f.follow.innerHTML = PE_opts(L.follow, p.follow, true); f.when.innerHTML = PE_opts(MONTHS, p.when, true);
+  document.getElementById('pe-state').textContent = ''; peCalc();
+  const c = document.getElementById('pe-card'); c.hidden = false; c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function closePE() { PE = -1; document.getElementById('pe-card').hidden = true; }
+document.getElementById('pe-close').onclick = closePE; document.getElementById('pe-cancel').onclick = closePE;
+document.getElementById('pe-form').addEventListener('input', peCalc);
+document.getElementById('pe-form').addEventListener('change', peCalc);
+document.getElementById('pe-form').addEventListener('submit', async e => { e.preventDefault(); const p = PLAN.plan[PE]; if (!p || !CAN_WRITE) return;
+  const f = e.target, total = peNum(f.total.value), rate = peNum(f.rate.value) / 100;
+  if (rate > 1) { toast('실비율은 0~100% 사이로 넣어 주세요'); return; }
+  const fields = { pm: f.pm.value, ctype: f.ctype.value, fund: f.fund.value, cat: f.cat.value, client: f.client.value.trim(), project: f.project.value.trim(), total, cost: Math.round(total * rate), progress: +f.progress.value, prob: +f.prob.value, status: f.status.value, follow: f.follow.value, when: f.when.value };
+  const st = document.getElementById('pe-state'); st.textContent = '시트에 저장하는 중…';
+  try { const j = await api('POST', { action: 'savePlan', row: p.row, no: p.no, fields });
+    if (!j.ok) { st.textContent = j.error === 'moved' ? '시트에서 행 위치가 바뀌었어요. 새로고침 후 다시 해 주세요' : '저장하지 못했어요'; return; }
+    closePE(); await load(true); toast(j.skipped && j.skipped.length ? `저장했어요 · 수식 칸(${j.skipped.length}개)은 시트 계산을 그대로 뒀어요` : `No.${p.no} 영업 계획을 저장했어요`); }
+  catch (x) { st.textContent = ''; handleWriteError(x); } });
+document.getElementById('view-plan').addEventListener('click', e => { const b = e.target.closest('[data-pedit]'); if (b) openPE(+b.dataset.pedit); });
 document.getElementById('view-plan').addEventListener('change', e => {
   const t = e.target, k = t.dataset.k, i = +t.dataset.i; if (!k || !CAN_WRITE) return;
   if (k.startsWith('lead')) { const [arr, f] = k.split('.'), row = PLAN[arr][i]; if (f.startsWith('co')) row.co[+f.slice(2)] = t.value; else row[f] = t.value; t.classList.remove('off'); }
