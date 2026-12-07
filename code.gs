@@ -1,16 +1,3 @@
-function runAckSetupNow(){
-  const sh=SpreadsheetApp.openById(SHEET_ID).getSheetByName('콜드메일 본문');
-  const v=sh.getDataRange().getValues();
-  const put=(k,val)=>{const i=v.findIndex(r=>String(r[0]).trim()===k); if(i>=0) sh.getRange(i+1,2).setValue(val); else sh.appendRow([k,val]);};
-  put('제목 (접수 확인)',ACK_SUBJECT); put('본문 (접수 확인)',ACK_BODY);
-  const d={name:'홍성훈',company:'[미리보기] 테스트기업',jobs:'콘텐츠 기획, 디자인',count:'2',when:'2027 상반기',email:NOTIFY_EMAIL};
-  const t=ackTemplate_(); console.log('SUBJ '+t.subj);
-  // 미리보기는 본인에게만
-  const map={'{담당자명}':d.name,'{기업명}':d.company,'{희망 직무}':d.jobs,'{희망 인원}':d.count,'{희망 시기}':d.when,'{접수 일시}':'2026-12-07 16:20'};
-  const fill=s=>Object.keys(map).reduce((a,k)=>a.split(k).join(map[k]),s);
-  MailApp.sendEmail({to:NOTIFY_EMAIL,subject:'[미리보기] '+fill(t.subj),body:fill(t.body),htmlBody:mailHtml_(fill(t.body)),name:'유디임팩트 홍성훈'});
-  console.log('PREVIEW SENT');
-}
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
  * 사용법: script.google.com 새 프로젝트에 이 코드를 붙여 넣고 (응답 시트는 SHEET_ID로 연결)
