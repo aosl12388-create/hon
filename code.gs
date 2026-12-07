@@ -1,10 +1,10 @@
 function runQReadNow(){
   const ss=SpreadsheetApp.openById(SHEET_ID);
-  const a=ss.getSheetByName('궁금한 점 모음'); console.log('ASK '+JSON.stringify(a?a.getDataRange().getDisplayValues():null));
-  const r=ss.getSheetByName('수요조사 응답').getDataRange().getDisplayValues(); console.log('RESP '+JSON.stringify(r));
+  const a=ss.getSheetByName('궁금한 점 모음').getDataRange().getDisplayValues().filter(r=>r[1]); console.log('ASK '+JSON.stringify(a));
+  const r=ss.getSheetByName('수요조사 응답').getDataRange().getDisplayValues().slice(1); r.forEach(x=>console.log('RESP '+x[1]+' | 유형 '+x[3]+' | 피보험자 '+x[4]+' | 인원 '+x[6]+' | Q: '+x[12]));
   const t=ss.getSheetByName('콜드메일 발송 대상').getDataRange().getDisplayValues();
   t.slice(1).forEach((x,i)=>{ if(String(x[13]).trim()&&!/^청년 선호|^12\/4 이동|^리마인드|데일리 자동/.test(x[13])) console.log('MEMO R'+(i+2)+' '+x[2]+' | '+x[13]); });
-  const q=ss.getSheetByName('Q&A'); console.log('QA '+(q?q.getLastRow()-1:'none'));
+  const q=ss.getSheetByName('Q&A').getDataRange().getDisplayValues().slice(1); q.forEach(x=>console.log('QA '+x[1]+' | '+x[2]+' => '+x[3]));
 }
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
