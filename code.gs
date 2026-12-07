@@ -1,14 +1,3 @@
-function runPreviewNow(){
-  const ss=SpreadsheetApp.openById(SHEET_ID);
-  const m=ss.getSheetByName('콜드메일 본문').getDataRange().getValues();
-  const get=k=>{const r=m.find(x=>String(x[0]).trim()===k); return r?String(r[1]):'';};
-  const f1=s=>s.split('{기업명}').join('테스트기업').split('{개인 링크}').join(SITE_URL+'/?c=test00');
-  MailApp.sendEmail({to:NOTIFY_EMAIL,subject:'[테스트] '+f1(get('제목 (리마인드)')),body:f1(get('본문 (리마인드)')),htmlBody:mailHtml_(f1(get('본문 (리마인드)'))),name:'유디임팩트 홍성훈'});
-  const t=ackTemplate_(); const map={'{담당자명}':'홍성훈','{기업명}':'테스트기업','{희망 직무}':'콘텐츠 기획, 디자인','{희망 인원}':'2','{희망 시기}':'2027 상반기','{접수 일시}':Utilities.formatDate(new Date(),'Asia/Seoul','yyyy-MM-dd HH:mm')};
-  const f2=s=>Object.keys(map).reduce((a,k)=>a.split(k).join(map[k]),s);
-  MailApp.sendEmail({to:NOTIFY_EMAIL,subject:'[테스트] '+f2(t.subj),body:f2(t.body),htmlBody:mailHtml_(f2(t.body)),name:'유디임팩트 홍성훈',replyTo:NOTIFY_EMAIL});
-  console.log('SENT2');
-}
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
  * 사용법: script.google.com 새 프로젝트에 이 코드를 붙여 넣고 (응답 시트는 SHEET_ID로 연결)
