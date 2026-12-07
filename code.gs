@@ -1,10 +1,3 @@
-function runRemindScheduleNow(){
-  scheduleReminders('2026-12-08T11:00:00+09:00');
-  const ss=SpreadsheetApp.openById(SHEET_ID); const v=ss.getSheetByName('콜드메일 발송 대상').getRange(2,1,ss.getSheetByName('콜드메일 발송 대상').getLastRow()-1,23).getValues();
-  let n=0; v.forEach(r=>{const d=r[12] instanceof Date?Utilities.formatDate(r[12],'Asia/Seoul','yyyy-MM-dd'):String(r[12]); if(r[11]==='발송 완료'&&d.indexOf(REMIND_FOR_DATE)===0&&!String(r[14]).trim()&&!String(r[22]).trim()&&!/수신거부|리마인드 발송/.test(String(r[13]))) n++;});
-  console.log('READY_REMIND '+n);
-  console.log('TRIG '+ScriptApp.getProjectTriggers().map(g=>g.getHandlerFunction()).join(', '));
-}
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
  * 사용법: script.google.com 새 프로젝트에 이 코드를 붙여 넣고 (응답 시트는 SHEET_ID로 연결)
