@@ -14,6 +14,7 @@
   --warn:#b5541c; --warn-l:#fbeee5; --ok:#2f7a4b; --ok-l:#e7f3eb;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px;line-height:1.55;word-break:keep-all}
 .num{font-family:Montserrat,"Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -78,6 +79,38 @@ section[hidden]{display:none}
 .funnel div{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px;border-radius:8px;background:var(--teal-l)}
 .funnel div strong{font-size:20px}
 .empty{color:var(--sub);padding:28px 0;text-align:center}
+.kpi .s{font-size:12px;color:var(--sub);margin-top:2px}
+.row{display:grid;gap:16px;margin-bottom:16px}
+.row.c2{grid-template-columns:1.3fr 1fr}.row.c3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1000px){.row.c2,.row.c3{grid-template-columns:1fr}}
+.todo{display:flex;flex-direction:column;gap:8px}
+.todo button{display:flex;align-items:center;gap:10px;text-align:left;background:var(--bg);border:1px solid transparent;border-radius:8px;padding:10px 12px;width:100%}
+.todo button:hover{border-color:var(--teal-m)}
+.todo .cnt{font-size:18px;font-weight:700;min-width:34px;color:var(--teal)}
+.todo .cnt.w{color:var(--warn)}
+.todo .lb{flex:1}
+.todo .go{color:var(--sub);font-size:12px}
+.sched{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;font-size:12.5px;color:var(--sub);display:flex;flex-direction:column;gap:4px}
+.sched b{color:var(--ink);font-weight:600}
+.dbar{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;font-size:12px;margin-bottom:8px}
+.dbar .ln{display:flex;flex-direction:column;gap:3px}
+.dbar .ln span{display:flex;align-items:center;gap:6px}
+.dbar .ln i{display:block;height:8px;border-radius:3px;background:var(--teal);min-width:2px}
+.dbar .ln i.c{background:var(--teal-m)}.dbar .ln i.r{background:var(--warn)}
+.legend span.c::before{background:var(--teal-m)}
+.mini{width:100%;font-size:12.5px}
+.mini th,.mini td{padding:7px 8px}
+.mini th{position:static;background:none;border-bottom:1px solid var(--line)}
+.dist{display:flex;flex-direction:column;gap:7px}
+.dist div{display:grid;grid-template-columns:110px 1fr 28px;gap:8px;align-items:center;font-size:12.5px}
+.dist div span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dist i{display:block;height:10px;border-radius:3px;background:var(--teal)}
+.feed{display:flex;flex-direction:column;max-height:330px;overflow:auto}
+.feed div{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.feed div:last-child{border:0}
+.feed .act{color:var(--sub)}
+.feed .act.s{color:var(--ok);font-weight:600}.feed .act.c{color:var(--teal);font-weight:600}
+.scroll{max-height:330px;overflow:auto}
 
 /* 표 */
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
@@ -89,7 +122,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{background:#fafbfb;font-size:12px;color:var(--sub);font-weight:600;position:sticky;top:0;white-space:nowrap}
 tr:last-child td{border-bottom:0}
-td.n{text-align:right}
+td.n,th.n{text-align:right}
 .pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11.5px;font-weight:600;background:#eef1f2;color:var(--sub);white-space:nowrap}
 .pill.ok{background:var(--ok-l);color:var(--ok)}
 .pill.warn{background:var(--warn-l);color:var(--warn)}
@@ -164,11 +197,24 @@ dialog::backdrop{background:rgba(10,25,32,.45)}
 
     <section id="ov" hidden>
       <div class="kpis" id="kpis"></div>
-      <div class="grid2">
+      <div class="row c2">
+        <div class="card"><h2>할 일</h2><div class="todo" id="todo"></div><div class="sched" id="sched"></div></div>
         <div class="card"><h2>일자별 현황<span class="hint">최근 14일</span></h2>
-          <div class="legend"><span>방문</span><span class="r">응답</span></div>
-          <div class="bars" id="daily"></div></div>
+          <div class="legend"><span>방문</span><span class="c">방문 기업</span><span class="r">응답</span></div>
+          <div id="daily"></div></div>
+      </div>
+      <div class="row c2">
+        <div class="card"><h2>발송 회차별 성과<span class="hint">발송일 기준</span></h2><div class="scroll"><table class="mini" id="batch"></table></div></div>
         <div class="card"><h2>콜드메일 전환</h2><div class="funnel" id="funnel"></div></div>
+      </div>
+      <div class="row c2">
+        <div class="card"><h2>관심 기업<span class="hint">방문했지만 아직 응답 전 · 후속 연락 후보</span></h2><div class="scroll"><table class="mini" id="warm"></table></div></div>
+        <div class="card"><h2>최근 활동<span class="hint">방문·클릭·제출</span></h2><div class="feed" id="feed"></div></div>
+      </div>
+      <div class="row c3">
+        <div class="card"><h2>희망 직무</h2><div class="dist" id="dJobs"></div></div>
+        <div class="card"><h2>기업 유형</h2><div class="dist" id="dType"></div></div>
+        <div class="card"><h2>희망 시기</h2><div class="dist" id="dWhen"></div></div>
       </div>
     </section>
 
@@ -289,28 +335,87 @@ function showTab(t){
 function render(){ renderOv(); renderQs(); renderRs(); renderCm(); renderQa(); }
 
 function renderOv(){
-  const d = DATA, cold = d.cold;
-  const sent = cold.filter(c => c.status === '발송 완료').length;
+  const d = DATA, cold = d.cold, today = d.now.slice(0, 10);
+  const sentList = cold.filter(c => c.status === '발송 완료');
+  const sent = sentList.length;
   const visited = cold.filter(c => c.visits > 0).length;
   const clicked = cold.filter(c => c.clicks > 0).length;
   const viaLink = cold.filter(c => c.submitted).length;
   const people = d.responses.reduce((a, r) => a + (parseInt(r.count) || 0), 0);
   const need = d.questions.filter(q => q.need).length;
   const lois = d.responses.filter(r => r.lois === '발송 완료').length;
-  const k = (label, v, unit, cls) => `<div class="kpi ${cls||''}"><div class="k">${label}</div><div class="v num">${v}<small>${unit}</small></div></div>`;
-  $('#kpis').innerHTML = k('응답 기업', d.responses.length, '곳') + k('희망 인원 합계', people, '명') + k('답변이 필요한 문의', need, '건', need ? 'alert' : '')
-    + k('콜드메일 발송', sent, '곳') + k('링크 방문 기업', visited, '곳') + k('참여의향서 발송', lois, '곳');
+  const loir = d.responses.filter(r => r.loir === '회신 완료').length;
+  const todayResp = d.responses.filter(r => r.at.slice(0, 10) === today).length;
+  const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '-';
+  const batches = {}; sentList.forEach(c => { const k = String(c.sentAt).slice(0, 10) || '-'; (batches[k] = batches[k] || []).push(c); });
+  const batchTxt = Object.keys(batches).sort().map(k => k.slice(5).replace('-', '/') + ' ' + batches[k].length).join(' · ');
+  const k = (label, v, unit, sub, cls) => `<div class="kpi ${cls||''}"><div class="k">${label}</div><div class="v num">${v}<small>${unit}</small></div><div class="s">${sub||'&nbsp;'}</div></div>`;
+  $('#kpis').innerHTML =
+      k('응답 기업', d.responses.length, '곳', todayResp ? '오늘 +' + todayResp + '곳' : '오늘 신규 없음')
+    + k('희망 인원 합계', people, '명', d.responses.length ? '기업당 평균 ' + (people / d.responses.length).toFixed(1) + '명' : '')
+    + k('답변이 필요한 문의', need, '건', '전체 문의 ' + d.questions.length + '건', need ? 'alert' : '')
+    + k('콜드메일 발송', sent, '곳', batchTxt)
+    + k('링크 방문 기업', visited, '곳', '발송 대비 ' + pct(visited, sent))
+    + k('참여의향서', lois, '곳 발송', '회신 ' + loir + '곳 · 미발송 ' + (d.responses.length - lois) + '곳');
+
+  // 할 일
+  const warm = cold.filter(c => (c.visits > 0 || c.clicks > 0) && !c.submitted && !c.resp);
+  const todo = [
+    [need, '답변이 필요한 문의', 'qs', true],
+    [d.responses.length - lois, '참여의향서를 아직 안 보낸 응답 기업', 'rs', false],
+    [warm.length, '방문했지만 응답 전인 관심 기업 (후속 연락 후보)', 'warm', false]];
+  $('#todo').innerHTML = todo.map(([n, l, t, w]) => `<button type="button" data-go="${t}"><span class="cnt num ${w && n ? 'w' : ''}">${n}</span><span class="lb">${l}</span><span class="go">보기 ›</span></button>`).join('');
+  const sc = d.schedule || {}, sl = [];
+  if (sc.remind) sl.push(`<span>예약 · <b>${esc(sc.remind.at || '예약됨')}</b> 리마인드 메일 <b>${sc.remind.targets}곳</b> (${esc(sc.remind.forDate.slice(5).replace('-', '/'))} 1차 발송분 중 미응답)</span>`);
+  if (sc.coldmail) sl.push('<span>예약 · 콜드메일 발송 대기 중</span>');
+  if (sc.dailyStats) sl.push('<span>매일 오전 8시 · 일자별 현황 시트 갱신 (이 화면은 열 때마다 최신)</span>');
+  $('#sched').innerHTML = sl.join('') || '<span>예약된 작업이 없습니다.</span>';
+
+  // 일자별
   const days = d.daily.slice(-14);
   const max = Math.max(1, ...days.map(r => +r[1] || 0));
   $('#daily').innerHTML = days.length ? days.map(r => {
-    const v = +r[1] || 0, n = +r[3] || 0;
-    return `<div class="bar"><span class="num muted">${esc(r[0].slice(5))}</span><div class="t" title="방문 ${v} · 응답 ${n}"><i style="width:${v/max*100}%"></i><b style="width:${Math.min(n/max*100,100)}%"></b></div><span class="num" style="text-align:right">${v} / ${n}</span></div>`;
-  }).join('') : '<div class="empty">아직 기록이 없습니다.</div>';
-  const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '-';
-  $('#funnel').innerHTML = [['메일 발송', sent, ''], ['링크 방문', visited, pct(visited, sent)], ['참여 버튼 클릭', clicked, pct(clicked, sent)], ['링크로 제출', viaLink, pct(viaLink, sent)]]
+    const v = +r[1] || 0, c = +r[2] || 0, n = +r[3] || 0;
+    return `<div class="dbar"><span class="num muted">${esc(r[0].slice(5).replace('-', '/'))}</span><div class="ln">
+      <span><i style="width:${v/max*85}%"></i><b class="num">${v}</b></span>
+      <span><i class="c" style="width:${c/max*85}%"></i><b class="num">${c}</b></span>
+      <span><i class="r" style="width:${n/max*85}%"></i><b class="num">${n}</b></span></div></div>`;
+  }).join('') + `<div class="muted" style="font-size:12px;margin-top:6px">누적 응답 ${esc(days[days.length-1][4])}곳</div>` : '<div class="empty">아직 기록이 없습니다.</div>';
+
+  // 회차별
+  const keys = Object.keys(batches).sort().reverse();
+  $('#batch').innerHTML = '<tr><th>발송일</th><th class="n">발송</th><th class="n">방문</th><th class="n">방문률</th><th class="n">클릭</th><th class="n">제출</th></tr>' +
+    (keys.map(kk => { const b = batches[kk], v = b.filter(c => c.visits > 0).length, cl = b.filter(c => c.clicks > 0).length, sb = b.filter(c => c.submitted || c.resp).length;
+      return `<tr><td class="num">${esc(kk.slice(5).replace('-', '/'))}</td><td class="n num">${b.length}</td><td class="n num">${v}</td><td class="n num">${pct(v, b.length)}</td><td class="n num">${cl}</td><td class="n num">${sb}</td></tr>`; }).join('')
+    || '<tr><td colspan="6" class="empty">발송 기록이 없습니다.</td></tr>');
+  $('#funnel').innerHTML = [['메일 발송', sent, ''], ['링크 방문', visited, pct(visited, sent)], ['참여 버튼 클릭', clicked, pct(clicked, sent)], ['링크로 제출', viaLink, pct(viaLink, sent)], ['전체 응답 (링크 외 포함)', d.responses.length, '']]
     .map(([l, v, p]) => `<div><span>${l}</span><span><strong class="num">${v}</strong> <span class="muted num">${p}</span></span></div>`).join('');
+
+  // 관심 기업
+  warm.sort((a, b) => (b.clicks - a.clicks) || (b.visits - a.visits) || String(b.lastVisit).localeCompare(String(a.lastVisit)));
+  $('#warm').innerHTML = '<tr><th>기업</th><th class="n">방문</th><th class="n">클릭</th><th>마지막 방문</th></tr>' +
+    (warm.map(c => `<tr><td><strong>${esc(c.company)}</strong><div class="muted" style="font-size:11.5px">${esc(c.email)}</div></td><td class="n num">${c.visits}</td><td class="n num">${c.clicks || '<span class="muted">0</span>'}</td><td class="num muted">${esc(String(c.lastVisit).slice(5,16))}</td></tr>`).join('')
+    || '<tr><td colspan="4" class="empty">아직 없습니다.</td></tr>');
+
+  // 최근 활동
+  const actCls = a => /제출/.test(a) ? 's' : /클릭/.test(a) ? 'c' : '';
+  $('#feed').innerHTML = (d.activity || []).map(a => `<div><span class="num muted">${esc(a.at.slice(5,16))}</span><span><strong>${esc(a.company)}</strong> <span class="act ${actCls(a.action)}">${esc(a.action)}</span></span></div>`).join('')
+    || '<div class="empty">아직 활동이 없습니다.</div>';
+
+  // 분포
+  const dist = (el, arr) => { const m = {}; arr.forEach(x => { x = String(x).trim(); if (x) m[x] = (m[x] || 0) + 1; });
+    const e = Object.entries(m).sort((a, b) => b[1] - a[1]); const mx = Math.max(1, ...e.map(x => x[1]));
+    $(el).innerHTML = e.map(([kk, v]) => `<div><span title="${esc(kk)}">${esc(kk)}</span><i style="width:${v/mx*100}%"></i><span class="num">${v}</span></div>`).join('') || '<div class="empty" style="display:block">응답이 없습니다.</div>'; };
+  dist('#dJobs', d.responses.flatMap(r => String(r.jobs).split(/,\s*/)));
+  dist('#dType', d.responses.map(r => r.type));
+  dist('#dWhen', d.responses.map(r => r.when));
+
   const b = $('#qBadge'); b.hidden = !need; b.textContent = need;
 }
+$('#todo').addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (!g) return;
+  if (g.dataset.go === 'warm') { $('#warm').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  if (g.dataset.go === 'qs') $('#qFilter').value = 'need', renderQs();
+  showTab(g.dataset.go); });
 
 function renderQs(){
   const f = $('#qFilter').value;
@@ -396,7 +501,7 @@ $('#dlgForm').addEventListener('submit', async e => {
 function openReply(row){
   const q = DATA.questions.find(x => x.row === row); if (!q) return;
   $('#dlgTitle').textContent = q.company + ' 문의 답변'; $('#dlgOk').textContent = '메일 보내기';
-  const body = `안녕하세요, ${q.name ? q.name + ' 님' : q.company + ' 담당자님'}.\n유디임팩트 홍성훈 PM입니다.\n\n수요조사에 남겨 주신 문의에 답변드립니다.\n\n" ${q.q.replace(/\n/g, ' ')} "\n\n(답변을 적어 주세요)` + SIGN;
+  const body = `안녕하세요, ${q.name ? q.name + ' 님' : q.company + ' 담당자님'}.\n유디임팩트 홍성훈 PM입니다.\n\n수요조사에 남겨 주신 문의에 답변드립니다.\n\n"${q.q.replace(/\n/g, ' ')}"\n\n(답변을 적어 주세요)` + SIGN;
   $('#dlgBody').innerHTML = `
     <div class="orig"><strong>${esc(q.name)} · ${esc(q.email)}</strong>\n${esc(q.q)}</div>
     <label class="field"><span>받는 사람</span><input id="rTo" value="${esc(q.email)}"></label>
@@ -409,7 +514,11 @@ function openReply(row){
       <label class="field"><span>답변 (자동답변 메일에 그대로 들어갑니다)</span><textarea id="qaA" rows="4"></textarea></label>
       <label class="field"><span>키워드 (쉼표로 구분)</span><input id="qaKw" placeholder="예: 업무별, 직무별, 1명씩"></label>
     </div>
-    <p class="muted" style="font-size:12.5px;margin:6px 0 0">shhong@udimpact.ai 이름으로 나가고, 같은 메일이 숨은참조로 내 메일함에도 옵니다.</p>`;
+    <p class="muted" style="font-size:12.5px;margin:6px 0 0">shhong@udimpact.ai 이름으로 나가고, 같은 메일이 숨은참조로 내 메일함에도 옵니다.</p>
+    <button class="btn sm ghost" type="button" id="rTest" style="margin-top:10px">나에게 테스트 발송</button> <span class="muted" style="font-size:12px" id="rTestMsg">제목 앞에 [테스트]가 붙어 내 메일로만 가고, 기록은 남지 않습니다.</span>`;
+  $('#rTest').addEventListener('click', async ev => { const b = ev.target; b.disabled = true; $('#rTestMsg').textContent = '보내는 중…';
+    try { const r = await api('replyTest', { subject: $('#rSub').value.trim(), body: $('#rBody2').value }); if (!r.ok) throw new Error(r.error);
+      $('#rTestMsg').textContent = r.to + '로 보냈습니다. 메일함에서 확인해 보세요.'; } catch(err) { $('#rTestMsg').textContent = err.message; } finally { b.disabled = false; } });
   $('#rQa').addEventListener('change', e => $('#rQaBox').hidden = !e.target.checked);
   dlgAction = async () => {
     const bodyTxt = $('#rBody2').value;
