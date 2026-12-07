@@ -1,21 +1,10 @@
-function runDiagNow(){
+function runDiag2Now(){
   const ss=SpreadsheetApp.openById(SHEET_ID);
-  const t=ss.getSheetByName('콜드메일 발송 대상');
-  const v=t.getDataRange().getValues();
-  console.log('HEAD '+JSON.stringify(v[0]));
-  const cnt={}; const first=[];
-  v.slice(1).forEach((r,i)=>{ const s=String(r[11]); const d=r[12] instanceof Date?Utilities.formatDate(r[12],'Asia/Seoul','yyyy-MM-dd HH:mm'):String(r[12]);
-    const k=s+'|'+d.slice(0,10); cnt[k]=(cnt[k]||0)+1;
-    if(s==='발송 완료') first.push((i+2)+'\t'+r[2]+'\t'+r[9]+'\t'+d+'\t'+r[13]+'\t'+r[16]); });
-  console.log('CNT '+JSON.stringify(cnt));
-  console.log('SENT\n'+first.join('\n'));
-  console.log('TRIG '+ScriptApp.getProjectTriggers().map(g=>g.getHandlerFunction()+':'+g.getEventType()).join(', '));
   const m=ss.getSheetByName('콜드메일 본문').getDataRange().getValues();
-  console.log('BODYKEYS '+m.map(r=>r[0]).join(' / '));
-  const sub=m.find(r=>r[0]==='제목 (1차)'); console.log('SUBJ1 '+(sub&&sub[1]));
-  const d=ss.getSheetByName('대시보드'); const dv=d.getRange(1,1,14,8).getDisplayValues(); const df=d.getRange(1,1,14,8).getFormulas();
-  dv.forEach((r,i)=>console.log('D'+(i+1)+' '+JSON.stringify(r)+' F '+JSON.stringify(df[i].filter(x=>x))));
-  const res=ss.getSheetByName('수요조사 응답').getDataRange().getDisplayValues(); console.log('RESP rows '+res.length+' '+JSON.stringify(res.slice(0,3).map(r=>r.slice(0,4))));
+  m.forEach(r=>{ if(String(r[0]).indexOf('리마인드')>=0||r[0]==='본문 (1차)') console.log('['+r[0]+']\n'+r[1]); });
+  const v=ss.getSheetByName('콜드메일 발송 대상').getDataRange().getValues();
+  v.slice(1).forEach((r,i)=>{ const d=r[12] instanceof Date?Utilities.formatDate(r[12],'Asia/Seoul','yyyy-MM-dd'):String(r[12]);
+    if(r[11]==='발송 완료'&&d.indexOf('2026-12-04')===0) console.log('R'+(i+2)+' '+r[2]+' | N='+r[13]+' | O='+r[14]+' | visits='+r[17]+' | click='+r[20]+' | sub='+r[22]); });
 }
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
