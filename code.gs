@@ -1,10 +1,9 @@
-function runDiag2Now(){
-  const ss=SpreadsheetApp.openById(SHEET_ID);
-  const m=ss.getSheetByName('콜드메일 본문').getDataRange().getValues();
-  m.forEach(r=>{ if(String(r[0]).indexOf('리마인드')>=0||r[0]==='본문 (1차)') console.log('['+r[0]+']\n'+r[1]); });
-  const v=ss.getSheetByName('콜드메일 발송 대상').getDataRange().getValues();
-  v.slice(1).forEach((r,i)=>{ const d=r[12] instanceof Date?Utilities.formatDate(r[12],'Asia/Seoul','yyyy-MM-dd'):String(r[12]);
-    if(r[11]==='발송 완료'&&d.indexOf('2026-12-04')===0) console.log('R'+(i+2)+' '+r[2]+' | N='+r[13]+' | O='+r[14]+' | visits='+r[17]+' | click='+r[20]+' | sub='+r[22]); });
+function runRemindScheduleNow(){
+  scheduleReminders('2026-12-08T11:00:00+09:00');
+  const ss=SpreadsheetApp.openById(SHEET_ID); const v=ss.getSheetByName('콜드메일 발송 대상').getRange(2,1,ss.getSheetByName('콜드메일 발송 대상').getLastRow()-1,23).getValues();
+  let n=0; v.forEach(r=>{const d=r[12] instanceof Date?Utilities.formatDate(r[12],'Asia/Seoul','yyyy-MM-dd'):String(r[12]); if(r[11]==='발송 완료'&&d.indexOf(REMIND_FOR_DATE)===0&&!String(r[14]).trim()&&!String(r[22]).trim()&&!/수신거부|리마인드 발송/.test(String(r[13]))) n++;});
+  console.log('READY_REMIND '+n);
+  console.log('TRIG '+ScriptApp.getProjectTriggers().map(g=>g.getHandlerFunction()).join(', '));
 }
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
@@ -102,7 +101,7 @@ function ops_(mode, data) {
       const have = new Set(rows.map(r => normName_(r[1])).concat(cv.map(r => normName_(r[2]))));
       let no = Math.max(0, ...rows.map(r => Number(r[0]) || 0)); const added = [], skipped = [];
       (data || []).forEach(d => {
-        const k = normName_(d.name); if (!k || have.has(k) || /재단|\(재\)/.test(String(d.name))) { skipped.push(d.name); return; }
+        const k = normName_(d.name); if (!k || have.has(k)) { skipped.push(d.name); return; }
         have.add(k); no++;
         sh.appendRow([no, clean_(d.name), clean_(d.field), clean_(d.basis), clean_(d.job), clean_(d.count), clean_(d.deadline), clean_(d.url),
           clean_(d.judge), '', clean_(d.contact), '데일리 자동 수집 ' + Utilities.formatDate(new Date(), 'Asia/Seoul', 'MM-dd') + (d.memo ? ' · ' + clean_(d.memo) : ''), '']);
@@ -1070,4 +1069,47 @@ function buildDailyStats(){
   t.getRange(1,1,1,5).setFontWeight('bold').setBackground('#eef2f7'); t.setFrozenRows(1); t.autoResizeColumns(1,5);
   t.getRange(1,7).setValue('매일 오전 8시 자동 갱신 · 마지막 갱신 '+Utilities.formatDate(new Date(),tz,'MM-dd HH:mm'));
   console.log('STATS',JSON.stringify(out.slice(-5)),'visitHead',JSON.stringify(vh));
+}
+
+// ===== 리마인드(2차) 발송 =====
+// 지정한 날짜에 1차 메일을 받은 곳 중 아직 응답·제출이 없고 수신거부하지 않은 곳에 '리마인드' 제목·본문을 한 번 더 보냄
+const REMIND_FOR_DATE = '2026-12-04';
+function sendReminders() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const t = ss.getSheetByName('콜드메일 발송 대상');
+  const m = ss.getSheetByName('콜드메일 본문').getDataRange().getValues();
+  const get = k => { const r = m.find(x => String(x[0]).trim() === k); return r ? String(r[1]) : ''; };
+  const subj = get('제목 (리마인드)'), body = get('본문 (리마인드)');
+  if (!subj || !body) throw new Error('콜드메일 본문 탭에서 리마인드 제목·본문을 찾지 못함');
+  const v = t.getRange(2, 1, t.getLastRow() - 1, 23).getValues();
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const sent = [], skipped = [];
+  v.forEach((r, i) => {
+    const name = String(r[2]).trim(), email = String(r[9]).trim(), status = String(r[11]).trim();
+    const d = r[12] instanceof Date ? Utilities.formatDate(r[12], 'Asia/Seoul', 'yyyy-MM-dd') : String(r[12]);
+    const memo = String(r[13]), resp = String(r[14]).trim(), link = String(r[16]).trim(), sub = String(r[22]).trim();
+    if (!name || status !== '발송 완료' || d.indexOf(REMIND_FOR_DATE) !== 0) return;
+    if (resp || sub || /수신거부|리마인드 발송/.test(memo)) { skipped.push(name); return; }
+    if (!ok.test(email) || !link) { skipped.push(name); return; }
+    const co = name.replace(/^㈜|^\(주\)|^주식회사\s*/, '');
+    const fill = s => s.split('{기업명}').join(co).split('{개인 링크}').join(link);
+    MailApp.sendEmail({ to: email, subject: fill(subj), body: fill(body), htmlBody: mailHtml_(fill(body)), name: '유디임팩트 홍성훈', replyTo: NOTIFY_EMAIL });
+    const stamp = '리마인드 발송 ' + Utilities.formatDate(new Date(), 'Asia/Seoul', 'MM-dd HH:mm');
+    t.getRange(i + 2, 14).setValue(memo ? memo + ' / ' + stamp : stamp);
+    sent.push(name + ' <' + email + '>');
+    Utilities.sleep(1500);
+  });
+  MailApp.sendEmail({
+    to: NOTIFY_EMAIL,
+    subject: `[콜드메일] 리마인드 발송 결과 — ${sent.length}곳 발송`,
+    body: `리마인드 발송 ${sent.length}곳\n${sent.join('\n') || '-'}\n\n제외(응답·수신거부·연락처 없음) ${skipped.length}곳\n${skipped.join(', ') || '-'}\n\n시트: ${ss.getUrl()}`
+  });
+  ScriptApp.getProjectTriggers().filter(g => g.getHandlerFunction() === 'sendReminders').forEach(g => ScriptApp.deleteTrigger(g));
+  Logger.log('리마인드 발송 ' + sent.length + ' / 제외 ' + skipped.length);
+}
+function scheduleReminders(iso) {
+  ScriptApp.getProjectTriggers().filter(g => g.getHandlerFunction() === 'sendReminders').forEach(g => ScriptApp.deleteTrigger(g));
+  const at = new Date(iso || '2026-12-08T11:00:00+09:00');
+  ScriptApp.newTrigger('sendReminders').timeBased().at(at).create();
+  Logger.log('리마인드 예약 완료: ' + Utilities.formatDate(at, 'Asia/Seoul', 'yyyy-MM-dd HH:mm'));
 }
