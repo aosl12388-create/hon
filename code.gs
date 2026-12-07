@@ -1,4 +1,3 @@
-function runRemindAtNow(){ PropertiesService.getScriptProperties().setProperty('REMIND_AT','2026-12-08 11:00'); const o=adminOverview_(); console.log('SCH '+JSON.stringify(o.schedule)+' act '+o.activity.length); }
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
  * 사용법: script.google.com 새 프로젝트에 이 코드를 붙여 넣고 (응답 시트는 SHEET_ID로 연결)
