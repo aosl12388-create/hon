@@ -1,39 +1,3 @@
-function runNewBatchNow(){
-  const ss=SpreadsheetApp.openById(SHEET_ID);
-  // 1) 본문에서 '4년 연속' 표현 제거
-  const bs=ss.getSheetByName('콜드메일 본문'); const bv=bs.getDataRange().getValues();
-  const bi=bv.findIndex(r=>String(r[0]).trim()==='본문 (1차)');
-  let body=String(bv[bi][1]); const before=body;
-  body=body.replace('고용노동부 미래내일일경험 사업을 4년 연속 운영해 온 유디임팩트 홍성훈 PM입니다.','유디임팩트 홍성훈 PM입니다.')
-           .replace('- 고용노동부 미래내일일경험 4년 연속 운영기관\n','');
-  if(body!==before) bs.getRange(bi+1,2).setValue(body);
-  console.log('BODY changed='+(body!==before)+' still4='+(body.indexOf('4년')>=0));
-  // 2) 인턴 탭에서 메일 가져오기
-  const it=ss.getSheetByName('인턴 수요 기업').getDataRange().getValues();
-  const em=n=>{const r=it.find(x=>String(x[1]).indexOf(n)>=0); if(!r) return ''; const m=String(r[10]).match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/); return m?m[0]:'';};
-  const list=[
-    ['캐논코리아','일반기업','사무기기·영상솔루션','recruit@kr.canon','채용 공고의 HR팀 문의 메일','12월 신입 인턴전형(채용연계형) ~12/15'],
-    ['헨켈코리아','일반기업(외국계)','화학·접착제','korea.rpo@henkel.com','인턴 공고문 문의 메일','2027 상반기 체험형 인턴 ~12/22'],
-    ['덕산홀딩스(덕산그룹)','일반기업','소재·부품','recruting@oneduksan.com','인턴 공고 전형 문의 메일','채용연계형 동계 인턴십 ~12/14'],
-    ['동물자유연대','비영리(사단법인)','동물권','apply@animals.or.kr','채용 공식 메일','활동가 신입·경력 채용'],
-    ['(주)엘리스그룹','일반기업','에듀테크',em('엘리스'),'인턴 수요 기업 탭 연락처','교육운영 매니저 채용'],
-    ['(주)이공이공','일반기업','로컬·문화',em('이공이공'),'인턴 수요 기업 탭 연락처','경영지원·문화사업 채용']];
-  const t=ss.getSheetByName(TRACK_TAB); const tv=t.getDataRange().getValues();
-  const have=new Set(tv.slice(1).map(r=>normName_(r[2])));
-  const pre=tv.slice(1).filter(r=>String(r[11])==='미발송'&&/@/.test(String(r[9]))).map(r=>r[2]);
-  console.log('PRE_READY '+JSON.stringify(pre));
-  let no=tv.slice(1).reduce((a,r)=>Math.max(a,Number(r[0])||0),0); const added=[];
-  list.forEach(x=>{ if(!x[3]||have.has(normName_(x[0]))){console.log('SKIP '+x[0]+' '+x[3]);return;}
-    no++; t.appendRow([no,'',x[0],x[1],x[2],'','10인 이상','',x[5],x[3],x[4],'미발송','','12/9 신규 발굴(인턴·신입 공고)']); added.push(x[0]+' <'+x[3]+'>'); });
-  setupTracking(); SpreadsheetApp.flush();
-  const nv=t.getDataRange().getDisplayValues();
-  const ready=nv.slice(1).filter(r=>r[11]==='미발송'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r[9].trim())&&r[16]).map(r=>r[2]+' <'+r[9]+'> '+r[16]);
-  console.log('ADDED '+JSON.stringify(added)); console.log('READY '+JSON.stringify(ready));
-  if(pre.length===0&&ready.length===added.length&&ready.length>0){
-    let at=new Date('2026-12-09T16:40:00+09:00'); if(Date.now()>at.getTime()-60000) at=new Date(Date.now()+120000);
-    scheduleColdMails(at.toISOString()); console.log('SCHEDULED '+Utilities.formatDate(at,'Asia/Seoul','HH:mm'));
-  } else console.log('NOT_SCHEDULED');
-}
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
  * 사용법: script.google.com 새 프로젝트에 이 코드를 붙여 넣고 (응답 시트는 SHEET_ID로 연결)
