@@ -9,7 +9,6 @@ function runRemindDryRun(){
   console.log('BYDATE '+JSON.stringify(by)); console.log('TARGETS '+tg+' EXCL '+JSON.stringify(ex));
   console.log('NEW6 '+JSON.stringify(v.slice(-6).map(r=>[r[2],r[11]])));
 }
-}
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
  * 사용법: script.google.com 새 프로젝트에 이 코드를 붙여 넣고 (응답 시트는 SHEET_ID로 연결)
