@@ -1,3 +1,15 @@
+function runRemindDryRun(){
+  const ss=SpreadsheetApp.openById(SHEET_ID);
+  const bs=ss.getSheetByName('콜드메일 본문'); const bv=bs.getDataRange().getValues();
+  bv.forEach((r,i)=>{ if(/리마인드/.test(String(r[0]))) console.log('TPL '+r[0]+' has4='+(String(r[1]).indexOf('4년')>=0)+' :: '+String(r[1]).slice(0,700)); });
+  const t=ss.getSheetByName(TRACK_TAB); const v=t.getRange(2,1,t.getLastRow()-1,23).getValues();
+  const by={}; let tg=0, ex=[];
+  v.forEach(r=>{ if(String(r[11]).trim()!=='발송 완료')return; const d=r[12] instanceof Date?Utilities.formatDate(r[12],'Asia/Seoul','yyyy-MM-dd'):String(r[12]).slice(0,10); by[d]=(by[d]||0)+1;
+    if(d.indexOf(REMIND_FOR_DATE)===0){ if(String(r[14]).trim()||String(r[22]).trim()||/수신거부|리마인드 발송/.test(String(r[13]))) ex.push(r[2]); else tg++; } });
+  console.log('BYDATE '+JSON.stringify(by)); console.log('TARGETS '+tg+' EXCL '+JSON.stringify(ex));
+  console.log('NEW6 '+JSON.stringify(v.slice(-6).map(r=>[r[2],r[11]])));
+}
+}
 /**
  * 2027 미래내일일경험 인턴형 사전 수요조사 — 응답 저장용 Apps Script
  * 사용법: script.google.com 새 프로젝트에 이 코드를 붙여 넣고 (응답 시트는 SHEET_ID로 연결)
