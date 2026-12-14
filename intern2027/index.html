@@ -433,24 +433,13 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .notice-steps em{font-style:normal;color:var(--cyan);font-weight:700}
 @media(max-width:860px){.notice-steps{grid-template-columns:1fr}.notice-box{padding:22px 20px}}
 </style>
-<style>
-[hidden]{display:none!important}
-.oneproof{margin:22px 0 0;color:var(--sub);font-size:14px;text-align:center}
-.hero h1{font-size:clamp(38px,4.5vw,60px)}
-.proof.p3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.why-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.msteps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.msteps li{border-radius:20px;background:var(--glass);border:1px solid var(--edge);padding:24px 26px;display:grid;gap:6px}
-.msteps b{color:var(--blue-l);font-size:15px}
-.msteps span{color:var(--sub);font-size:15px;line-height:1.65}
-@media(max-width:960px){.proof.p3,.why-grid.two,.msteps{grid-template-columns:minmax(0,1fr)}}
-</style>
+<style>.proof.p3{grid-template-columns:repeat(3,minmax(0,1fr))}.why-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:960px){.proof.p3,.why-grid.two{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
 <body><div class="fx" aria-hidden="true"><div class="aurora"></div><canvas id="fxNet"></canvas><i class="meteor m1"></i><i class="meteor m2"></i><i class="meteor m3"></i><i class="horizon"></i><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i><div class="stars"></div><div class="floor"></div><i class="beam b1"></i><i class="beam b2"></i><div class="noise"></div><div class="vignette"></div></div>
 
 <header><div class="wrap nav">
   <a class="logo" href="#top" aria-label="UD IMPACT 홈"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NzcuNSA5Mi41Ij4KICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBmaWxsLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMjAgMi41IEwgMjAgNDcuMzQ0IEMgMjAgNjQuNjQ4IDMwLjExNyA3NSA0OC43NSA3NSBDIDY3LjM4MyA3NSA3Ny41IDY0LjY0OCA3Ny41IDQ3LjM0NCBMIDc3LjUgMi41IEwgOTcuNSAyLjUgTCA5Ny41IDQ4LjgyOCBDIDk3LjUgNzQuODgzIDgwLjI3MyA5Mi41IDQ4Ljc1IDkyLjUgQyAxNy4yNjYgOTIuNSAwIDc0Ljg4MyAwIDQ4LjgyOCBMIDAgMi41IFogTSAyMCAyLjUiLz4KICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBmaWxsLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMTYyLjM4MyA3My4wMDggTCAxMzcuNSA3My4wMDggTCAxMzcuNSAxOS40OTIgTCAxNjIuMzgzIDE5LjQ5MiBDIDE4My4zMiAxOS40OTIgMTk3LjUgMjguMjQyIDE5Ny41IDQ2LjI1IEMgMTk3LjUgNjQuMjU4IDE4My4zMiA3My4wMDggMTYyLjM4MyA3My4wMDggTSAxNjMuMzk4IDIuNSBMIDExNy41IDIuNSBMIDExNy41IDkwIEwgMTYzLjM5OCA5MCBDIDE5Ni4zNjcgOTAgMjE3LjUgNzMuNTE2IDIxNy41IDQ2LjI1IEMgMjE3LjUgMTguOTg0IDE5Ni4zNjcgMi41IDE2My4zOTggMi41Ii8+CiAgPHBhdGggZmlsbD0iI0ZGRkZGRiIgZmlsbC1ydWxlPSJub256ZXJvIiBkPSJNIDI3Ny41IDIuNSBMIDI5Ny41IDIuNSBMIDI5Ny41IDkwIEwgMjc3LjUgOTAgWiBNIDI3Ny41IDIuNSIvPgogIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTSA0MzUgMi41IEwgNDM1IDkwIEwgNDE1IDkwIEwgNDE1IDI5LjE0MSBMIDM4NC43NjYgOTAgTCAzNjcuNzM0IDkwIEwgMzM3LjUgMjkuMTQxIEwgMzM3LjUgOTAgTCAzMTcuNSA5MCBMIDMxNy41IDIuNSBMIDM0NS40MyAyLjUgTCAzNzYuMjUgNjQuNDkyIEwgNDA3LjA3IDIuNSBaIE0gNDM1IDIuNSIvPgogIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTSA1MTQuNDUzIDQ2LjI1IEwgNDc1IDQ2LjI1IEwgNDc1IDE5LjQ5MiBMIDUxNC40NTMgMTkuNDkyIEMgNTI1LjI3MyAxOS40OTIgNTMyLjUgMjIuNTc4IDUzMi41IDMyLjg1MiBDIDUzMi41IDQzLjE2NCA1MjUuMjczIDQ2LjI1IDUxNC40NTMgNDYuMjUgTSA1MTcuMjI3IDIuNSBMIDQ3NSAyLjUgTCA0NzUgMi41MzkgTCA0NTUgMi41MzkgTCA0NTUgOTAgTCA0NzUgOTAgTCA0NzUgNjMuMjQyIEwgNTE3LjIyNyA2My4yNDIgQyA1MzguMzk4IDYzLjI0MiA1NTIuNSA1Mi43MzQgNTUyLjUgMzIuODUyIEMgNTUyLjUgMTMuMjQyIDUzOC4zOTggMi41IDUxNy4yMjcgMi41Ii8+CiAgPHBhdGggZmlsbD0iI0ZGRkZGRiIgZmlsbC1ydWxlPSJub256ZXJvIiBkPSJNIDU5NC4yNTggNDYuMjUgTCA2MTAgMTQuNTMxIEwgNjI1Ljc0MiA0Ni4yNSBaIE0gNjQ3LjUgOTAgTCA2NjcuNSA5MCBMIDYyNC4wMjMgMi41IEwgNTk1Ljk3NyAyLjUgTCA1NTIuNSA5MCBMIDU3Mi41IDkwIEwgNTc2LjQ0NSA4Mi4wMzEgQyA1ODIuNzczIDY5LjI5NyA1OTUuNzgxIDYxLjI1IDYxMCA2MS4yNSBDIDYyNC4yMTkgNjEuMjUgNjM3LjIyNyA2OS4yOTcgNjQzLjU1NSA4Mi4wMzEgWiBNIDY0Ny41IDkwIi8+CiAgPHBhdGggZmlsbD0iI0ZGRkZGRiIgZmlsbC1ydWxlPSJub256ZXJvIiBkPSJNIDY2Ny41IDQ2LjI1IEMgNjY3LjUgMTYuOTkyIDY4OC45NDUgMCA3MjIuNzczIDAgQyA3NDQuODA1IDAgNzYxLjc1OCA5LjkyMiA3NzAgMjIuMjY2IEwgNzUxLjMyOCAyOS40MTQgQyA3NDYuMjg5IDIxLjY0MSA3MzQuNjQ4IDE2Ljk5MiA3MjEuMjExIDE2Ljk5MiBDIDcwMC41ODYgMTYuOTkyIDY4Ny41IDI3LjkzIDY4Ny41IDQ2LjI1IEMgNjg3LjUgNjQuNTcgNzAwLjU4NiA3NS41MDggNzIxLjIxMSA3NS41MDggQyA3MzQuNjQ4IDc1LjUwOCA3NDYuMjg5IDcwLjg1OSA3NTEuMzI4IDYzLjA4NiBMIDc3MCA3MC4yMzQgQyA3NjEuNzU4IDgyLjU3OCA3NDQuODA1IDkyLjUgNzIyLjc3MyA5Mi41IEMgNjg4Ljk0NSA5Mi41IDY2Ny41IDc1LjUwOCA2NjcuNSA0Ni4yNSIvPgogIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTSA4NzcuNSAyLjUgTCA3ODAgMi41IEwgNzgwIDE5LjQ5MiBMIDgxOC43NSAxOS40OTIgTCA4MTguNzUgOTAgTCA4MzguNzUgOTAgTCA4MzguNzUgMTkuNDkyIEwgODc3LjUgMTkuNDkyIFogTSA4NzcuNSAyLjUiLz4KPC9zdmc+Cg==" alt="UD IMPACT"></a>
-  <nav class="menu"><a href="#gain">회사가 얻는 것</a><a href="#talent">어떤 인턴이 오나요</a><a href="#survey">사전 신청</a><a href="#faq">자주 묻는 질문</a></nav>
+  <nav class="menu"><a href="#why">왜 유디임팩트</a><a href="#process">진행 과정</a><a href="#calc">지원금 계산</a><a href="#who">참여 조건</a><a href="#faq">자주 묻는 질문</a></nav>
   <a class="btn" href="#survey">수요조사 참여</a>
 </div></header>
 
@@ -459,10 +448,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <div class="wrap hero-in">
     <div>
       <span class="chip"><b></b>2027 인턴형 참여기업 사전 수요조사 진행 중</span>
-      <h1>인턴 수당은 정부가,<br>회사는 일할 사람만<br>받으세요</h1>
-      <p class="sub">8주 동안 주도적으로 일하는 청년 인턴을 연결해 드립니다. 인턴 수당 부담이 없고, 회사는 인턴 1명당 지원금을 받습니다.</p>
-      <div class="cta"><a class="btn pri" href="#survey" data-want15="1">15분 설명 듣기</a><a class="btn glass" href="#survey">3분 수요조사만 먼저 하기</a></div>
-      <p class="note">2027 고용노동부 미래내일 일경험 인턴형. 지금은 공고 전 사전 수요조사 단계이며 정식 신청이 아닙니다.<br>운영기관 유디임팩트(참여 예정)</p>
+      <h1>다음 달,<br>우리 팀에<br>한 명 더</h1>
+      <p class="sub">인턴 수당은 정부가 내고, 회사는 지원금을 받습니다. 고용노동부 미래내일 일경험 인턴형, 지금 사전 수요조사로 우리 회사의 인턴 수요를 먼저 알려 주세요.</p>
+      <div class="cta"><a class="btn pri" href="#survey">수요조사 참여하기</a><a class="btn glass" href="#process">진행 과정 보기</a></div>
+      <p class="note">지금은 사전 수요조사 기간입니다. 인턴십 공고가 뜨면 바로 참여의향서 양식을 보내 드리고, 제출해 주시면 3월 중 회신드립니다.<br>운영기관 유디임팩트(참여 예정)</p>
     </div>
     <div class="stage" aria-label="지원 요약 예시"><div class="obj o-badge" aria-hidden="true"><svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -531,7 +520,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
 </section>
 
-<section class="notice" id="notice" aria-labelledby="noticeTitle" hidden>
+<section class="notice" id="notice" aria-labelledby="noticeTitle">
   <div class="wrap">
     <div class="notice-box">
       <h2 id="noticeTitle">지금은 사전 수요조사 기간입니다</h2>
@@ -545,31 +534,19 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
 </section>
 
-<section id="gain" style="padding-top:24px">
+<section style="padding-top:24px">
   <div class="wrap">
-    <div class="stats-head"><h2>회사가 얻는 것</h2><p>2026년 사업 기준이며, 2027년 공고 확정 시 바뀔 수 있습니다.</p></div>
+    <div class="stats-head"><h2>회사가 받는 지원</h2><p>2026년 사업 기준이며, 2027년 공고 확정 시 바뀔 수 있습니다.</p></div>
     <div class="stats">
       <div class="stat"><span>기업 지원금</span><b>40<em>만원</em></b><p>인턴 1명당, 주 5만원씩 8주</p></div>
       <div class="stat"><span>멘토 수당</span><b>30<em>만원</em></b><p>멘토 1명당, 8주 기준</p></div>
       <div class="stat hl"><span>인턴 수당 회사 부담</span><b>0<em>원</em></b><p>청년 수당은 정부가 운영기관을 통해 지급</p></div>
       <div class="stat"><span>인턴십 기간</span><b>8<em>주</em></b><p>주 25시간, 하루 5시간 안팎</p></div>
     </div>
-  <p class="oneproof">운영기관 유디임팩트 · 정부지원사업 전문 운영기관 · B Corp 인증 · 2026 고용노동부 장관 표창</p>
   </div>
 </section>
 
-<section id="talent" style="padding-top:0">
-  <div class="wrap">
-    <h2>이런 인턴이 옵니다</h2>
-    <div class="money" style="margin-top:36px">
-      <article class="m-card"><h3>주도적으로 일하는 청년</h3><p>프로젝트나 창업 활동을 기획부터 실행까지 직접 해 본 청년을 우선 선발합니다.</p></article>
-      <article class="m-card"><h3>배우고 출근합니다</h3><p>회사가 요청한 직무에 맞춘 사전교육과 AI 도구 활용법을 익힌 뒤 첫 출근을 합니다.</p></article>
-      <article class="m-card"><h3>멘토가 함께 챙깁니다</h3><p>유디임팩트 멘토가 8주 동안 인턴의 일정과 결과물을 함께 점검합니다.</p></article>
-    </div>
-  </div>
-</section>
-
-<section id="why" class="soft-glow r" hidden>
+<section id="why" class="soft-glow r">
   <div class="wrap"><div class="deco d-medal" aria-hidden="true"><svg viewBox="0 0 180 230" xmlns="http://www.w3.org/2000/svg"><defs>
 <linearGradient id="mr1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4f7dff"/><stop offset="1" stop-color="#2a2f8f"/></linearGradient>
 <linearGradient id="mr2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9a7bff"/><stop offset="1" stop-color="#4b2fb0"/></linearGradient>
@@ -588,7 +565,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
 </section>
 
-<section id="process" class="soft-glow" hidden>
+<section id="process" class="soft-glow">
   <div class="wrap proc">
     <aside class="proc-intro">
       <h2>인턴십은<br>이렇게 진행됩니다</h2>
@@ -640,7 +617,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
 </section>
 
-<section style="padding-top:0" hidden>
+<section style="padding-top:0">
   <div class="wrap">
     <h2>8주는 이렇게 보낼 수 있어요</h2>
     <p class="lead">회사 사정에 맞춰 운영계획서에서 정하는 예시 일정입니다.</p>
@@ -658,7 +635,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
 </section>
 
-<section id="calc" class="soft-glow r" hidden>
+<section id="calc" class="soft-glow r">
   <div class="wrap"><div class="deco d-coins" aria-hidden="true"><svg viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg"><defs>
 <linearGradient id="kt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9d6ff"/><stop offset=".5" stop-color="#6f8fff"/><stop offset="1" stop-color="#3b3fc0"/></linearGradient>
 <linearGradient id="ks" x1="0" x2="1"><stop offset="0" stop-color="#3a49c8"/><stop offset=".5" stop-color="#7f9bff"/><stop offset="1" stop-color="#2a2f8f"/></linearGradient></defs>
@@ -710,7 +687,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
 </section>
 
-<section style="padding-top:0" hidden>
+<section style="padding-top:0">
   <div class="wrap">
     <h2>새 인력, 8주 먼저 함께 일해 보세요</h2>
     <p class="lead">실제 업무로 손발을 맞춰 보면 우리 팀에 맞는 인재인지 미리 알 수 있습니다. 인턴십 이후의 관계는 회사가 선택합니다.</p>
@@ -723,7 +700,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
 </section>
 
-<section id="who" style="padding-top:0" hidden>
+<section id="who" style="padding-top:0">
   <div class="wrap">
     <h2>우리 회사도 될까</h2>
     <div class="who">
@@ -742,11 +719,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <div class="wrap survey">
     <div>
       <span class="chip"><b></b>사전 수요조사</span>
-      <h2>세부 내용은<br>사전 신청하신 회사에<br>따로 보내 드립니다</h2>
-      <p class="lead">3분이면 끝나는 사전 수요조사입니다. 정식 신청이 아니며, 응답하시면 운영 방식과 일정, 준비 서류를 정리한 안내 자료를 담당자 이메일로 보내 드립니다.</p>
+      <h2>수요조사는<br>신청이 아닙니다</h2>
+      <p class="lead">지금은 온라인 수요조사만 받습니다. 인턴십 공고가 뜨면 그 즉시 참여의향서 양식을 이메일로 보내 드립니다. 의향서를 작성해 제출해 주시면 3월 중 회신드립니다.</p>
       <ul class="promise">
-        <li><div><b>안내 자료를 보내 드립니다</b><span>운영 방식, 일정, 준비 서류를 정리해 이메일로 전달합니다.</span></div></li>
-        <li><div><b>가장 먼저 연락드립니다</b><span>2027년 1월경 공고가 나오면 응답한 기업에 먼저 안내합니다.</span></div></li>
+        <li><div><b>가장 먼저 연락드립니다</b><span>공고가 확정되면 수요조사에 응답한 기업에 먼저 안내합니다.</span></div></li>
+        <li><div><b>직무에 맞춰 교육을 짭니다</b><span>응답해 주신 직무로 사전 직무교육 과정을 준비합니다.</span></div></li>
         <li><div><b>참여 의무가 없습니다</b><span>응답 후 참여하지 않아도 불이익이 없습니다.</span></div></li>
       </ul>
       <div class="deco d-plane" aria-hidden="true"><svg viewBox="0 0 240 170" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -770,7 +747,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
         <div class="f"><label for="memo">궁금한 점</label><textarea id="memo"></textarea></div>
         <div class="hp" aria-hidden="true"><label>웹사이트<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="mailnote"><span class="mn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><div><b>참여의향서는 이메일로 따로 보내 드립니다</b><p>양식이 나오는 대로 위에 적어 주신 담당자 이메일로 전달드립니다. 받으신 뒤 작성해 회신 부탁드립니다.</p></div></div>
-        <label class="agree" style="margin-bottom:10px;color:var(--text)"><input type="checkbox" id="want15">15분 비대면 설명을 듣고 싶습니다. (선택)</label>
         <label class="agree"><input type="checkbox" id="agree">참여 안내를 위해 담당자 성함, 연락처, 이메일을 수집하고 사업 종료 시까지 보관하는 데 동의합니다.</label>
         <button type="submit" class="btn pri">수요조사 제출하기</button>
         <div class="err" id="err" role="alert"></div>
@@ -788,11 +764,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <section id="faq" style="padding-top:0">
   <div class="wrap">
     <h2>자주 묻는 질문</h2>
-    <div class="faq"><details open><summary>수요조사에 응답하면 꼭 참여해야 하나요?</summary><p>아니요. 사전 수요조사는 2027년 인턴 수요를 미리 파악하는 단계입니다. 정식 참여 신청 여부는 공고가 확정된 뒤 결정하시면 됩니다.</p></details><details><summary>인턴에게 월급을 따로 줘야 하나요?</summary><p>아니요. 인턴 수당은 사업 예산에서 운영기관을 통해 지급됩니다. 회사는 오히려 기업 지원금과 멘토 수당을 받습니다.</p></details><details><summary>직원이 10명이 안 되는데 참여할 수 있나요?</summary><p>사회적기업, 벤처기업, 이노비즈·메인비즈 인증 기업은 10인 미만이어도 참여할 수 있는 경우가 있습니다. 수요조사에서 기업 유형을 골라 주시면 확인해 드립니다.</p></details><details><summary>8주가 끝난 뒤 회사가 꼭 해야 할 일이 있나요?</summary><p>없습니다. 인턴십 이후의 관계는 회사가 자유롭게 정합니다. 함께 일해 본 뒤 인연을 이어 가는 경우도 있습니다.</p></details></div>
+    <div class="faq"><details open><summary>수요조사에 응답하면 꼭 참여해야 하나요?</summary><p>아니요. 사전 수요조사는 2027년 인턴 수요를 미리 파악하는 단계입니다. 정식 참여 신청 여부는 공고가 확정된 뒤 결정하시면 됩니다.</p></details><details><summary>인턴에게 월급을 따로 줘야 하나요?</summary><p>아니요. 인턴 수당은 사업 예산에서 운영기관을 통해 지급됩니다. 회사는 오히려 기업 지원금과 멘토 수당을 받습니다.</p></details><details><summary>인턴은 누가 뽑나요?</summary><p>운영기관이 청년일경험 포털에서 지원자를 모으고 서류를 정리해 드리면, 면접과 최종 선발은 회사가 직접 합니다.</p></details><details><summary>직원이 10명이 안 되는데 참여할 수 있나요?</summary><p>사회적기업, 벤처기업, 이노비즈·메인비즈 인증 기업은 10인 미만이어도 참여할 수 있는 경우가 있습니다. 수요조사에서 기업 유형을 골라 주시면 확인해 드립니다.</p></details><details><summary>8주가 끝난 뒤 회사가 꼭 해야 할 일이 있나요?</summary><p>없습니다. 인턴십 이후의 관계는 회사가 자유롭게 정합니다. 함께 일해 본 뒤 인연을 이어 가는 경우도 있습니다.</p></details><details><summary>근무 시간은 어떻게 정하나요?</summary><p>주 25시간 내외가 기본이며, 출퇴근 시간은 회사 사정에 맞춰 조정할 수 있습니다.</p></details></div>
   </div>
 </section>
 
-<section style="padding-top:0" hidden>
+<section style="padding-top:0">
   <div class="wrap">
     <div class="band"><div class="deco d-orb" aria-hidden="true"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs>
 <radialGradient id="sp2" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#e9ddff"/><stop offset=".25" stop-color="#9a7bff"/><stop offset=".7" stop-color="#4f3fd6"/><stop offset="1" stop-color="#1b1660"/></radialGradient>
@@ -870,7 +846,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       try {
         await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ company: v('company'), bizno: v('bizno'), type: v('type'), staff: v('staff'), jobs: jobs.join(', '),
-            count: v('count'), when: v('when') + ($('want15').checked ? ' · 15분 설명 희망' : ''), place: v('place'), name: v('name'), phone: v('phone'), email: v('email'),
+            count: v('count'), when: v('when'), place: v('place'), name: v('name'), phone: v('phone'), email: v('email'),
             memo: v('memo'), agree: true, website: v('website') }) });
       } catch (_) {
         $('err').textContent = '전송하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.';
@@ -916,9 +892,6 @@ function draw(){x.clearRect(0,0,W,H);
  for(const p of P){const d=Math.hypot(p.x-mx,p.y-my);if(d<170){x.strokeStyle='rgba(160,190,255,'+(1-d/170)*.5+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(mx,my);x.stroke();}}
  if(!rm)requestAnimationFrame(draw);}
 addEventListener('resize',size);addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});size();draw();})();
-</script>
-<script>
-document.querySelectorAll('a[data-want15]').forEach(function(a){a.addEventListener('click',function(){var c=document.getElementById('want15');if(c)c.checked=true;});});
 </script>
 </body>
 </html>
